@@ -4,8 +4,8 @@ Everything in this folder is **synthetic and illustrative**. The people, compani
 invented. The weights, caps, thresholds and decay percentages in the model files are made up so the examples
 are easy to follow. None of it describes a real funnel, a real team's scoring model or a real HubSpot portal.
 
-**Status: this file describes the format. The data files and case files do not exist yet.** Phase 1 creates
-them from the tables in PRD sections 5, 6 and 13. Until then this folder holds only this README.
+**Status: the Phase 1 files exist** (the data set, both models, `invalid/`, and cases `s01` to `s03` and `r01`
+to `r03`). The `backtest` and `compare` cases arrive in Phase 2.
 
 ## Files (from Phase 1)
 
@@ -16,6 +16,7 @@ them from the tables in PRD sections 5, 6 and 13. Until then this folder holds o
 | `models/illustrative-model-a.yaml` | Model A, PRD 6.1. First line: `# ILLUSTRATIVE. Invented weights for the worked examples. Not a recommendation.` |
 | `models/illustrative-model-b.yaml` | Model B, PRD 6.5. Same first line |
 | `invalid/` | Deliberately broken copies for the refusal cases: one file per case, differing from the valid file in exactly the way the case names |
+| `invalid/bad-rows/` | A full copy of the data set with two bad cells (WE-37) |
 | `cases/NNN-name.yaml` | One golden case each |
 
 ## Golden cases
@@ -27,6 +28,8 @@ case and compares every expected value. `scorebook check <case>` does the same f
 The loader has **no defaults**. A case writes out everything it expects: a result lists all of its reasons and
 all of its gaps, in order. A reason or gap that is produced and not listed is a mismatch, and so is one that
 is listed and not produced.
+Within one reason or gap, each key the case names is compared and keys it does not name are not; engagement
+keys such as `hundredths` are read from the reason's `detail` (D-034).
 
 | Case | Kind | Worked examples | Phase | What it shows |
 |---|---|---|---|---|

@@ -1,5 +1,34 @@
 # NEXT: scorebook
 
+## ▶ 2026-12-07: Reopened for Phase 5, plan only (local session, branch `phase-5`)
+
+scorebook was closed; Shane reopened it for one bounded phase (D-063). **This session wrote the plan and no code.**
+Nothing is deployed. All data is synthetic and every model is illustrative.
+
+**Reviewed:** the HTML report and the command line, by design, accessibility and UX lenses, then a product owner
+ranking. Every `docs/DEMO.md` command exited 0 and matched. **Not reviewed:** a real screen reader, zoom to 200%
+and 400%, a 320px render, dark mode and forced colours, print, security, code, and the brief's screenshots.
+
+**Decided (D-063, D-064):** Phase 5 covers reflow, landmarks and nav, hierarchy, distinct model-page titles (D-064
+reverses that clause of D-060), a tidier index with the K08 note, and command-line text. Regenerating the golden
+transcripts and `DEMO.md` output is approved. Hiding or demoting the Source column is refused (PRD 10.1, SB-09,
+D-057). Items 7, 9 and 10 stay Later. The plan is `docs/scorebook/PHASE-5-PLAN.md`.
+
+**D-002 pin check, done this session:** every pin scorebook shares with Yardstick (read through `gh`) and
+Switchyard (local checkout) matches, and scorebook has no pin of its own that they lack. Python range, build
+backend and the dev tools are the same.
+
+**Gate, local, docs only:** `uv sync --locked`, `ruff check`, `ruff format --check`, `mypy` and `pytest -q` all exit 0 (the quiet run prints dots and no count line, so no test count is claimed).
+
+**You:**
+
+- You: review the draft pull request (the plan) and mark it ready; it is not merged.
+- You: read `PHASE-5-PLAN.md` section 9; the four open questions have defaults, say if any is wrong.
+- You: after Phase 5 merges, the last task is retaking the brief's two report screenshots (D-063).
+- You: still open: open `out/demo-report/index.html` in a browser once.
+
+**Next:** build Phase 5 from `docs/scorebook/PHASE-5-PLAN.md`, in its order of work.
+
 ## ▶ 2026-12-07: Closed (local session, branch `closure`)
 
 All five closure deliverables exist. Nothing is deployed; all data is synthetic and every model is illustrative.
@@ -19,7 +48,7 @@ not from a capture spec (the project has none).
 
 - You: read the brief and the two posts. The brief says no practitioner reviewed the model; add one line if that changed.
 - You: the Ledger's project filter has no `scorebook` chip (uptake has none either); the cards still show the project tag.
-- You: still open: open `out/demo-report/index.html` in a browser once; compare `pyproject.toml` with Yardstick's (D-002).
+- You: still open: open `out/demo-report/index.html` in a browser once. (The `pyproject.toml` comparison with Yardstick's, D-002, was done in the Phase 5 plan session: see the top section.)
 
 **Next:** nothing planned. The project is closed.
 

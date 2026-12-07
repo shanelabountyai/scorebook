@@ -1,17 +1,16 @@
 # scorebook
 
-The Explainable Lead Scoring Lab: a deterministic Python command-line tool, planned in five phases, that scores
+The Explainable Lead Scoring Lab: a deterministic Python command-line tool, built in five phases, that scores
 leads from HubSpot-shaped CSV files with a points model held as data, gives every score the list of reasons
 that add up to it, backtests a model against closed-won and closed-lost deals with a time cut-off, compares two
 models side by side, and writes a static HTML report in which every number names its source.
 
 ## Scope and honesty
 
-> **Status: Phase 3 built.** `validate`, `score`, `explain`, `backtest`, `compare`, `train`, `report` and
+> **Status: Phase 4 built.** `validate`, `score`, `explain`, `backtest`, `compare`, `train`, `report` and
 > `check` work. `train` turns a logistic spec into trained weights, scored like a points model (not an exact
 > logistic regression, D-050), on a 300-contact data set written by a seeded generator. `report` writes static
-> HTML; [an example from invented records](examples/report-illustrative-12/) is checked in. The demo and
-> closeout (Phase 4) are not done. Not deployed.
+> HTML; [an example from invented records](examples/report-illustrative-12/) is checked in. Not deployed.
 >
 > **Synthetic data only.** Every person, company, deal and event is invented. Addresses are under
 > `example.com`. The column names are shaped like a HubSpot export's and were not copied from, or checked
@@ -42,7 +41,9 @@ A Lab Intelligence build-log project by Shane LaBounty, written as a portfolio p
 | **Why someone comes back in week three** | Design intent, not usage: scores decay, so the same lead scored three weeks later has different reasons, and the analyst re-runs with a new `--as-of` to see who cooled off. And once a weight change is proposed, `compare` shows which leads move before anyone edits the real model |
 | **Design** | Pure Python 3.12 with the clock passed in, no randomness and canonical JSON, so the same inputs give byte-identical output. Forty-one worked examples in the PRD, derived by hand, become golden tests. Ten invariants (SB-01 to SB-10), most as Hypothesis property tests. A static report with no JavaScript |
 
-## What exists today
+## Quick start
+
+With only [uv](https://docs.astral.sh/uv/) installed. [`docs/DEMO.md`](docs/DEMO.md) is the ten-minute walk-through.
 
 ```sh
 git clone https://github.com/shanelabountyai/scorebook
@@ -55,22 +56,24 @@ uv run scorebook explain K04 --data fixtures/datasets/illustrative-12 --model fi
 uv run scorebook backtest --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --cutoff 2026-09-01T00:00:00Z
 uv run scorebook compare  --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --contact K10
 uv run scorebook check fixtures/cases/s01-model-a-at-s.yaml
-uv run scorebook report   --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out /tmp/scorebook-report
-uv run scorebook train    --data fixtures/datasets/synthetic-300 --spec fixtures/models/illustrative-logistic-spec.yaml --cutoff 2026-09-01T00:00:00Z --out /tmp/trained-logistic-a.yaml
+mkdir -p out
+uv run scorebook report   --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/report
+uv run scorebook train    --data fixtures/datasets/synthetic-300 --spec fixtures/models/illustrative-logistic-spec.yaml --cutoff 2026-09-01T00:00:00Z --out out/trained-logistic-a.yaml
 uv run scorebook compare  --data fixtures/datasets/synthetic-300 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/trained-logistic-a.yaml --cutoff 2026-09-01T00:00:00Z
 ```
 
 `uv sync --locked` needs the network once, to install the pinned packages (and Python 3.12 if uv does not find
-it). After that nothing touches the network. What `explain`, `score --json`, `backtest`, `compare` and `train` print is checked in under
-[`examples/`](examples/), and a test regenerates those files and fails if they drift. `scorebook version`
-prints:
+it). After that nothing touches the network. What these commands print is
+checked in at [`examples/readme-transcript.txt`](examples/readme-transcript.txt), and a test runs them from this
+page and fails if the output drifts. The last `compare` reads the checked-in trained model, byte-identical to the
+one `train` writes. `scorebook version` prints:
 
 ```text
 scorebook 0.1.0
 Synthetic data only. Illustrative models. Not deployed. No network, no model call.
 ```
 
-That output is asserted by `tests/test_cli.py`. Figures on that data set describe the generator's invented
+Figures on the 300-contact data set describe the generator's invented
 rule (printed in its `dataset.yaml`) and nothing else.
 
 ## Where to read
@@ -83,7 +86,9 @@ rule (printed in its `dataset.yaml`) and nothing else.
 | [`docs/scorebook/PHASE-1-PLAN.md`](docs/scorebook/PHASE-1-PLAN.md) | Phase 1, built: the pure scoring engine |
 | [`docs/scorebook/PHASE-2-PLAN.md`](docs/scorebook/PHASE-2-PLAN.md) | Phase 2, built: backtest, comparison, the logistic model and the larger data set |
 | [`docs/scorebook/PHASE-3-PLAN.md`](docs/scorebook/PHASE-3-PLAN.md) | Phase 3, built: the static HTML report |
-| [`docs/scorebook/PHASE-4-PLAN.md`](docs/scorebook/PHASE-4-PLAN.md) | The next phase: demo and closeout |
+| [`docs/scorebook/PHASE-4-PLAN.md`](docs/scorebook/PHASE-4-PLAN.md) | Phase 4, built: demo and closeout |
+| [`docs/DEMO.md`](docs/DEMO.md) | The demo script |
+| [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) | What is in 0.1.0 and the known gaps |
 | [`examples/`](examples/) | Output written by the CLI, checked for drift |
 | [`fixtures/README.md`](fixtures/README.md) | The golden case format |
 | [`NEXT.md`](NEXT.md) | Where the project is, the gate output, and Shane's next steps |

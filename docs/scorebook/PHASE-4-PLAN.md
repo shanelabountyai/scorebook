@@ -3,8 +3,6 @@
 Scope: IMPLEMENTATION_PLAN Phase 4, PRD section 18, AC-D1 and AC-D2. Branch `phase-4` from `main`, one draft
 pull request, merge if green (D-018). Nothing is deployed. The larger data set already exists (D-026, D-051).
 
-**This plan is not started.** Phase 3 stopped after writing it.
-
 ## 1. Order of work
 
 1. **README quick start** from a fresh clone with only uv installed: validate, score, explain one lead,

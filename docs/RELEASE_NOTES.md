@@ -38,4 +38,8 @@ Baseline: no billable resource. Nothing was slowed or turned off, so there is no
 
 ### Closure artifacts
 
-Not made yet: the exec brief and the LinkedIn drafts. Their links go here.
+- Exec brief: [scorebook in Brief](https://claude.ai/artifact/Wj4zWVjZrzVKUhjEmCSEAD) (a Claude Doc, private until
+  shared), written 2026-12-07 from commit `99aa499` and a fresh gate run (351 passed).
+- LinkedIn drafts: posts 193 (MarTech, "The easiest way to check a lead score is also the one that lies to you")
+  and 194 (Impact, "A lead with no closed deal hasn't lost") in the
+  [Lab Intelligence Ledger](https://claude.ai/artifact/Ai5xKScgT2sWtqXRQ1ZA8i), queued last. Not posted.

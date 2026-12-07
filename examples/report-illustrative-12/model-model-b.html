@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model</title>
+<style>body{background:#ffffff;color:#1a1a1a;font-family:system-ui,sans-serif;margin:2em;line-height:1.5}a{color:#0b4f9c}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #767676;padding:.25em .5em;text-align:left;vertical-align:top}.ref{color:#505050;font-family:ui-monospace,monospace;font-size:.85em;margin-right:.5em;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<p><strong>Synthetic data. Illustrative model.</strong></p>
+<p><strong>These figures describe invented records and say nothing about any real funnel.</strong></p>
+<p>Scores are under model <span data-source="run#model">model-a</span>. The comparison page sets model <span data-source="run#model_b">model-b</span> beside it. Cut-off <span data-source="run#cutoff">2026-09-01T00:00:00Z</span>. Window <span data-source="run#window_days">90</span> days. <a href="index.html">Back to the index</a>.</p>
+<h1>Model <span data-source="run#model_b">model-b</span></h1>
+<p>Name: <span data-source="model-b#name">Engagement first, short memory</span>. Hot threshold <span data-source="model-b#hot_threshold">50</span>. Fit cap <span data-source="model-b#fit">30</span>. Engagement cap <span data-source="model-b#engagement">70</span>.</p>
+<h2>Grades</h2>
+<table>
+<caption>Lowest score for each grade</caption>
+<thead><tr>
+<th scope="col">Grade</th>
+<th scope="col">Lowest score</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="model-b#grade.A">A</span></th><td><span data-source="model-b#grade.A">70</span></td><td><span class="ref" data-source="model-b#grade.A">model-b#grade.A</span></td></tr>
+<tr><th scope="row"><span data-source="model-b#grade.B">B</span></th><td><span data-source="model-b#grade.B">50</span></td><td><span class="ref" data-source="model-b#grade.B">model-b#grade.B</span></td></tr>
+<tr><th scope="row"><span data-source="model-b#grade.C">C</span></th><td><span data-source="model-b#grade.C">30</span></td><td><span class="ref" data-source="model-b#grade.C">model-b#grade.C</span></td></tr>
+<tr><th scope="row"><span data-source="model-b#grade.D">D</span></th><td><span data-source="model-b#grade.D">0</span></td><td><span class="ref" data-source="model-b#grade.D">model-b#grade.D</span></td></tr>
+</tbody></table>
+<h2>Fit bands</h2>
+<table>
+<caption>Bands, tried in this order</caption>
+<thead><tr>
+<th scope="col">Band</th>
+<th scope="col">Label</th>
+<th scope="col">Field</th>
+<th scope="col">Match</th>
+<th scope="col">Values</th>
+<th scope="col">Points</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="model-b#seniority-exec">seniority-exec</span></th><td><span data-source="model-b#seniority-exec">Executive or director title</span></td><td><span data-source="model-b#seniority">contact.jobtitle</span></td><td><span data-source="model-b#seniority-exec">has_words</span></td><td><span data-source="model-b#seniority-exec">chief, ceo, cfo, cmo, coo, cro, cto, vp, svp, evp, vice president, head of, director</span></td><td><span data-source="model-b#seniority-exec">15</span></td><td><span class="ref" data-source="model-b#seniority-exec">model-b#seniority-exec</span> <span class="ref" data-source="model-b#seniority">model-b#seniority</span></td></tr>
+<tr><th scope="row"><span data-source="model-b#seniority-manager">seniority-manager</span></th><td><span data-source="model-b#seniority-manager">Manager or lead title</span></td><td><span data-source="model-b#seniority">contact.jobtitle</span></td><td><span data-source="model-b#seniority-manager">has_words</span></td><td><span data-source="model-b#seniority-manager">manager, lead</span></td><td><span data-source="model-b#seniority-manager">10</span></td><td><span class="ref" data-source="model-b#seniority-manager">model-b#seniority-manager</span> <span class="ref" data-source="model-b#seniority">model-b#seniority</span></td></tr>
+<tr><th scope="row"><span data-source="model-b#size-50-1999">size-50-1999</span></th><td><span data-source="model-b#size-50-1999">50 to 1999 employees</span></td><td><span data-source="model-b#company-size">company.numberofemployees</span></td><td><span data-source="model-b#size-50-1999">int_between</span></td><td><span data-source="model-b#size-50-1999">50 to 1999</span></td><td><span data-source="model-b#size-50-1999">10</span></td><td><span class="ref" data-source="model-b#size-50-1999">model-b#size-50-1999</span> <span class="ref" data-source="model-b#company-size">model-b#company-size</span></td></tr>
+<tr><th scope="row"><span data-source="model-b#industry-target">industry-target</span></th><td><span data-source="model-b#industry-target">Target industry</span></td><td><span data-source="model-b#industry">company.industry</span></td><td><span data-source="model-b#industry-target">in</span></td><td><span data-source="model-b#industry-target">COMPUTER_SOFTWARE, FINANCIAL_SERVICES</span></td><td><span data-source="model-b#industry-target">5</span></td><td><span class="ref" data-source="model-b#industry-target">model-b#industry-target</span> <span class="ref" data-source="model-b#industry">model-b#industry</span></td></tr>
+</tbody></table>
+<h2>Decay</h2>
+<table>
+<caption>Percent of points kept by age</caption>
+<thead><tr>
+<th scope="col">Age in days, at most</th>
+<th scope="col">Percent</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="model-b#decay">14</span></th><td><span data-source="model-b#decay">100</span></td><td><span class="ref" data-source="model-b#decay">model-b#decay</span></td></tr>
+<tr><th scope="row"><span data-source="model-b#decay">45</span></th><td><span data-source="model-b#decay">50</span></td><td><span class="ref" data-source="model-b#decay">model-b#decay</span></td></tr>
+</tbody></table>
+<h2>Engagement rules</h2>
+<table>
+<caption>One rule per event type</caption>
+<thead><tr>
+<th scope="col">Rule</th>
+<th scope="col">Label</th>
+<th scope="col">Event type</th>
+<th scope="col">Points</th>
+<th scope="col">Cap</th>
+<th scope="col">Decays</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="model-b#eng-meeting">eng-meeting</span></th><td><span data-source="model-b#eng-meeting">Meetings booked</span></td><td><span data-source="model-b#eng-meeting">meeting_booked</span></td><td><span data-source="model-b#eng-meeting">30</span></td><td><span data-source="model-b#eng-meeting">30</span></td><td>yes</td><td><span class="ref" data-source="model-b#eng-meeting">model-b#eng-meeting</span></td></tr>
+<tr><th scope="row"><span data-source="model-b#eng-form">eng-form</span></th><td><span data-source="model-b#eng-form">Form submissions</span></td><td><span data-source="model-b#eng-form">form_submission</span></td><td><span data-source="model-b#eng-form">15</span></td><td><span data-source="model-b#eng-form">30</span></td><td>yes</td><td><span class="ref" data-source="model-b#eng-form">model-b#eng-form</span></td></tr>
+<tr><th scope="row"><span data-source="model-b#eng-pricing">eng-pricing</span></th><td><span data-source="model-b#eng-pricing">Pricing page views</span></td><td><span data-source="model-b#eng-pricing">pricing_page_view</span></td><td><span data-source="model-b#eng-pricing">10</span></td><td><span data-source="model-b#eng-pricing">20</span></td><td>yes</td><td><span class="ref" data-source="model-b#eng-pricing">model-b#eng-pricing</span></td></tr>
+<tr><th scope="row"><span data-source="model-b#eng-webinar">eng-webinar</span></th><td><span data-source="model-b#eng-webinar">Webinars attended</span></td><td><span data-source="model-b#eng-webinar">webinar_attended</span></td><td><span data-source="model-b#eng-webinar">5</span></td><td><span data-source="model-b#eng-webinar">10</span></td><td>yes</td><td><span class="ref" data-source="model-b#eng-webinar">model-b#eng-webinar</span></td></tr>
+<tr><th scope="row"><span data-source="model-b#eng-click">eng-click</span></th><td><span data-source="model-b#eng-click">Email clicks</span></td><td><span data-source="model-b#eng-click">email_click</span></td><td><span data-source="model-b#eng-click">2</span></td><td><span data-source="model-b#eng-click">6</span></td><td>yes</td><td><span class="ref" data-source="model-b#eng-click">model-b#eng-click</span></td></tr>
+<tr><th scope="row"><span data-source="model-b#eng-unsubscribe">eng-unsubscribe</span></th><td><span data-source="model-b#eng-unsubscribe">Unsubscribed</span></td><td><span data-source="model-b#eng-unsubscribe">unsubscribe</span></td><td><span data-source="model-b#eng-unsubscribe">-30</span></td><td><span data-source="model-b#eng-unsubscribe">-30</span></td><td>no</td><td><span class="ref" data-source="model-b#eng-unsubscribe">model-b#eng-unsubscribe</span></td></tr>
+</tbody></table>
+</body>
+</html>

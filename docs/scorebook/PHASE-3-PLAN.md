@@ -8,7 +8,7 @@ Done means: CI green; the report renders offline from `illustrative-12` with mod
 every page; every number on `backtest.html` and `compare.html` equals the JSON of the matching command; two runs
 give byte-identical folders; `PHASE-4-PLAN.md` written.
 
-**This plan is not started.** Phase 2 stopped after writing it.
+**Built 2026-12-07** (D-057 to D-059).
 
 ## 1. What Phase 2 leaves in place
 

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-source="contacts.csv#K07">Contact K07</title>
+<style>body{background:#ffffff;color:#1a1a1a;font-family:system-ui,sans-serif;margin:2em;line-height:1.5}a{color:#0b4f9c}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #767676;padding:.25em .5em;text-align:left;vertical-align:top}.ref{color:#505050;font-family:ui-monospace,monospace;font-size:.85em;margin-right:.5em;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<p><strong>Synthetic data. Illustrative model.</strong></p>
+<p><strong>These figures describe invented records and say nothing about any real funnel.</strong></p>
+<p>Scores are under model <span data-source="run#model">model-a</span>. The comparison page sets model <span data-source="run#model_b">model-b</span> beside it. Cut-off <span data-source="run#cutoff">2026-09-01T00:00:00Z</span>. Window <span data-source="run#window_days">90</span> days. <a href="../index.html">Back to the index</a>.</p>
+<h1><span data-source="contacts.csv#K07">K07</span> <span data-source="contacts.csv#K07">Ines Castellane</span></h1>
+<p>Score <span data-source="result#K07.score">58</span>, grade <span data-source="result#K07.grade">B</span>: fit <span data-source="result#K07.fit">50</span> plus engagement <span data-source="result#K07.engagement">8</span>. Rank <span data-source="result#K07.rank">3</span>. </p>
+<h2>Reasons</h2>
+<table>
+<caption>The reasons add up to the score</caption>
+<thead><tr>
+<th scope="col">Reason</th>
+<th scope="col">Points</th>
+<th scope="col">Running total</th>
+<th scope="col">Detail</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="result#K07.reasons">Executive or director title</span></th><td><span data-source="result#K07.reasons">+25</span></td><td><span data-source="result#K07.reasons">25</span></td><td><span data-source="result#K07.reasons">jobtitle &quot;Head of Demand Generation&quot;</span></td><td><span class="ref" data-source="result#K07.reasons">result#K07.reasons</span> <span class="ref" data-source="contacts.csv#K07.jobtitle">contacts.csv#K07.jobtitle</span> <span class="ref" data-source="model-a#seniority-exec">model-a#seniority-exec</span></td></tr>
+<tr><th scope="row"><span data-source="result#K07.reasons">200 to 1999 employees</span></th><td><span data-source="result#K07.reasons">+15</span></td><td><span data-source="result#K07.reasons">40</span></td><td><span data-source="result#K07.reasons">numberofemployees 800</span></td><td><span class="ref" data-source="result#K07.reasons">result#K07.reasons</span> <span class="ref" data-source="companies.csv#C05.numberofemployees">companies.csv#C05.numberofemployees</span> <span class="ref" data-source="model-a#size-200-1999">model-a#size-200-1999</span></td></tr>
+<tr><th scope="row"><span data-source="result#K07.reasons">Target industry</span></th><td><span data-source="result#K07.reasons">+10</span></td><td><span data-source="result#K07.reasons">50</span></td><td><span data-source="result#K07.reasons">industry COMPUTER_SOFTWARE</span></td><td><span class="ref" data-source="result#K07.reasons">result#K07.reasons</span> <span class="ref" data-source="companies.csv#C05.industry">companies.csv#C05.industry</span> <span class="ref" data-source="model-a#industry-target">model-a#industry-target</span></td></tr>
+<tr><th scope="row"><span data-source="result#K07.reasons">Target country</span></th><td><span data-source="result#K07.reasons">+5</span></td><td><span data-source="result#K07.reasons">55</span></td><td><span data-source="result#K07.reasons">country &quot;United States&quot;</span></td><td><span class="ref" data-source="result#K07.reasons">result#K07.reasons</span> <span class="ref" data-source="companies.csv#C05.country">companies.csv#C05.country</span> <span class="ref" data-source="model-a#country-target">model-a#country-target</span></td></tr>
+<tr><th scope="row"><span data-source="result#K07.reasons">Fit cannot go above its cap</span></th><td><span data-source="result#K07.reasons">-5</span></td><td><span data-source="result#K07.reasons">50</span></td><td><span data-source="result#K07.reasons">raw 55, held at 50</span></td><td><span class="ref" data-source="result#K07.reasons">result#K07.reasons</span> <span class="ref" data-source="model-a#fit">model-a#fit</span></td></tr>
+<tr><th scope="row"><span data-source="result#K07.reasons">Pricing page views</span></th><td><span data-source="result#K07.reasons">+8</span></td><td><span data-source="result#K07.reasons">58</span></td><td><span data-source="result#K07.reasons">1 event: E028 0 days old at 100%</span></td><td><span class="ref" data-source="result#K07.reasons">result#K07.reasons</span> <span class="ref" data-source="events.csv#E028">events.csv#E028</span> <span class="ref" data-source="model-a#eng-pricing">model-a#eng-pricing</span></td></tr>
+</tbody></table>
+<h2>Not scored</h2>
+<p>Nothing.</p>
+<h2>Cells read</h2>
+<table>
+<caption>Rows and cells behind the reasons and gaps</caption>
+<thead><tr>
+<th scope="col">Reference</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="contacts.csv#K07.jobtitle">contacts.csv#K07.jobtitle</span></th><td><span data-source="contacts.csv#K07.jobtitle">Head of Demand Generation</span></td><td><span class="ref" data-source="contacts.csv#K07.jobtitle">contacts.csv#K07.jobtitle</span></td></tr>
+<tr><th scope="row"><span data-source="companies.csv#C05.numberofemployees">companies.csv#C05.numberofemployees</span></th><td><span data-source="companies.csv#C05.numberofemployees">800</span></td><td><span class="ref" data-source="companies.csv#C05.numberofemployees">companies.csv#C05.numberofemployees</span></td></tr>
+<tr><th scope="row"><span data-source="companies.csv#C05.industry">companies.csv#C05.industry</span></th><td><span data-source="companies.csv#C05.industry">COMPUTER_SOFTWARE</span></td><td><span class="ref" data-source="companies.csv#C05.industry">companies.csv#C05.industry</span></td></tr>
+<tr><th scope="row"><span data-source="companies.csv#C05.country">companies.csv#C05.country</span></th><td><span data-source="companies.csv#C05.country">United States</span></td><td><span class="ref" data-source="companies.csv#C05.country">companies.csv#C05.country</span></td></tr>
+<tr><th scope="row"><span data-source="events.csv#E028">events.csv#E028</span></th><td><span data-source="events.csv#E028">pricing_page_view at 2026-09-01T00:00:00Z</span></td><td><span class="ref" data-source="events.csv#E028">events.csv#E028</span></td></tr>
+</tbody></table>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-source="contacts.csv#K02">Contact K02</title>
+<style>body{background:#ffffff;color:#1a1a1a;font-family:system-ui,sans-serif;margin:2em;line-height:1.5}a{color:#0b4f9c}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #767676;padding:.25em .5em;text-align:left;vertical-align:top}.ref{color:#505050;font-family:ui-monospace,monospace;font-size:.85em;margin-right:.5em;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<p><strong>Synthetic data. Illustrative model.</strong></p>
+<p><strong>These figures describe invented records and say nothing about any real funnel.</strong></p>
+<p>Scores are under model <span data-source="run#model">model-a</span>. The comparison page sets model <span data-source="run#model_b">model-b</span> beside it. Cut-off <span data-source="run#cutoff">2026-09-01T00:00:00Z</span>. Window <span data-source="run#window_days">90</span> days. <a href="../index.html">Back to the index</a>.</p>
+<h1><span data-source="contacts.csv#K02">K02</span> <span data-source="contacts.csv#K02">Tobias Ekwueme</span></h1>
+<p>Score <span data-source="result#K02.score">50</span>, grade <span data-source="result#K02.grade">B</span>: fit <span data-source="result#K02.fit">30</span> plus engagement <span data-source="result#K02.engagement">20</span>. Rank <span data-source="result#K02.rank">5</span>. </p>
+<h2>Reasons</h2>
+<table>
+<caption>The reasons add up to the score</caption>
+<thead><tr>
+<th scope="col">Reason</th>
+<th scope="col">Points</th>
+<th scope="col">Running total</th>
+<th scope="col">Detail</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="result#K02.reasons">Manager or lead title</span></th><td><span data-source="result#K02.reasons">+10</span></td><td><span data-source="result#K02.reasons">10</span></td><td><span data-source="result#K02.reasons">jobtitle &quot;Marketing Operations Manager&quot;</span></td><td><span class="ref" data-source="result#K02.reasons">result#K02.reasons</span> <span class="ref" data-source="contacts.csv#K02.jobtitle">contacts.csv#K02.jobtitle</span> <span class="ref" data-source="model-a#seniority-manager">model-a#seniority-manager</span></td></tr>
+<tr><th scope="row"><span data-source="result#K02.reasons">50 to 199 employees</span></th><td><span data-source="result#K02.reasons">+10</span></td><td><span data-source="result#K02.reasons">20</span></td><td><span data-source="result#K02.reasons">numberofemployees 120</span></td><td><span class="ref" data-source="result#K02.reasons">result#K02.reasons</span> <span class="ref" data-source="companies.csv#C03.numberofemployees">companies.csv#C03.numberofemployees</span> <span class="ref" data-source="model-a#size-50-199">model-a#size-50-199</span></td></tr>
+<tr><th scope="row"><span data-source="result#K02.reasons">Adjacent industry</span></th><td><span data-source="result#K02.reasons">+5</span></td><td><span data-source="result#K02.reasons">25</span></td><td><span data-source="result#K02.reasons">industry HOSPITAL_HEALTH_CARE</span></td><td><span class="ref" data-source="result#K02.reasons">result#K02.reasons</span> <span class="ref" data-source="companies.csv#C03.industry">companies.csv#C03.industry</span> <span class="ref" data-source="model-a#industry-adjacent">model-a#industry-adjacent</span></td></tr>
+<tr><th scope="row"><span data-source="result#K02.reasons">Target country</span></th><td><span data-source="result#K02.reasons">+5</span></td><td><span data-source="result#K02.reasons">30</span></td><td><span data-source="result#K02.reasons">country Canada</span></td><td><span class="ref" data-source="result#K02.reasons">result#K02.reasons</span> <span class="ref" data-source="companies.csv#C03.country">companies.csv#C03.country</span> <span class="ref" data-source="model-a#country-target">model-a#country-target</span></td></tr>
+<tr><th scope="row"><span data-source="result#K02.reasons">Form submissions</span></th><td><span data-source="result#K02.reasons">+5</span></td><td><span data-source="result#K02.reasons">35</span></td><td><span data-source="result#K02.reasons">1 event: E013 20 days old at 50%</span></td><td><span class="ref" data-source="result#K02.reasons">result#K02.reasons</span> <span class="ref" data-source="events.csv#E013">events.csv#E013</span> <span class="ref" data-source="model-a#eng-form">model-a#eng-form</span></td></tr>
+<tr><th scope="row"><span data-source="result#K02.reasons">Webinars attended</span></th><td><span data-source="result#K02.reasons">+6</span></td><td><span data-source="result#K02.reasons">41</span></td><td><span data-source="result#K02.reasons">1 event: E014 6 days old at 100%</span></td><td><span class="ref" data-source="result#K02.reasons">result#K02.reasons</span> <span class="ref" data-source="events.csv#E014">events.csv#E014</span> <span class="ref" data-source="model-a#eng-webinar">model-a#eng-webinar</span></td></tr>
+<tr><th scope="row"><span data-source="result#K02.reasons">Email clicks</span></th><td><span data-source="result#K02.reasons">+9</span></td><td><span data-source="result#K02.reasons">50</span></td><td><span data-source="result#K02.reasons">4 events: E018 4 days old at 100%, E017 3 days old at 100%, E016 2 days old at 100%, E015 1 day old at 100% = 12, capped at 9</span></td><td><span class="ref" data-source="result#K02.reasons">result#K02.reasons</span> <span class="ref" data-source="events.csv#E018">events.csv#E018</span> <span class="ref" data-source="events.csv#E017">events.csv#E017</span> <span class="ref" data-source="events.csv#E016">events.csv#E016</span> <span class="ref" data-source="events.csv#E015">events.csv#E015</span> <span class="ref" data-source="model-a#eng-click">model-a#eng-click</span></td></tr>
+</tbody></table>
+<h2>Not scored</h2>
+<p>Nothing.</p>
+<h2>Cells read</h2>
+<table>
+<caption>Rows and cells behind the reasons and gaps</caption>
+<thead><tr>
+<th scope="col">Reference</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="contacts.csv#K02.jobtitle">contacts.csv#K02.jobtitle</span></th><td><span data-source="contacts.csv#K02.jobtitle">Marketing Operations Manager</span></td><td><span class="ref" data-source="contacts.csv#K02.jobtitle">contacts.csv#K02.jobtitle</span></td></tr>
+<tr><th scope="row"><span data-source="companies.csv#C03.numberofemployees">companies.csv#C03.numberofemployees</span></th><td><span data-source="companies.csv#C03.numberofemployees">120</span></td><td><span class="ref" data-source="companies.csv#C03.numberofemployees">companies.csv#C03.numberofemployees</span></td></tr>
+<tr><th scope="row"><span data-source="companies.csv#C03.industry">companies.csv#C03.industry</span></th><td><span data-source="companies.csv#C03.industry">HOSPITAL_HEALTH_CARE</span></td><td><span class="ref" data-source="companies.csv#C03.industry">companies.csv#C03.industry</span></td></tr>
+<tr><th scope="row"><span data-source="companies.csv#C03.country">companies.csv#C03.country</span></th><td><span data-source="companies.csv#C03.country">Canada</span></td><td><span class="ref" data-source="companies.csv#C03.country">companies.csv#C03.country</span></td></tr>
+<tr><th scope="row"><span data-source="events.csv#E013">events.csv#E013</span></th><td><span data-source="events.csv#E013">form_submission at 2026-08-11T14:00:00Z</span></td><td><span class="ref" data-source="events.csv#E013">events.csv#E013</span></td></tr>
+<tr><th scope="row"><span data-source="events.csv#E014">events.csv#E014</span></th><td><span data-source="events.csv#E014">webinar_attended at 2026-08-25T17:00:00Z</span></td><td><span class="ref" data-source="events.csv#E014">events.csv#E014</span></td></tr>
+<tr><th scope="row"><span data-source="events.csv#E018">events.csv#E018</span></th><td><span data-source="events.csv#E018">email_click at 2026-08-27T09:00:00Z</span></td><td><span class="ref" data-source="events.csv#E018">events.csv#E018</span></td></tr>
+<tr><th scope="row"><span data-source="events.csv#E017">events.csv#E017</span></th><td><span data-source="events.csv#E017">email_click at 2026-08-28T09:00:00Z</span></td><td><span class="ref" data-source="events.csv#E017">events.csv#E017</span></td></tr>
+<tr><th scope="row"><span data-source="events.csv#E016">events.csv#E016</span></th><td><span data-source="events.csv#E016">email_click at 2026-08-29T09:00:00Z</span></td><td><span class="ref" data-source="events.csv#E016">events.csv#E016</span></td></tr>
+<tr><th scope="row"><span data-source="events.csv#E015">events.csv#E015</span></th><td><span data-source="events.csv#E015">email_click at 2026-08-30T09:00:00Z</span></td><td><span class="ref" data-source="events.csv#E015">events.csv#E015</span></td></tr>
+</tbody></table>
+</body>
+</html>

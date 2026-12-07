@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-source="contacts.csv#K09">Contact K09</title>
+<style>body{background:#ffffff;color:#1a1a1a;font-family:system-ui,sans-serif;margin:2em;line-height:1.5}a{color:#0b4f9c}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #767676;padding:.25em .5em;text-align:left;vertical-align:top}.ref{color:#505050;font-family:ui-monospace,monospace;font-size:.85em;margin-right:.5em;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<p><strong>Synthetic data. Illustrative model.</strong></p>
+<p><strong>These figures describe invented records and say nothing about any real funnel.</strong></p>
+<p>Scores are under model <span data-source="run#model">model-a</span>. The comparison page sets model <span data-source="run#model_b">model-b</span> beside it. Cut-off <span data-source="run#cutoff">2026-09-01T00:00:00Z</span>. Window <span data-source="run#window_days">90</span> days. <a href="../index.html">Back to the index</a>.</p>
+<h1><span data-source="contacts.csv#K09">K09</span> <span data-source="contacts.csv#K09">Rosalind Finch</span></h1>
+<p>Score <span data-source="result#K09.score">30</span>, grade <span data-source="result#K09.grade">C</span>: fit <span data-source="result#K09.fit">30</span> plus engagement <span data-source="result#K09.engagement">0</span>. Rank <span data-source="result#K09.rank">8</span>. </p>
+<h2>Reasons</h2>
+<table>
+<caption>The reasons add up to the score</caption>
+<thead><tr>
+<th scope="col">Reason</th>
+<th scope="col">Points</th>
+<th scope="col">Running total</th>
+<th scope="col">Detail</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="result#K09.reasons">200 to 1999 employees</span></th><td><span data-source="result#K09.reasons">+15</span></td><td><span data-source="result#K09.reasons">15</span></td><td><span data-source="result#K09.reasons">numberofemployees 450</span></td><td><span class="ref" data-source="result#K09.reasons">result#K09.reasons</span> <span class="ref" data-source="companies.csv#C01.numberofemployees">companies.csv#C01.numberofemployees</span> <span class="ref" data-source="model-a#size-200-1999">model-a#size-200-1999</span></td></tr>
+<tr><th scope="row"><span data-source="result#K09.reasons">Target industry</span></th><td><span data-source="result#K09.reasons">+10</span></td><td><span data-source="result#K09.reasons">25</span></td><td><span data-source="result#K09.reasons">industry COMPUTER_SOFTWARE</span></td><td><span class="ref" data-source="result#K09.reasons">result#K09.reasons</span> <span class="ref" data-source="companies.csv#C01.industry">companies.csv#C01.industry</span> <span class="ref" data-source="model-a#industry-target">model-a#industry-target</span></td></tr>
+<tr><th scope="row"><span data-source="result#K09.reasons">Target country</span></th><td><span data-source="result#K09.reasons">+5</span></td><td><span data-source="result#K09.reasons">30</span></td><td><span data-source="result#K09.reasons">country &quot;United States&quot;</span></td><td><span class="ref" data-source="result#K09.reasons">result#K09.reasons</span> <span class="ref" data-source="companies.csv#C01.country">companies.csv#C01.country</span> <span class="ref" data-source="model-a#country-target">model-a#country-target</span></td></tr>
+</tbody></table>
+<h2>Not scored</h2>
+<table>
+<caption>Gaps</caption>
+<thead><tr>
+<th scope="col">What</th>
+<th scope="col">Why</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="model-a#seniority">seniority</span></th><td>blank</td><td><span class="ref" data-source="model-a#seniority">model-a#seniority</span></td></tr>
+</tbody></table>
+<h2>Cells read</h2>
+<table>
+<caption>Rows and cells behind the reasons and gaps</caption>
+<thead><tr>
+<th scope="col">Reference</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="companies.csv#C01.numberofemployees">companies.csv#C01.numberofemployees</span></th><td><span data-source="companies.csv#C01.numberofemployees">450</span></td><td><span class="ref" data-source="companies.csv#C01.numberofemployees">companies.csv#C01.numberofemployees</span></td></tr>
+<tr><th scope="row"><span data-source="companies.csv#C01.industry">companies.csv#C01.industry</span></th><td><span data-source="companies.csv#C01.industry">COMPUTER_SOFTWARE</span></td><td><span class="ref" data-source="companies.csv#C01.industry">companies.csv#C01.industry</span></td></tr>
+<tr><th scope="row"><span data-source="companies.csv#C01.country">companies.csv#C01.country</span></th><td><span data-source="companies.csv#C01.country">United States</span></td><td><span class="ref" data-source="companies.csv#C01.country">companies.csv#C01.country</span></td></tr>
+<tr><th scope="row"><span data-source="contacts.csv#K09.jobtitle">contacts.csv#K09.jobtitle</span></th><td><span data-source="contacts.csv#K09.jobtitle">blank</span></td><td><span class="ref" data-source="contacts.csv#K09.jobtitle">contacts.csv#K09.jobtitle</span></td></tr>
+</tbody></table>
+</body>
+</html>

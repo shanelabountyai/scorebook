@@ -89,7 +89,7 @@ def _days(n: int) -> str:
     return f"{n} day old" if n == 1 else f"{n} days old"
 
 
-def _detail_text(r: Reason, model: Model) -> str:
+def detail_text(r: Reason, model: Model) -> str:
     d = r.detail
     if r.kind == "fit":
         column = str(d["field"]).split(".", 1)[1]
@@ -130,7 +130,7 @@ def explain_text(result: Result, contact: Contact, model: Model, as_of: str, lab
         f"(fit {result.fit} + engagement {result.engagement})  {model_id} as of {as_of}"
     )
     label_w = max([31, *(len(r.label) for r in result.reasons)])
-    details = [_detail_text(r, model) for r in result.reasons]
+    details = [detail_text(r, model) for r in result.reasons]
     detail_w = max([43, *(len(d) for d in details)])
     for r, detail in zip(result.reasons, details, strict=True):
         lines.append(f"  {r.points:>+3d}  {r.label:<{label_w}}  {detail:<{detail_w}}  {_sources_text(r)}")

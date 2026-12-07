@@ -7,10 +7,11 @@ models side by side, and writes a static HTML report in which every number names
 
 ## Scope and honesty
 
-> **Status: Phase 2 in progress.** `validate`, `score`, `explain`, `backtest`, `compare`, `train` and `check`
-> work. `train` turns a logistic spec into trained weights, scored like a points model (not an exact logistic
-> regression, D-050), on a 300-contact data set written by a seeded generator. The HTML report is not built
-> yet.
+> **Status: Phase 3 built.** `validate`, `score`, `explain`, `backtest`, `compare`, `train`, `report` and
+> `check` work. `train` turns a logistic spec into trained weights, scored like a points model (not an exact
+> logistic regression, D-050), on a 300-contact data set written by a seeded generator. `report` writes static
+> HTML; [an example from invented records](examples/report-illustrative-12/) is checked in. The demo and
+> closeout (Phase 4) are not done. Not deployed.
 >
 > **Synthetic data only.** Every person, company, deal and event is invented. Addresses are under
 > `example.com`. The column names are shaped like a HubSpot export's and were not copied from, or checked
@@ -54,6 +55,7 @@ uv run scorebook explain K04 --data fixtures/datasets/illustrative-12 --model fi
 uv run scorebook backtest --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --cutoff 2026-09-01T00:00:00Z
 uv run scorebook compare  --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --contact K10
 uv run scorebook check fixtures/cases/s01-model-a-at-s.yaml
+uv run scorebook report   --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out /tmp/scorebook-report
 uv run scorebook train    --data fixtures/datasets/synthetic-300 --spec fixtures/models/illustrative-logistic-spec.yaml --cutoff 2026-09-01T00:00:00Z --out /tmp/trained-logistic-a.yaml
 uv run scorebook compare  --data fixtures/datasets/synthetic-300 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/trained-logistic-a.yaml --cutoff 2026-09-01T00:00:00Z
 ```
@@ -68,8 +70,7 @@ scorebook 0.1.0
 Synthetic data only. Illustrative models. Not deployed. No network, no model call.
 ```
 
-That output is asserted by `tests/test_cli.py`. Until the open pull request merges, `train` and the
-300-contact data set are on the `phase-2b` branch. Figures on that data set describe the generator's invented
+That output is asserted by `tests/test_cli.py`. Figures on that data set describe the generator's invented
 rule (printed in its `dataset.yaml`) and nothing else.
 
 ## Where to read
@@ -80,7 +81,9 @@ rule (printed in its `dataset.yaml`) and nothing else.
 | [`docs/scorebook/DECISIONS.md`](docs/scorebook/DECISIONS.md) | Every judgment call, numbered. Outranks the PRD |
 | [`docs/scorebook/IMPLEMENTATION_PLAN.md`](docs/scorebook/IMPLEMENTATION_PLAN.md) | Phases 0 to 4 with exit criteria |
 | [`docs/scorebook/PHASE-1-PLAN.md`](docs/scorebook/PHASE-1-PLAN.md) | Phase 1, built: the pure scoring engine |
-| [`docs/scorebook/PHASE-2-PLAN.md`](docs/scorebook/PHASE-2-PLAN.md) | The next phase: backtest, comparison, the logistic model and the larger data set |
+| [`docs/scorebook/PHASE-2-PLAN.md`](docs/scorebook/PHASE-2-PLAN.md) | Phase 2, built: backtest, comparison, the logistic model and the larger data set |
+| [`docs/scorebook/PHASE-3-PLAN.md`](docs/scorebook/PHASE-3-PLAN.md) | Phase 3, built: the static HTML report |
+| [`docs/scorebook/PHASE-4-PLAN.md`](docs/scorebook/PHASE-4-PLAN.md) | The next phase: demo and closeout |
 | [`examples/`](examples/) | Output written by the CLI, checked for drift |
 | [`fixtures/README.md`](fixtures/README.md) | The golden case format |
 | [`NEXT.md`](NEXT.md) | Where the project is, the gate output, and Shane's next steps |

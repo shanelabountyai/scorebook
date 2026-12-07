@@ -1,0 +1,60 @@
+Synthetic data. Illustrative model.
+These figures describe invented records and say nothing about any real funnel.
+model-a (A) and model-b (B) over illustrative-12, cut-off 2026-09-01T00:00:00Z, window 90 days, window end 2026-11-30T00:00:00Z
+contact  A score  A grade  B score  B grade  delta  outcome
+K10           55  B             32  C          -23  won
+K04           40  C             20  D          -20  won
+K07           58  B             40  C          -18  won
+K09           30  C             15  D          -15  no_outcome
+K02           50  B             38  C          -12  lost
+K05           35  C             45  C          +10  no_outcome
+K03            5  D              0  D           -5  lost
+K11           74  A             72  A           -2  won
+K12           21  D             20  D           -1  lost
+K01          100  A            100  A           +0  won
+Grade movement (A to B):
+  A to A: 2 (K01, K11)
+  B to C: 3 (K02, K07, K10)
+  C to C: 1 (K05)
+  C to D: 2 (K04, K09)
+  D to D: 2 (K03, K12)
+Hot under A only: K02 (lost), K07 (won), K10 (won)
+Hot under B only: none
+Backtest figures, model-a (A):
+  Population 10: won 5, lost 3, no outcome 2
+  grade  contacts  won  lost  no outcome  win rate
+  A             2    2     0           0  2 of 2, 100.00%
+  B             3    2     1           0  2 of 3, 66.67%
+  C             3    1     0           2  1 of 1, 100.00%
+  D             2    0     2           0  0 of 2, 0.00%
+  Overall win rate: 5 of 8, 62.50%
+  At the hot threshold (score >= 50), decided contacts only:
+    hot and won 4, hot and lost 1, not hot and won 1, not hot and lost 2
+    of the hot contacts, won: 4 of 5, 80.00%
+    of the won contacts, hot: 4 of 5, 80.00%
+  Pair ordering, 15 won-lost pairs: in order 14, out of order 1, tied 0; 28 of 30, 93.33%
+Backtest figures, model-b (B):
+  Population 10: won 5, lost 3, no outcome 2
+  grade  contacts  won  lost  no outcome  win rate
+  A             2    2     0           0  2 of 2, 100.00%
+  B             0    0     0           0  0 of 0, n/a
+  C             4    2     1           1  2 of 3, 66.67%
+  D             4    1     2           1  1 of 3, 33.33%
+  Overall win rate: 5 of 8, 62.50%
+  At the hot threshold (score >= 50), decided contacts only:
+    hot and won 2, hot and lost 0, not hot and won 3, not hot and lost 3
+    of the hot contacts, won: 2 of 2, 100.00%
+    of the won contacts, hot: 2 of 5, 40.00%
+  Pair ordering, 15 won-lost pairs: in order 12, out of order 2, tied 1; 25 of 30, 83.33%
+Reason difference for K10 (B minus A):
+reason                             A       B  difference
+seniority-manager                 10      10          +0
+size-200-1999                     15  absent         -15
+industry-target                   10       5          -5
+country-target                     5  absent          -5
+eng-webinar                       10       7          -3
+eng-open                           5  absent          -5
+size-50-1999                  absent      10         +10
+total                                                -23
+Limit 1, property snapshots: the CSV files hold each property's value on the day of the export, not on the cut-off day. If a job title or a company's size was edited after the cut-off, this backtest scored the edited value. scorebook cannot see that from the files and does not claim the backtest is free of leakage.
+Limit 2, open deals: a contact with an open deal at the cut-off is in the population. Its engagement may partly be the sales process itself (a booked meeting), which flatters any engagement rule.

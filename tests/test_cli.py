@@ -31,7 +31,7 @@ def test_no_arguments_shows_help() -> None:
 
 
 def test_unknown_command_exits_2() -> None:
-    assert runner.invoke(app, ["backtest"]).exit_code == 2  # Phase 2
+    assert runner.invoke(app, ["report"]).exit_code == 2  # Phase 3
 
 
 @pytest.mark.parametrize(

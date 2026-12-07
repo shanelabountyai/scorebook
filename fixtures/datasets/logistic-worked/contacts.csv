@@ -1,0 +1,8 @@
+hs_object_id,email,firstname,lastname,jobtitle,associatedcompanyid,createdate,lifecyclestage
+L01,ines.marrow@freemail.example.com,Ines,Marrow,VP of Sales,,2026-03-01T00:00:00Z,customer
+L02,oren.vashti@freemail.example.com,Oren,Vashti,Director of Operations,,2026-03-01T00:00:00Z,customer
+L03,pell.okafor@freemail.example.com,Pell,Okafor,Sales Analyst,,2026-03-01T00:00:00Z,customer
+L04,runa.tesk@freemail.example.com,Runa,Tesk,VP Finance,,2026-03-01T00:00:00Z,other
+L05,saul.brennick@freemail.example.com,Saul,Brennick,Analyst,,2026-03-01T00:00:00Z,other
+L06,tamsin.quell@freemail.example.com,Tamsin,Quell,Office Coordinator,,2026-03-01T00:00:00Z,other
+L07,ulla.denhart@freemail.example.com,Ulla,Denhart,VP Marketing,,2026-05-10T00:00:00Z,customer

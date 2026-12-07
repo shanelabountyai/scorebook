@@ -7,8 +7,9 @@ models side by side, and writes a static HTML report in which every number names
 
 ## Scope and honesty
 
-> **Status: Phase 2 in progress.** `validate`, `score`, `explain`, `backtest`, `compare` and `check` work on
-> the illustrative data set. The logistic model, the larger seeded data set and the HTML report are not built
+> **Status: Phase 2 in progress.** `validate`, `score`, `explain`, `backtest`, `compare`, `train` and `check`
+> work. `train` turns a logistic spec into trained weights, scored like a points model (not an exact logistic
+> regression, D-050), on a 300-contact data set written by a seeded generator. The HTML report is not built
 > yet.
 >
 > **Synthetic data only.** Every person, company, deal and event is invented. Addresses are under
@@ -35,10 +36,10 @@ A Lab Intelligence build-log project by Shane LaBounty, written as a portfolio p
 |---|---|
 | **Who it is for** | A marketing-ops analyst who wants the scoring model as a file they can read, diff and test before it ships. A sales leader who asks "why is this lead hot?" and wants the reasons, with points, that add up to the score. A RevOps owner who wants to see how each grade actually ended up, with the future kept out of the score |
 | **What was decided** | Points are integers and the model is a data file. Decay is a bucket table; a rule's decayed total is truncated once. Every score equals the sum of its reasons, caps and floors included. A backtest scores at a cut-off and labels by what closed in the next 90 days. Deals and `lifecyclestage` can never be scored. Rates are shown as a fraction first. Seventeen questions for Shane each have a default (PRD section 17); every call is a row in [`docs/scorebook/DECISIONS.md`](docs/scorebook/DECISIONS.md) |
-| **What was left out** | A real portal or any API. A machine-learning library (a standard-library logistic regression is planned for Phase 2, D-024). Property history, so edited properties can still leak into a backtest, and the output says so. Deal value, account-level scoring, writing scores back, deployment, any performance or accuracy claim (PRD section 15) |
+| **What was left out** | A real portal or any API. A machine-learning library: the logistic model is trained in integers with the standard library and scored as a points model (D-024, D-050). Property history, so edited properties can still leak into a backtest, and the output says so. Deal value, account-level scoring, writing scores back, deployment, any performance or accuracy claim (PRD section 15) |
 | **The complete journey** | Four CSV files and a model file go in. Each contact gets fit points from bands and engagement points from decayed events, held within caps, with a reason per contribution. `explain` prints one lead's reasons. `backtest` re-scores at a cut-off and counts won and lost by grade. `compare` puts a second model beside the first and lists who moved and why. `report` writes it all as static HTML with a source on every number |
 | **Why someone comes back in week three** | Design intent, not usage: scores decay, so the same lead scored three weeks later has different reasons, and the analyst re-runs with a new `--as-of` to see who cooled off. And once a weight change is proposed, `compare` shows which leads move before anyone edits the real model |
-| **Design** | Pure Python 3.12 with the clock passed in, no randomness and canonical JSON, so the same inputs give byte-identical output. Thirty-seven worked examples in the PRD, derived by hand, become golden tests. Ten invariants (SB-01 to SB-10), most as Hypothesis property tests. A static report with no JavaScript |
+| **Design** | Pure Python 3.12 with the clock passed in, no randomness and canonical JSON, so the same inputs give byte-identical output. Forty-one worked examples in the PRD, derived by hand, become golden tests. Ten invariants (SB-01 to SB-10), most as Hypothesis property tests. A static report with no JavaScript |
 
 ## What exists today
 
@@ -53,10 +54,12 @@ uv run scorebook explain K04 --data fixtures/datasets/illustrative-12 --model fi
 uv run scorebook backtest --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --cutoff 2026-09-01T00:00:00Z
 uv run scorebook compare  --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --contact K10
 uv run scorebook check fixtures/cases/s01-model-a-at-s.yaml
+uv run scorebook train    --data fixtures/datasets/synthetic-300 --spec fixtures/models/illustrative-logistic-spec.yaml --cutoff 2026-09-01T00:00:00Z --out /tmp/trained-logistic-a.yaml
+uv run scorebook compare  --data fixtures/datasets/synthetic-300 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/trained-logistic-a.yaml --cutoff 2026-09-01T00:00:00Z
 ```
 
 `uv sync --locked` needs the network once, to install the pinned packages (and Python 3.12 if uv does not find
-it). After that nothing touches the network. What `explain`, `score --json`, `backtest` and `compare` print is checked in under
+it). After that nothing touches the network. What `explain`, `score --json`, `backtest`, `compare` and `train` print is checked in under
 [`examples/`](examples/), and a test regenerates those files and fails if they drift. `scorebook version`
 prints:
 
@@ -65,14 +68,15 @@ scorebook 0.1.0
 Synthetic data only. Illustrative models. Not deployed. No network, no model call.
 ```
 
-That output is asserted by `tests/test_cli.py`. Until the open pull request merges, `backtest` and `compare`
-are on the `phase-2` branch (`git clone --branch phase-2 ...`).
+That output is asserted by `tests/test_cli.py`. Until the open pull request merges, `train` and the
+300-contact data set are on the `phase-2b` branch. Figures on that data set describe the generator's invented
+rule (printed in its `dataset.yaml`) and nothing else.
 
 ## Where to read
 
 | File | What it is |
 |---|---|
-| [`docs/scorebook/PRD.md`](docs/scorebook/PRD.md) | The spec: the CSV contract, the model file, scoring and decay, the reasons format, the backtest and its leakage rules, the comparison, the report, 37 worked examples, acceptance criteria, non-goals, what was not verified, and 17 decisions for Shane |
+| [`docs/scorebook/PRD.md`](docs/scorebook/PRD.md) | The spec: the CSV contract, the model file, scoring and decay, the reasons format, the backtest and its leakage rules, the comparison, the report, 41 worked examples, acceptance criteria, non-goals, what was not verified, and 17 decisions for Shane |
 | [`docs/scorebook/DECISIONS.md`](docs/scorebook/DECISIONS.md) | Every judgment call, numbered. Outranks the PRD |
 | [`docs/scorebook/IMPLEMENTATION_PLAN.md`](docs/scorebook/IMPLEMENTATION_PLAN.md) | Phases 0 to 4 with exit criteria |
 | [`docs/scorebook/PHASE-1-PLAN.md`](docs/scorebook/PHASE-1-PLAN.md) | Phase 1, built: the pure scoring engine |

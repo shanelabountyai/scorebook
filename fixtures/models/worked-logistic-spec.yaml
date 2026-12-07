@@ -1,0 +1,37 @@
+# ILLUSTRATIVE. The spec for the logistic worked examples (PRD 13.6). It holds no weights: `scorebook train`
+# writes them. Training values are in millionths. Not a recommendation.
+id: logistic-worked
+name: Logistic worked example
+illustrative: true
+hot_threshold: 50
+grades:
+  - {id: A, min_score: 80}
+  - {id: B, min_score: 50}
+  - {id: C, min_score: 20}
+  - {id: D, min_score: 0}
+fit:
+  cap: 50
+  attributes:
+    - id: seniority
+      label: Job seniority
+      field: contact.jobtitle
+      bands:
+        - {id: seniority-exec, label: Executive or director title, op: has_words, values: [vp, director]}
+engagement:
+  cap: 100
+  decay:
+    - {max_age_days: 7, percent: 100}
+    - {max_age_days: 30, percent: 50}
+  rules:
+    - {id: eng-form, label: Form submissions, event_type: form_submission, cap_events: 2, decays: true}
+training:
+  iterations: 3
+  learning_rate: 1000000     # 1.0
+  l2: 100000                 # 0.1
+  scale: 100                 # points per whole coefficient
+  sigmoid:                   # breakpoints of a piecewise-linear logistic curve, z and p in millionths
+    - {z: -4000000, p: 17986}
+    - {z: -2000000, p: 119203}
+    - {z: 0, p: 500000}
+    - {z: 2000000, p: 880797}
+    - {z: 4000000, p: 982014}

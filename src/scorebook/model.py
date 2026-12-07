@@ -9,6 +9,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
+from scorebook import clock
 from scorebook.dataset import EVENT_TYPES
 from scorebook.errors import InputError, InputErrors
 from scorebook.yamlio import load_yaml_model
@@ -76,6 +77,21 @@ class Engagement(_Strict):
     rules: list[Rule]
 
 
+class Trained(_Strict):
+    """How a logistic model was trained (PRD 6.6). Present only on a model written by ``scorebook train``."""
+
+    dataset: str
+    cutoff: str
+    window_days: int
+    features_as_of: str
+    rows: int
+    won: int
+    lost: int
+    scale: int
+    intercept: int
+    coefficients: dict[str, int]
+
+
 class Model(_Strict):
     id: str
     name: str
@@ -84,6 +100,7 @@ class Model(_Strict):
     grades: list[Grade]
     fit: Fit
     engagement: Engagement
+    trained: Trained | None = None
 
 
 def _check(m: Model, file: str) -> list[InputError]:
@@ -92,6 +109,10 @@ def _check(m: Model, file: str) -> list[InputError]:
     def err(where: str, code: str, message: str) -> None:
         errors.append(InputError(file=file, code=code, message=message, where=where))
 
+    if m.trained is not None:
+        for key in ("cutoff", "features_as_of"):
+            if not clock.is_timestamp(getattr(m.trained, key)):
+                err(f"trained.{key}", "training", "a timestamp of the form YYYY-MM-DDTHH:MM:SSZ is required")
     if m.hot_threshold < 0:
         err("hot_threshold", "range", f"hot_threshold {m.hot_threshold} is below 0")
 
@@ -133,7 +154,7 @@ def _check(m: Model, file: str) -> list[InputError]:
             claim(f"{bt}.id", b.id)
             if ops is not None and b.op not in ops:
                 err(f"{bt}.op", "op_not_allowed", f"op {b.op} is not allowed on {a.field}")
-            if b.points == 0:
+            if b.points == 0 and m.trained is None:  # training may give a feature 0 points (PRD 6.6)
                 err(f"{bt}.points", "points", "a band's points cannot be 0")
             wanted = ("min", "max") if b.op == "int_between" else ("values",)
             for key in ("values", "min", "max"):
@@ -166,7 +187,7 @@ def _check(m: Model, file: str) -> list[InputError]:
         elif r.event_type in types:
             err(f"{rt}.event_type", "duplicate_event_type", f"a second rule for {r.event_type}")
         types.add(r.event_type)
-        if r.points == 0:
+        if r.points == 0 and m.trained is None:
             err(f"{rt}.points", "points", "a rule's points cannot be 0")
         elif (r.cap > 0) != (r.points > 0) or abs(r.cap) < abs(r.points):
             err(

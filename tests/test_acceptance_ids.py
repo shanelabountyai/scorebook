@@ -9,7 +9,8 @@ from .conftest import ROOT
 
 IDS = ["AC-I1", "AC-I2", "AC-I3", "AC-M1", "AC-M2", "AC-S1", "AC-S2", "AC-S3",
        *(f"SB-0{n}" for n in range(1, 9)),
-       "AC-B1", "AC-B2", "AC-B3", "AC-C1", "AC-C2", *(f"L-{n}" for n in range(1, 7))]  # fmt: skip
+       "AC-B1", "AC-B2", "AC-B3", "AC-C1", "AC-C2", "AC-T1", "AC-T2",
+       *(f"L-{n}" for n in range(1, 8))]  # fmt: skip
 
 
 def test_every_id_is_named_in_a_docstring() -> None:

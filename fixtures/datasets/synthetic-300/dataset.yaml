@@ -1,0 +1,4 @@
+id: synthetic-300
+synthetic: true
+description: >-
+  300 invented contacts and 60 invented companies written by tools/generate_dataset.py with seed 20261207. Invented rule: each contact gets an intent of low, medium or high, which sets how many events it has. A contact with a deal wins with chance 15% plus 25% for an executive title, 10% for a software or financial services company, 15% for medium or 30% for high intent, minus 20% for a free webmail address. Backtests on it describe that rule and nothing else.

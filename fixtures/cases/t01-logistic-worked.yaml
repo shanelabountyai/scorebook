@@ -1,0 +1,39 @@
+# Synthetic data, illustrative spec. Every expected value is copied from PRD section 13.6 (WE-38 to WE-41),
+# which was written before the training code. Features are in hundredths: intercept, seniority-exec, eng-form.
+id: t01-logistic-worked
+kind: train
+synthetic: true
+description: Train the worked logistic spec at T = 2026-06-01 with a 30-day window, then score L01 at F.
+dataset: ../datasets/logistic-worked
+model: ../models/worked-logistic-spec.yaml
+cutoff: "2026-06-01T00:00:00Z"
+window_days: 30
+as_of: "2026-05-02T00:00:00Z"
+covers: [WE-38, WE-39, WE-40, WE-41]
+expect:
+  won: [L01, L02, L03]
+  lost: [L04, L05, L06]
+  excluded:
+    - {contact_id: L07, why: created_after_cutoff, deals: []}
+  features:
+    L01: [100, 100, 150]
+    L02: [100, 100, 50]
+    L03: [100, 0, 100]
+    L04: [100, 100, 0]
+    L05: [100, 0, 0]
+    L06: [100, 0, 0]
+  intercept: -80570
+  coefficients: {seniority-exec: 166578, eng-form: 593149}
+  points: {seniority-exec: 16, eng-form: 59}
+  results:
+    - we: WE-41
+      contact_id: L01
+      score: 104
+      grade: A
+      fit: 16
+      engagement: 88
+      reasons:
+        - {id: seniority-exec, kind: fit, points: 16}
+        - {id: eng-form, kind: engagement, points: 88, hundredths: 8850, uncapped: 88, cap: 118, expired: 0,
+           events: [{id: E02, age_days: 20, percent: 50}, {id: E01, age_days: 3, percent: 100}]}
+      gaps: []

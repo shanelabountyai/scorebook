@@ -5,7 +5,8 @@ invented. The weights, caps, thresholds and decay percentages in the model files
 are easy to follow. None of it describes a real funnel, a real team's scoring model or a real HubSpot portal.
 
 **Status: the Phase 1 files exist** (the data set, both models, `invalid/`, and cases `s01` to `s03` and `r01`
-to `r03`). Phase 2 added the `backtest` and `compare` cases (`b01`, `b02`, `c01`).
+to `r03`). Phase 2 added the `backtest` and `compare` cases (`b01`, `b02`, `c01`), the `train` case `t01`, the
+worked logistic data set and spec, and the seeded 300-contact data set with its spec and trained model.
 
 ## Files (from Phase 1)
 
@@ -17,6 +18,10 @@ to `r03`). Phase 2 added the `backtest` and `compare` cases (`b01`, `b02`, `c01`
 | `models/illustrative-model-b.yaml` | Model B, PRD 6.5. Same first line |
 | `invalid/` | Deliberately broken copies for the refusal cases: one file per case, differing from the valid file in exactly the way the case names |
 | `invalid/bad-rows/` | A full copy of the data set with two bad cells (WE-37) |
+| `datasets/logistic-worked/`, `models/worked-logistic-spec.yaml` | The data and spec of PRD 13.6 (WE-38 to WE-41) |
+| `datasets/synthetic-300/` | Written by `tools/generate_dataset.py`, seed 20261207 (D-051). Do not edit by hand; a test regenerates and compares |
+| `models/illustrative-logistic-spec.yaml` | A logistic spec over model A's features (D-054). No weights |
+| `models/trained-logistic-a.yaml` | What `scorebook train` writes from that spec on `synthetic-300` at 2026-09-01, window 90. A test retrains and compares |
 | `cases/NNN-name.yaml` | One golden case each |
 
 ## Golden cases
@@ -42,6 +47,7 @@ keys such as `hundredths` are read from the reason's `detail` (D-034).
 | `b01-model-a-backtest` | `backtest` | WE-19 to WE-25, WE-30 | 2 | Population, labels, window edges, by-grade, hot threshold, pair ordering |
 | `b02-model-b-backtest` | `backtest` | WE-26 to WE-29 | 2 | A tie in the ranking, an empty grade shown as `n/a` |
 | `c01-a-versus-b` | `compare` | WE-31 to WE-34 | 2 | Deltas, grade movement, hot under one model only, reason difference |
+| `t01-logistic-worked` | `train` | WE-38 to WE-41 | 2 | Rows and features at `F`, three iterations, points, one contact's reasons under the trained model |
 
 ### Kind `score`
 
@@ -167,3 +173,10 @@ one model does not produce. The runner also checks that each listed contact's di
   and every worked example that reads the changed value is re-derived in the same pull request.
 - New cases are welcome. They need an entry in the table above and, if they assert a number, a worked
   derivation in the PRD or in the case file's `description`.
+
+### Kind `train` (D-055)
+
+Keys `model` (the spec), `cutoff`, `window_days` and `as_of`, all required. `expect` holds every one of: `won`
+and `lost` (contact ids, in id order), `excluded` (as in `backtest`), `features` (by contact id: intercept,
+then each band and rule in spec order, in hundredths), `intercept`, `coefficients` and `points` (by feature id,
+in spec order), and `results` (scored under the trained model at `as_of`, in the form of kind `score`).

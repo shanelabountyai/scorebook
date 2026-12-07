@@ -8,6 +8,7 @@ reason's ``detail``).
 
 from __future__ import annotations
 
+import contextlib
 import re
 from pathlib import Path
 from typing import Any, Literal
@@ -16,8 +17,10 @@ import yaml
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from scorebook import canonical, clock
+from scorebook.dataset import load_dataset
 from scorebook.errors import InputErrors
-from scorebook.result import Result, envelope
+from scorebook.model import load_model
+from scorebook.result import Result, envelope, label_line
 from scorebook.scoring import load_inputs, score_dataset
 from scorebook.yamlio import where
 
@@ -96,6 +99,10 @@ def _check_result(exp: dict[str, Any], actual: Result) -> list[str]:
         raise CaseError(f"expected result for {exp.get('contact_id')} lacks {sorted(missing)}")
     if extra := set(exp) - _RESULT_KEYS:
         raise CaseError(f"expected result for {exp.get('contact_id')} has unknown keys {sorted(extra)}")
+    if not isinstance(exp["reasons"], list) or not isinstance(exp["gaps"], list):
+        raise CaseError(
+            f"expected result for {exp['contact_id']}: reasons and gaps must be lists ([] for none)"
+        )
     cid = actual.contact_id
     got = actual.to_json()
     out = [
@@ -146,6 +153,18 @@ def _run_reject(case: Case, base: Path) -> list[str]:
         actual = [{k: v for k, v in vars(e).items() if v is not None} for e in exc.errors]
         return _compare_list("errors", exp["errors"], actual)
     return ["expected the inputs to be refused (exit 2); they loaded"]
+
+
+def case_label(case: Case, base: Path) -> str:
+    """The label line from whichever of the case's files load (a reject case may break either)."""
+    synthetic = illustrative = False
+    try:
+        synthetic = load_dataset(base / case.dataset).meta.synthetic
+    except InputErrors:
+        synthetic = case.synthetic
+    with contextlib.suppress(InputErrors):
+        illustrative = load_model(base / case.model).illustrative
+    return label_line(synthetic, illustrative)
 
 
 def run_case(path: Path) -> tuple[Case, list[str]]:

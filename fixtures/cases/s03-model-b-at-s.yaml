@@ -1,0 +1,197 @@
+# Synthetic data, illustrative model. Every expected value is copied from PRD section 13.2 (WE-14 to WE-18),
+# which was derived by hand. Model B decay: up to 14 days 100%, up to 45 days 50%, older 0%.
+id: s03-model-b-at-s
+kind: score
+synthetic: true
+description: Model B over the same rows at S. Events with no rule in model B (email_open) become a gap.
+dataset: ../datasets/illustrative-12
+model: ../models/illustrative-model-b.yaml
+as_of: "2026-09-01T00:00:00Z"
+covers: [WE-14, WE-15, WE-16, WE-17, WE-18]
+expect:
+  result_count: 11
+  absent: [K08]
+  absent_events: [E029, E030]
+  results:
+    - we: WE-14
+      contact_id: K01
+      score: 100
+      grade: A
+      fit: 30
+      engagement: 70
+      reasons:
+        - {id: seniority-exec, kind: fit, points: 15}
+        - {id: size-50-1999, kind: fit, points: 10}
+        - {id: industry-target, kind: fit, points: 5}
+        - {id: eng-meeting, kind: engagement, points: 30, hundredths: 3000, uncapped: 30, cap: 30, expired: 0,
+           events: [{id: E001, age_days: 2, percent: 100}]}
+        - {id: eng-form, kind: engagement, points: 15, hundredths: 1500, uncapped: 15, cap: 30, expired: 0,
+           events: [{id: E002, age_days: 5, percent: 100}]}
+        - {id: eng-pricing, kind: engagement, points: 20, hundredths: 2500, uncapped: 25, cap: 20, expired: 0,
+           events: [{id: E005, age_days: 40, percent: 50}, {id: E004, age_days: 10, percent: 100},
+                    {id: E003, age_days: 2, percent: 100}]}
+        - {id: eng-webinar, kind: engagement, points: 5, hundredths: 500, uncapped: 5, cap: 10, expired: 0,
+           events: [{id: E012, age_days: 1, percent: 100}]}
+        - {id: eng-click, kind: engagement, points: 4, hundredths: 400, uncapped: 4, cap: 6, expired: 0,
+           events: [{id: E011, age_days: 35, percent: 50}, {id: E010, age_days: 20, percent: 50},
+                    {id: E009, age_days: 10, percent: 100}]}
+        - {id: engagement-cap, kind: adjustment, points: -4, raw: 74, held_at: 70}
+      gaps:
+        - {why: no_rule_for_event_type, event_type: email_open, events: 3}
+
+    - we: WE-15
+      contact_id: K05
+      score: 45
+      grade: C
+      fit: 15
+      engagement: 30
+      reasons:
+        - {id: seniority-exec, kind: fit, points: 15}
+        - {id: eng-form, kind: engagement, points: 30, hundredths: 3750, uncapped: 37, cap: 30, expired: 0,
+           events: [{id: E026, age_days: 30, percent: 50}, {id: E025, age_days: 8, percent: 100},
+                    {id: E024, age_days: 7, percent: 100}]}
+      gaps:
+        - {attribute: company-size, why: no_company}
+        - {attribute: industry, why: no_company}
+
+    - we: WE-16
+      contact_id: K04
+      score: 20
+      grade: D
+      fit: 20
+      engagement: 0
+      reasons:
+        - {id: seniority-exec, kind: fit, points: 15}
+        - {id: industry-target, kind: fit, points: 5}
+        - {id: eng-click, kind: engagement, points: 2, hundredths: 200, uncapped: 2, cap: 6, expired: 0,
+           events: [{id: E023, age_days: 3, percent: 100}]}
+        - {id: eng-unsubscribe, kind: engagement, points: -30, hundredths: -3000, uncapped: -30, cap: -30,
+           expired: 0, events: [{id: E022, age_days: 200, percent: 100}]}
+        - {id: engagement-floor, kind: adjustment, points: 28, raw: -28, held_at: 0}
+      gaps:
+        - {attribute: company-size, why: no_band_matched}
+
+    - we: WE-17
+      contact_id: K12
+      score: 20
+      grade: D
+      fit: 10
+      engagement: 10
+      reasons:
+        - {id: seniority-manager, kind: fit, points: 10}
+        - {id: eng-pricing, kind: engagement, points: 10, hundredths: 1000, uncapped: 10, cap: 20, expired: 0,
+           events: [{id: E046, age_days: 10, percent: 100}]}
+      gaps:
+        - {attribute: company-size, why: no_band_matched}
+        - {attribute: industry, why: no_band_matched}
+        - {why: no_rule_for_event_type, event_type: email_open, events: 2}
+
+    - we: WE-18
+      contact_id: K02
+      score: 38
+      grade: C
+      fit: 20
+      engagement: 18
+      reasons:
+        - {id: seniority-manager, kind: fit, points: 10}
+        - {id: size-50-1999, kind: fit, points: 10}
+        - {id: eng-form, kind: engagement, points: 7, hundredths: 750, uncapped: 7, cap: 30, expired: 0,
+           events: [{id: E013, age_days: 20, percent: 50}]}
+        - {id: eng-webinar, kind: engagement, points: 5, hundredths: 500, uncapped: 5, cap: 10, expired: 0,
+           events: [{id: E014, age_days: 6, percent: 100}]}
+        - {id: eng-click, kind: engagement, points: 6, hundredths: 800, uncapped: 8, cap: 6, expired: 0,
+           events: [{id: E018, age_days: 4, percent: 100}, {id: E017, age_days: 3, percent: 100},
+                    {id: E016, age_days: 2, percent: 100}, {id: E015, age_days: 1, percent: 100}]}
+      gaps:
+        - {attribute: industry, why: no_band_matched}
+
+    - we: WE-18
+      contact_id: K03
+      score: 0
+      grade: D
+      fit: 0
+      engagement: 0
+      reasons:
+        - {id: eng-pricing, kind: engagement, points: 0, hundredths: 0, uncapped: 0, cap: 20, expired: 1,
+           events: [{id: E021, age_days: 91, percent: 0}]}
+      gaps:
+        - {attribute: seniority, why: no_band_matched}
+        - {attribute: company-size, why: no_band_matched}
+        - {attribute: industry, why: no_band_matched}
+        - {why: no_rule_for_event_type, event_type: email_open, events: 2}
+
+    - we: WE-18
+      contact_id: K06
+      score: 30
+      grade: C
+      fit: 0
+      engagement: 30
+      reasons:
+        - {id: eng-meeting, kind: engagement, points: 30, hundredths: 3000, uncapped: 30, cap: 30, expired: 0,
+           events: [{id: E027, age_days: 1, percent: 100}]}
+      gaps:
+        - {attribute: seniority, why: no_band_matched}
+        - {attribute: company-size, why: no_company}
+        - {attribute: industry, why: no_company}
+
+    - we: WE-18
+      contact_id: K07
+      score: 40
+      grade: C
+      fit: 30
+      engagement: 10
+      reasons:
+        - {id: seniority-exec, kind: fit, points: 15}
+        - {id: size-50-1999, kind: fit, points: 10}
+        - {id: industry-target, kind: fit, points: 5}
+        - {id: eng-pricing, kind: engagement, points: 10, hundredths: 1000, uncapped: 10, cap: 20, expired: 0,
+           events: [{id: E028, age_days: 0, percent: 100}]}
+      gaps: []
+
+    - we: WE-18
+      contact_id: K09
+      score: 15
+      grade: D
+      fit: 15
+      engagement: 0
+      reasons:
+        - {id: size-50-1999, kind: fit, points: 10}
+        - {id: industry-target, kind: fit, points: 5}
+      gaps:
+        - {attribute: seniority, why: blank}
+
+    - we: WE-18
+      contact_id: K10
+      score: 32
+      grade: C
+      fit: 25
+      engagement: 7
+      reasons:
+        - {id: seniority-manager, kind: fit, points: 10}
+        - {id: size-50-1999, kind: fit, points: 10}
+        - {id: industry-target, kind: fit, points: 5}
+        - {id: eng-webinar, kind: engagement, points: 7, hundredths: 750, uncapped: 7, cap: 10, expired: 1,
+           events: [{id: E033, age_days: 60, percent: 0}, {id: E032, age_days: 20, percent: 50},
+                    {id: E031, age_days: 5, percent: 100}]}
+      gaps:
+        - {why: no_rule_for_event_type, event_type: email_open, events: 7}
+
+    - we: WE-18
+      contact_id: K11
+      score: 72
+      grade: A
+      fit: 20
+      engagement: 52
+      reasons:
+        - {id: seniority-exec, kind: fit, points: 15}
+        - {id: industry-target, kind: fit, points: 5}
+        - {id: eng-meeting, kind: engagement, points: 15, hundredths: 1500, uncapped: 15, cap: 30, expired: 0,
+           events: [{id: E045, age_days: 40, percent: 50}]}
+        - {id: eng-form, kind: engagement, points: 15, hundredths: 1500, uncapped: 15, cap: 30, expired: 0,
+           events: [{id: E041, age_days: 3, percent: 100}]}
+        - {id: eng-pricing, kind: engagement, points: 20, hundredths: 2000, uncapped: 20, cap: 20, expired: 0,
+           events: [{id: E043, age_days: 2, percent: 100}, {id: E042, age_days: 1, percent: 100}]}
+        - {id: eng-click, kind: engagement, points: 2, hundredths: 200, uncapped: 2, cap: 6, expired: 0,
+           events: [{id: E044, age_days: 1, percent: 100}]}
+      gaps:
+        - {attribute: company-size, why: no_band_matched}

@@ -1,0 +1,14 @@
+# Synthetic data, illustrative model. WE-36: an integer is required; 2.5 is not rounded or truncated.
+id: r02-float-points
+kind: reject
+synthetic: true
+description: Model A with points 2.5 on eng-click.
+dataset: ../datasets/illustrative-12
+model: ../invalid/model-a-float-points.yaml
+as_of: "2026-09-01T00:00:00Z"
+covers: [WE-36]
+expect:
+  exit_code: 2
+  errors:
+    - {file: model-a-float-points.yaml, where: "engagement.rules[4].points", code: integer_required}
+  no_results: true

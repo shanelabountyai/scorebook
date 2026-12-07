@@ -1,0 +1,14 @@
+# Synthetic data, illustrative model. WE-35: an outcome field can never be scored (PRD 6.2, 8.5 L-4).
+id: r01-lifecyclestage-field
+kind: reject
+synthetic: true
+description: Model A with one more attribute reading contact.lifecyclestage, a band in [customer] worth 30.
+dataset: ../datasets/illustrative-12
+model: ../invalid/model-a-lifecyclestage.yaml
+as_of: "2026-09-01T00:00:00Z"
+covers: [WE-35]
+expect:
+  exit_code: 2
+  errors:
+    - {file: model-a-lifecyclestage.yaml, where: "fit.attributes[5].field", code: field_not_allowed}
+  no_results: true

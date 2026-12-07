@@ -1,0 +1,6 @@
+hs_object_id,name,domain,industry,numberofemployees,country,createdate
+C01,Quillfeather Systems,quillfeather.example.com,COMPUTER_SOFTWARE,"1,200",United States,2025-03-10T09:00:00Z
+C02,Brindlemoor Financial,brindlemoor.example.com,FINANCIAL_SERVICES,3200,United Kingdom,2025-01-20T09:00:00Z
+C03,Tansyhollow Health,tansyhollow.example.com,HOSPITAL_HEALTH_CARE,120,Canada,2025-06-05T09:00:00Z
+C04,Pebblewick Retail,pebblewick.example.com,RETAIL,35,United States,2025-09-12T09:00:00Z
+C05,Mossgate Software,mossgate.example.com,COMPUTER_SOFTWARE,800,United States,2025-11-03T09:00:00Z

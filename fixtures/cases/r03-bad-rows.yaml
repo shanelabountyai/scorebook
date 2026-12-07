@@ -1,0 +1,15 @@
+# Synthetic data, illustrative model. WE-37: two bad cells in two files, both reported in one run.
+id: r03-bad-rows
+kind: reject
+synthetic: true
+description: companies.csv C01 numberofemployees "1,200"; events.csv E001 occurred_at "2026-08-29 15:00".
+dataset: ../invalid/bad-rows
+model: ../models/illustrative-model-a.yaml
+as_of: "2026-09-01T00:00:00Z"
+covers: [WE-37]
+expect:
+  exit_code: 2
+  errors:
+    - {file: companies.csv, line: 2, column: numberofemployees, code: integer}
+    - {file: events.csv, line: 2, column: occurred_at, code: timestamp}
+  no_results: true

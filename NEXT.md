@@ -1,5 +1,11 @@
 # NEXT: scorebook
 
+## ▶ 2026-12-07, chat with Shane: decisions answered
+
+Shane answered all 25 decisions (PRD Q1 to Q17, Phase 1 P1-Q1 to P1-Q8) in chat. Recorded as D-023 to D-028. **Changes from the defaults:** Q1 a stdlib logistic regression in Phase 2 (D-024); Q14 MIT license, `LICENSE` added (D-025); Q15 the seeded larger data set moves to Phase 2 (D-026); Q16 the free-email rule lists real provider domains plus `freemail.example.com` (D-027). Phase 1 is unchanged and may start.
+
+You: nothing more to answer before Phase 1.
+
 ## 2026-12-07: PRD, kickoff kit, Phase 0 scaffold and Phase 1 plan (unattended run, branch `kickoff`)
 
 **scorebook is specified and scaffolded. No scoring code exists.** The PRD, the kickoff kit, the Phase 0 Python

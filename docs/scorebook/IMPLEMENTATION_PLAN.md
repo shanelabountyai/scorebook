@@ -61,6 +61,9 @@ built against them.
 
 ## Phase 2: backtest and comparison
 
+> **Changed 2026-12-07 (D-024, D-026):** Phase 2 also builds the standard-library logistic regression and the seeded larger data set. Specify both at the Phase 2 gate before building.
+
+
 **Goal.** Label outcomes after a cut-off, report how each grade ended up, and put two models side by side.
 
 **Deliverables.** Outcome labelling and the population rule (PRD 8.2, 8.3); the figures of PRD 8.4 with
@@ -98,6 +101,9 @@ example report under `examples/`, checked in CI for drift.
 - E3-6. `PHASE-4-PLAN.md` written. Stop.
 
 ## Phase 4: demo and closeout
+
+> **Changed 2026-12-07 (D-026):** the larger seeded data set moves to Phase 2; Phase 4 uses it, it does not create it.
+
 
 **Goal.** A hiring manager can follow one lead from CSV rows to score to report in ten minutes from a clean
 clone, offline.

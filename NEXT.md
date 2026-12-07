@@ -1,5 +1,28 @@
 # NEXT: scorebook
 
+## ▶ 2026-12-07: Closed (local session, branch `closure`)
+
+All five closure deliverables exist. Nothing is deployed; all data is synthetic and every model is illustrative.
+
+**Built:** the exec brief, [scorebook in Brief](https://claude.ai/artifact/Wj4zWVjZrzVKUhjEmCSEAD), a Claude Doc
+matching the uptake, Countersign and Truckroll briefs; two LinkedIn drafts, posts 193 and 194 in the
+[Lab Intelligence Ledger](https://claude.ai/artifact/Ai5xKScgT2sWtqXRQ1ZA8i), picked by Shane from four candidates.
+Both links are in `docs/RELEASE_NOTES.md`. The demo script, release notes and cost review shipped in Phase 4.
+
+**Gate, local, `99aa499`:** `uv sync --locked`, `ruff check`, `ruff format --check`, `mypy` and `pytest` all exit 0;
+pytest: 351 passed. This change touches docs only.
+
+**Not verified:** the brief's two report screenshots were taken with headless Chrome from the checked-in report,
+not from a capture spec (the project has none).
+
+**You:**
+
+- You: read the brief and the two posts. The brief says no practitioner reviewed the model; add one line if that changed.
+- You: the Ledger's project filter has no `scorebook` chip (uptake has none either); the cards still show the project tag.
+- You: still open: open `out/demo-report/index.html` in a browser once; compare `pyproject.toml` with Yardstick's (D-002).
+
+**Next:** nothing planned. The project is closed.
+
 ## ▶ 2026-12-07: Phase 4 built: demo and release notes (local session, branch `phase-4`)
 
 The last planned phase. Nothing is deployed. All data is synthetic and every model is illustrative.

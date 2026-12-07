@@ -24,3 +24,18 @@ weight is illustrative, and it is not deployed.
 - Report pages were not read with a screen reader. Windows was not tried.
 - WE-38 to WE-41 have no independent hand derivation in the PRD's own review (PRD section 13), though the Phase 2
   reviewer re-derived them (D-056).
+
+### Cost review (2026-12-07)
+
+| Thing that could bill | State | Decision |
+|---|---|---|
+| GitHub Actions | `ci.yml` runs on push and pull request, no `schedule`; the repository is public | keep |
+| Crons, uptime pings, databases, storage | none in the repository | nothing to turn off |
+| Hosting and auto-deploys | not deployed; no hosting config in the repository | nothing to turn off |
+| Model calls and API keys | none (no network, no `.env`) | nothing to turn off |
+
+Baseline: no billable resource. Nothing was slowed or turned off, so there is no restore note.
+
+### Closure artifacts
+
+Not made yet: the exec brief and the LinkedIn drafts. Their links go here.

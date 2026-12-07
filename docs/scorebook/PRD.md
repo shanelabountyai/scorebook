@@ -827,6 +827,10 @@ writes a folder of HTML files that open from disk.
 | `result#K04.score`, `result#K04.reasons` | A value scorebook computed, on that contact's page, where its own sources are listed |
 | `count:<rule>` | A count of rows. The page states the rule and links to the list that was counted |
 
+Extended by D-057: `<file>.csv#<id>` (a whole row), `run#<key>` (any value of the run, including input file
+hashes), `rule#<id>` (a leakage rule or a limit), `result#backtest.<path>` and `result#compare.<path>` (a value
+in that command's JSON), `count:backtest.<path>`, `count:compare.<path>` and `count:rows.<file>`.
+
 ### 10.3 Pages
 
 | Page | Contents |

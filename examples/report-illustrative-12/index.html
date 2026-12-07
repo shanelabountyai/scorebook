@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scorebook report</title>
+<style>body{background:#ffffff;color:#1a1a1a;font-family:system-ui,sans-serif;margin:2em;line-height:1.5}a{color:#0b4f9c}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #767676;padding:.25em .5em;text-align:left;vertical-align:top}.ref{color:#505050;font-family:ui-monospace,monospace;font-size:.85em;margin-right:.5em;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<p><strong>Synthetic data. Illustrative model.</strong></p>
+<p><strong>These figures describe invented records and say nothing about any real funnel.</strong></p>
+<p>Scores are under model <span data-source="run#model">model-a</span>. The comparison page sets model <span data-source="run#model_b">model-b</span> beside it. Cut-off <span data-source="run#cutoff">2026-09-01T00:00:00Z</span>. Window <span data-source="run#window_days">90</span> days. <a href="index.html">Back to the index</a>.</p>
+<h1>scorebook report</h1>
+<table>
+<caption>What was run</caption>
+<thead><tr>
+<th scope="col">Item</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Data set</th><td><span data-source="run#dataset">illustrative-12</span></td><td><span class="ref" data-source="run#dataset">run#dataset</span></td></tr>
+<tr><th scope="row">Model</th><td><span data-source="run#model">model-a</span></td><td><span class="ref" data-source="run#model">run#model</span></td></tr>
+<tr><th scope="row">Second model</th><td><span data-source="run#model_b">model-b</span></td><td><span class="ref" data-source="run#model_b">run#model_b</span></td></tr>
+<tr><th scope="row">Cut-off</th><td><span data-source="run#cutoff">2026-09-01T00:00:00Z</span></td><td><span class="ref" data-source="run#cutoff">run#cutoff</span></td></tr>
+<tr><th scope="row">Window in days</th><td><span data-source="run#window_days">90</span></td><td><span class="ref" data-source="run#window_days">run#window_days</span></td></tr>
+<tr><th scope="row">Window end</th><td><span data-source="run#window_end">2026-11-30T00:00:00Z</span></td><td><span class="ref" data-source="run#window_end">run#window_end</span></td></tr>
+</tbody></table>
+<table>
+<caption>Input files</caption>
+<thead><tr>
+<th scope="col">File</th>
+<th scope="col">File hash</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">dataset.yaml</th><td><span data-source="run#sha256.dataset.yaml">622e6f93ff3b01822599fd84a1954a6e532d428f06de4c052d83a3f8377be26d</span></td><td><span class="ref" data-source="run#sha256.dataset.yaml">run#sha256.dataset.yaml</span></td></tr>
+<tr><th scope="row">contacts.csv</th><td><span data-source="run#sha256.contacts.csv">e01ad5d2d61ac7ee4600fd6a97ba7567b0b53a5476be9dd239a0fcd6b14d2daf</span></td><td><span class="ref" data-source="run#sha256.contacts.csv">run#sha256.contacts.csv</span></td></tr>
+<tr><th scope="row">companies.csv</th><td><span data-source="run#sha256.companies.csv">70fceb8831ae9850146664a034357684142960c0fdbce987bffb1e0b447edf2a</span></td><td><span class="ref" data-source="run#sha256.companies.csv">run#sha256.companies.csv</span></td></tr>
+<tr><th scope="row">deals.csv</th><td><span data-source="run#sha256.deals.csv">4dcebdc42cc4d64951527118ddbf5eb582e6b882893f3486960d65bc820ad97f</span></td><td><span class="ref" data-source="run#sha256.deals.csv">run#sha256.deals.csv</span></td></tr>
+<tr><th scope="row">events.csv</th><td><span data-source="run#sha256.events.csv">3c7bd14b852f65b734dddd568e2dca0c3f26617251d06ace2d02b61c0a2bdcd9</span></td><td><span class="ref" data-source="run#sha256.events.csv">run#sha256.events.csv</span></td></tr>
+<tr><th scope="row">model</th><td><span data-source="run#sha256.model">52d0e3d02c3ed4668e0d947ed5c0aa92b8effcc18aba75b27dd3d002bb8d8ce6</span></td><td><span class="ref" data-source="run#sha256.model">run#sha256.model</span></td></tr>
+<tr><th scope="row">model_b</th><td><span data-source="run#sha256.model_b">9180fd009b437098a77d44f558f58ee5ccc94a402917a805ddb2d40dca6455b1</span></td><td><span class="ref" data-source="run#sha256.model_b">run#sha256.model_b</span></td></tr>
+</tbody></table>
+<table>
+<caption>Rows read</caption>
+<thead><tr>
+<th scope="col">File</th>
+<th scope="col">Rows</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">contacts.csv</th><td><span data-source="count:rows.contacts.csv">12</span></td><td><span class="ref" data-source="count:rows.contacts.csv">count:rows.contacts.csv</span></td></tr>
+<tr><th scope="row">companies.csv</th><td><span data-source="count:rows.companies.csv">5</span></td><td><span class="ref" data-source="count:rows.companies.csv">count:rows.companies.csv</span></td></tr>
+<tr><th scope="row">deals.csv</th><td><span data-source="count:rows.deals.csv">11</span></td><td><span class="ref" data-source="count:rows.deals.csv">count:rows.deals.csv</span></td></tr>
+<tr><th scope="row">events.csv</th><td><span data-source="count:rows.events.csv">48</span></td><td><span class="ref" data-source="count:rows.events.csv">count:rows.events.csv</span></td></tr>
+</tbody></table>
+<h2>Pages</h2>
+<ul><li><a href="leads.html">Ranked list of leads</a></li><li><a href="backtest.html">Backtest</a></li><li><a href="compare.html">Comparison of the two models</a></li><li><a href="model-model-a.html">Model <span data-source="run#model">model-a</span></a></li><li><a href="model-model-b.html">Model <span data-source="run#model_b">model-b</span></a></li><li>Contact <a href="leads/K01.html"><span data-source="contacts.csv#K01">K01</span></a></li><li>Contact <a href="leads/K11.html"><span data-source="contacts.csv#K11">K11</span></a></li><li>Contact <a href="leads/K07.html"><span data-source="contacts.csv#K07">K07</span></a></li><li>Contact <a href="leads/K10.html"><span data-source="contacts.csv#K10">K10</span></a></li><li>Contact <a href="leads/K02.html"><span data-source="contacts.csv#K02">K02</span></a></li><li>Contact <a href="leads/K04.html"><span data-source="contacts.csv#K04">K04</span></a></li><li>Contact <a href="leads/K05.html"><span data-source="contacts.csv#K05">K05</span></a></li><li>Contact <a href="leads/K09.html"><span data-source="contacts.csv#K09">K09</span></a></li><li>Contact <a href="leads/K12.html"><span data-source="contacts.csv#K12">K12</span></a></li><li>Contact <a href="leads/K06.html"><span data-source="contacts.csv#K06">K06</span></a></li><li>Contact <a href="leads/K03.html"><span data-source="contacts.csv#K03">K03</span></a></li></ul>
+</body>
+</html>

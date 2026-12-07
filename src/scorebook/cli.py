@@ -1,7 +1,7 @@
 """``scorebook``: the command-line entry point (PRD 11).
 
 Exit codes: 0 done; 1 a golden case did not match (``check`` only); 2 bad input or bad usage. Every output
-made from the files starts with the label line (PRD 3.5). The report arrives in Phase 3.
+made from the files starts with the label line (PRD 3.5).
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from typing import Annotated, NoReturn
 
 import typer
 
-from scorebook import __version__, backtest, canonical, clock, compare, logistic
+from scorebook import __version__, backtest, canonical, clock, compare, logistic, report
 from scorebook.cases import CaseError, case_label, run_case
 from scorebook.dataset import Dataset, load_dataset
 from scorebook.errors import InputErrors
@@ -281,6 +281,36 @@ def train(
     label = label_line(dataset.meta.synthetic, loaded.illustrative)
     notice = backtest.NOTICE if dataset.meta.synthetic else ""
     typer.echo("\n".join([*logistic.text(trained, label, notice), f"wrote {out}"]))
+
+
+@app.command(name="report")
+def report_cmd(
+    data: DataOpt,
+    model: ModelOpt,
+    cutoff: CutoffOpt,
+    out: Annotated[Path, typer.Option("--out", help="A folder that does not exist or is empty.")],
+    model_b: Annotated[Path | None, typer.Option("--model-b", help="A second model to compare.")] = None,
+    window_days: WindowOpt = 90,
+) -> None:
+    """Write the static HTML report (PRD 10)."""
+    _window(cutoff, window_days)
+    dataset, loaded = _load(data, model, cutoff)
+    files, models = [model], [loaded]
+    if model_b is not None:
+        try:
+            loaded_b = load_model(model_b)
+        except InputErrors as exc:
+            _fail([f"error: {e}" for e in exc.errors])
+        _usable(loaded_b, dataset, cutoff)
+        files.append(model_b)
+        models.append(loaded_b)
+    try:
+        pages, context = report.build(data, files, dataset, models, cutoff, window_days)
+        report.write(pages, out)
+    except report.ReportError as exc:
+        _fail([f"error: {exc}"])
+    opening = backtest.opening(dict(context.envelopes["backtest"]))
+    typer.echo("\n".join([*opening, f"wrote {len(pages)} pages to {out}"]))
 
 
 @app.command()

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtest</title>
+<style>body{background:#ffffff;color:#1a1a1a;font-family:system-ui,sans-serif;margin:2em;line-height:1.5}a{color:#0b4f9c}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #767676;padding:.25em .5em;text-align:left;vertical-align:top}.ref{color:#505050;font-family:ui-monospace,monospace;font-size:.85em;margin-right:.5em;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<p><strong>Synthetic data. Illustrative model.</strong></p>
+<p><strong>These figures describe invented records and say nothing about any real funnel.</strong></p>
+<p>Scores are under model <span data-source="run#model">model-a</span>. The comparison page sets model <span data-source="run#model_b">model-b</span> beside it. Cut-off <span data-source="run#cutoff">2026-09-01T00:00:00Z</span>. Window <span data-source="run#window_days">90</span> days. <a href="index.html">Back to the index</a>.</p>
+<h1>Backtest</h1>
+<p>Window end <span data-source="result#backtest.window_end">2026-11-30T00:00:00Z</span>. Contacts in the file <span data-source="count:backtest.contacts_in_file">12</span>; excluded <span data-source="count:backtest.excluded">2</span>.</p>
+<h2>Figures</h2>
+<p>Each count is over <a href="#ranked">the ranked list on this page</a>; a source names the rule that was counted.</p>
+<table>
+<caption>Counts, this model</caption>
+<thead><tr>
+<th scope="col">Outcome</th>
+<th scope="col">Contacts</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Population</th><td><span data-source="count:backtest.counts.population">10</span></td><td><span class="ref" data-source="count:backtest.counts.population">count:backtest.counts.population</span></td></tr>
+<tr><th scope="row">Won</th><td><span data-source="count:backtest.counts.won">5</span></td><td><span class="ref" data-source="count:backtest.counts.won">count:backtest.counts.won</span></td></tr>
+<tr><th scope="row">Lost</th><td><span data-source="count:backtest.counts.lost">3</span></td><td><span class="ref" data-source="count:backtest.counts.lost">count:backtest.counts.lost</span></td></tr>
+<tr><th scope="row">No outcome</th><td><span data-source="count:backtest.counts.no_outcome">2</span></td><td><span class="ref" data-source="count:backtest.counts.no_outcome">count:backtest.counts.no_outcome</span></td></tr>
+</tbody></table>
+<table>
+<caption>By grade, this model</caption>
+<thead><tr>
+<th scope="col">Grade</th>
+<th scope="col">Contacts</th>
+<th scope="col">Won</th>
+<th scope="col">Lost</th>
+<th scope="col">No outcome</th>
+<th scope="col">Decided</th>
+<th scope="col">Win rate</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="result#backtest.by_grade.0.grade">A</span></th><td><span data-source="count:backtest.by_grade.0.contacts">2</span></td><td><span data-source="count:backtest.by_grade.0.won">2</span></td><td><span data-source="count:backtest.by_grade.0.lost">0</span></td><td><span data-source="count:backtest.by_grade.0.no_outcome">0</span></td><td><span data-source="count:backtest.by_grade.0.decided">2</span></td><td><span data-source="result#backtest.by_grade.0.win_rate">100.00%</span></td><td><span class="ref" data-source="result#backtest.by_grade.0.grade">result#backtest.by_grade.0.grade</span> <span class="ref" data-source="count:backtest.by_grade.0.contacts">count:backtest.by_grade.0.contacts</span> <span class="ref" data-source="count:backtest.by_grade.0.won">count:backtest.by_grade.0.won</span> <span class="ref" data-source="count:backtest.by_grade.0.lost">count:backtest.by_grade.0.lost</span> <span class="ref" data-source="count:backtest.by_grade.0.no_outcome">count:backtest.by_grade.0.no_outcome</span> <span class="ref" data-source="count:backtest.by_grade.0.decided">count:backtest.by_grade.0.decided</span> <span class="ref" data-source="result#backtest.by_grade.0.win_rate">result#backtest.by_grade.0.win_rate</span></td></tr>
+<tr><th scope="row"><span data-source="result#backtest.by_grade.1.grade">B</span></th><td><span data-source="count:backtest.by_grade.1.contacts">3</span></td><td><span data-source="count:backtest.by_grade.1.won">2</span></td><td><span data-source="count:backtest.by_grade.1.lost">1</span></td><td><span data-source="count:backtest.by_grade.1.no_outcome">0</span></td><td><span data-source="count:backtest.by_grade.1.decided">3</span></td><td><span data-source="result#backtest.by_grade.1.win_rate">66.67%</span></td><td><span class="ref" data-source="result#backtest.by_grade.1.grade">result#backtest.by_grade.1.grade</span> <span class="ref" data-source="count:backtest.by_grade.1.contacts">count:backtest.by_grade.1.contacts</span> <span class="ref" data-source="count:backtest.by_grade.1.won">count:backtest.by_grade.1.won</span> <span class="ref" data-source="count:backtest.by_grade.1.lost">count:backtest.by_grade.1.lost</span> <span class="ref" data-source="count:backtest.by_grade.1.no_outcome">count:backtest.by_grade.1.no_outcome</span> <span class="ref" data-source="count:backtest.by_grade.1.decided">count:backtest.by_grade.1.decided</span> <span class="ref" data-source="result#backtest.by_grade.1.win_rate">result#backtest.by_grade.1.win_rate</span></td></tr>
+<tr><th scope="row"><span data-source="result#backtest.by_grade.2.grade">C</span></th><td><span data-source="count:backtest.by_grade.2.contacts">3</span></td><td><span data-source="count:backtest.by_grade.2.won">1</span></td><td><span data-source="count:backtest.by_grade.2.lost">0</span></td><td><span data-source="count:backtest.by_grade.2.no_outcome">2</span></td><td><span data-source="count:backtest.by_grade.2.decided">1</span></td><td><span data-source="result#backtest.by_grade.2.win_rate">100.00%</span></td><td><span class="ref" data-source="result#backtest.by_grade.2.grade">result#backtest.by_grade.2.grade</span> <span class="ref" data-source="count:backtest.by_grade.2.contacts">count:backtest.by_grade.2.contacts</span> <span class="ref" data-source="count:backtest.by_grade.2.won">count:backtest.by_grade.2.won</span> <span class="ref" data-source="count:backtest.by_grade.2.lost">count:backtest.by_grade.2.lost</span> <span class="ref" data-source="count:backtest.by_grade.2.no_outcome">count:backtest.by_grade.2.no_outcome</span> <span class="ref" data-source="count:backtest.by_grade.2.decided">count:backtest.by_grade.2.decided</span> <span class="ref" data-source="result#backtest.by_grade.2.win_rate">result#backtest.by_grade.2.win_rate</span></td></tr>
+<tr><th scope="row"><span data-source="result#backtest.by_grade.3.grade">D</span></th><td><span data-source="count:backtest.by_grade.3.contacts">2</span></td><td><span data-source="count:backtest.by_grade.3.won">0</span></td><td><span data-source="count:backtest.by_grade.3.lost">2</span></td><td><span data-source="count:backtest.by_grade.3.no_outcome">0</span></td><td><span data-source="count:backtest.by_grade.3.decided">2</span></td><td><span data-source="result#backtest.by_grade.3.win_rate">0.00%</span></td><td><span class="ref" data-source="result#backtest.by_grade.3.grade">result#backtest.by_grade.3.grade</span> <span class="ref" data-source="count:backtest.by_grade.3.contacts">count:backtest.by_grade.3.contacts</span> <span class="ref" data-source="count:backtest.by_grade.3.won">count:backtest.by_grade.3.won</span> <span class="ref" data-source="count:backtest.by_grade.3.lost">count:backtest.by_grade.3.lost</span> <span class="ref" data-source="count:backtest.by_grade.3.no_outcome">count:backtest.by_grade.3.no_outcome</span> <span class="ref" data-source="count:backtest.by_grade.3.decided">count:backtest.by_grade.3.decided</span> <span class="ref" data-source="result#backtest.by_grade.3.win_rate">result#backtest.by_grade.3.win_rate</span></td></tr>
+</tbody></table>
+<p>Overall win rate, this model: <span data-source="count:backtest.overall.won">5</span> of <span data-source="count:backtest.overall.decided">8</span>, <span data-source="result#backtest.overall.win_rate">62.50%</span>.</p>
+<table>
+<caption>At the hot threshold (score at least <span data-source="result#backtest.hot.threshold">50</span>), decided contacts only, this model</caption>
+<thead><tr>
+<th scope="col">Measure</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Hot and won</th><td><span data-source="count:backtest.hot.hot_won">4</span></td><td><span class="ref" data-source="count:backtest.hot.hot_won">count:backtest.hot.hot_won</span></td></tr>
+<tr><th scope="row">Hot and lost</th><td><span data-source="count:backtest.hot.hot_lost">1</span></td><td><span class="ref" data-source="count:backtest.hot.hot_lost">count:backtest.hot.hot_lost</span></td></tr>
+<tr><th scope="row">Not hot and won</th><td><span data-source="count:backtest.hot.not_hot_won">1</span></td><td><span class="ref" data-source="count:backtest.hot.not_hot_won">count:backtest.hot.not_hot_won</span></td></tr>
+<tr><th scope="row">Not hot and lost</th><td><span data-source="count:backtest.hot.not_hot_lost">2</span></td><td><span class="ref" data-source="count:backtest.hot.not_hot_lost">count:backtest.hot.not_hot_lost</span></td></tr>
+<tr><th scope="row">Of the hot contacts, won</th><td><span data-source="count:backtest.hot.hot_won">4</span> won, out of the hot decided contacts (<span data-source="count:backtest.hot.hot_won">4</span> won and <span data-source="count:backtest.hot.hot_lost">1</span> lost), <span data-source="result#backtest.hot.hot_that_won">80.00%</span></td><td><span class="ref" data-source="count:backtest.hot.hot_won">count:backtest.hot.hot_won</span> <span class="ref" data-source="count:backtest.hot.hot_lost">count:backtest.hot.hot_lost</span> <span class="ref" data-source="result#backtest.hot.hot_that_won">result#backtest.hot.hot_that_won</span></td></tr>
+<tr><th scope="row">Of the won contacts, hot</th><td><span data-source="count:backtest.hot.hot_won">4</span> of <span data-source="count:backtest.overall.won">5</span>, <span data-source="result#backtest.hot.won_that_were_hot">80.00%</span></td><td><span class="ref" data-source="count:backtest.hot.hot_won">count:backtest.hot.hot_won</span> <span class="ref" data-source="count:backtest.overall.won">count:backtest.overall.won</span> <span class="ref" data-source="result#backtest.hot.won_that_were_hot">result#backtest.hot.won_that_were_hot</span></td></tr>
+</tbody></table>
+<table>
+<caption>Pair ordering of won and lost contacts, this model</caption>
+<thead><tr>
+<th scope="col">Measure</th>
+<th scope="col">Value</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">Pairs</th><td><span data-source="count:backtest.pairs.total">15</span></td><td><span class="ref" data-source="count:backtest.pairs.total">count:backtest.pairs.total</span></td></tr>
+<tr><th scope="row">In order</th><td><span data-source="count:backtest.pairs.in_order">14</span></td><td><span class="ref" data-source="count:backtest.pairs.in_order">count:backtest.pairs.in_order</span></td></tr>
+<tr><th scope="row">Out of order</th><td><span data-source="count:backtest.pairs.out_of_order">1</span></td><td><span class="ref" data-source="count:backtest.pairs.out_of_order">count:backtest.pairs.out_of_order</span></td></tr>
+<tr><th scope="row">Tied</th><td><span data-source="count:backtest.pairs.tied">0</span></td><td><span class="ref" data-source="count:backtest.pairs.tied">count:backtest.pairs.tied</span></td></tr>
+<tr><th scope="row">In order, ties counted as half</th><td><span data-source="result#backtest.pairs.percent">93.33%</span></td><td><span class="ref" data-source="result#backtest.pairs.percent">result#backtest.pairs.percent</span></td></tr>
+</tbody></table>
+<h2>Excluded contacts</h2>
+<table>
+<caption>Excluded</caption>
+<thead><tr>
+<th scope="col">Contact</th>
+<th scope="col">Why</th>
+<th scope="col">Deals</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><a href="leads/K06.html"><span data-source="contacts.csv#K06">K06</span></a></th><td><span data-source="result#backtest.excluded.0.why">decided_before_cutoff</span></td><td><span data-source="deals.csv#D06">D06</span></td><td><span class="ref" data-source="contacts.csv#K06">contacts.csv#K06</span> <span class="ref" data-source="result#backtest.excluded.0.why">result#backtest.excluded.0.why</span> <span class="ref" data-source="deals.csv#D06">deals.csv#D06</span></td></tr>
+<tr><th scope="row"><span data-source="contacts.csv#K08">K08</span></th><td><span data-source="result#backtest.excluded.1.why">created_after_cutoff</span></td><td>none</td><td><span class="ref" data-source="contacts.csv#K08">contacts.csv#K08</span> <span class="ref" data-source="result#backtest.excluded.1.why">result#backtest.excluded.1.why</span></td></tr>
+</tbody></table>
+<h2 id="ranked">Ranked list</h2>
+<table>
+<caption>Population, ranked</caption>
+<thead><tr>
+<th scope="col">Rank</th>
+<th scope="col">Contact</th>
+<th scope="col">Score</th>
+<th scope="col">Grade</th>
+<th scope="col">Outcome</th>
+<th scope="col">Deals</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="result#backtest.ranked.0.rank">1</span></th><td><a href="leads/K01.html"><span data-source="contacts.csv#K01">K01</span></a></td><td><span data-source="result#backtest.ranked.0.score">100</span></td><td><span data-source="result#backtest.ranked.0.grade">A</span></td><td><span data-source="result#backtest.ranked.0.label">won</span></td><td><span data-source="deals.csv#D01">D01</span></td><td><span class="ref" data-source="result#backtest.ranked.0.rank">result#backtest.ranked.0.rank</span> <span class="ref" data-source="contacts.csv#K01">contacts.csv#K01</span> <span class="ref" data-source="result#backtest.ranked.0.score">result#backtest.ranked.0.score</span> <span class="ref" data-source="result#backtest.ranked.0.grade">result#backtest.ranked.0.grade</span> <span class="ref" data-source="result#backtest.ranked.0.label">result#backtest.ranked.0.label</span> <span class="ref" data-source="deals.csv#D01">deals.csv#D01</span></td></tr>
+<tr><th scope="row"><span data-source="result#backtest.ranked.1.rank">2</span></th><td><a href="leads/K11.html"><span data-source="contacts.csv#K11">K11</span></a></td><td><span data-source="result#backtest.ranked.1.score">74</span></td><td><span data-source="result#backtest.ranked.1.grade">A</span></td><td><span data-source="result#backtest.ranked.1.label">won</span></td><td><span data-source="deals.csv#D09">D09</span></td><td><span class="ref" data-source="result#backtest.ranked.1.rank">result#backtest.ranked.1.rank</span> <span class="ref" data-source="contacts.csv#K11">contacts.csv#K11</span> <span class="ref" data-source="result#backtest.ranked.1.score">result#backtest.ranked.1.score</span> <span class="ref" data-source="result#backtest.ranked.1.grade">result#backtest.ranked.1.grade</span> <span class="ref" data-source="result#backtest.ranked.1.label">result#backtest.ranked.1.label</span> <span class="ref" data-source="deals.csv#D09">deals.csv#D09</span></td></tr>
+<tr><th scope="row"><span data-source="result#backtest.ranked.2.rank">3</span></th><td><a href="leads/K07.html"><span data-source="contacts.csv#K07">K07</span></a></td><td><span data-source="result#backtest.ranked.2.score">58</span></td><td><span data-source="result#backtest.ranked.2.grade">B</span></td><td><span data-source="result#backtest.ranked.2.label">won</span></td><td><span data-source="deals.csv#D07">D07</span></td><td><span class="ref" data-source="result#backtest.ranked.2.rank">result#backtest.ranked.2.rank</span> <span class="ref" data-source="contacts.csv#K07">contacts.csv#K07</span> <span class="ref" data-source="result#backtest.ranked.2.score">result#backtest.ranked.2.score</span> <span class="ref" data-source="result#backtest.ranked.2.grade">result#backtest.ranked.2.grade</span> <span class="ref" data-source="result#backtest.ranked.2.label">result#backtest.ranked.2.label</span> <span class="ref" data-source="deals.csv#D07">deals.csv#D07</span></td></tr>
+<tr><th scope="row"><span data-source="result#backtest.ranked.3.rank">4</span></th><td><a href="leads/K10.html"><span data-source="contacts.csv#K10">K10</span></a></td><td><span data-source="result#backtest.ranked.3.score">55</span></td><td><span data-source="result#backtest.ranked.3.grade">B</span></td><td><span data-source="result#backtest.ranked.3.label">won</span></td><td><span data-source="deals.csv#D07">D07</span></td><td><span class="ref" data-source="result#backtest.ranked.3.rank">result#backtest.ranked.3.rank</span> <span class="ref" data-source="contacts.csv#K10">contacts.csv#K10</span> <span class="ref" data-source="result#backtest.ranked.3.score">result#backtest.ranked.3.score</span> <span class="ref" data-source="result#backtest.ranked.3.grade">result#backtest.ranked.3.grade</span> <span class="ref" data-source="result#backtest.ranked.3.label">result#backtest.ranked.3.label</span> <span class="ref" data-source="deals.csv#D07">deals.csv#D07</span></td></tr>
+<tr><th scope="row"><span data-source="result#backtest.ranked.4.rank">5</span></th><td><a href="leads/K02.html"><span data-source="contacts.csv#K02">K02</span></a></td><td><span data-source="result#backtest.ranked.4.score">50</span></td><td><span data-source="result#backtest.ranked.4.grade">B</span></td><td><span data-source="result#backtest.ranked.4.label">lost</span></td><td><span data-source="deals.csv#D02">D02</span></td><td><span class="ref" data-source="result#backtest.ranked.4.rank">result#backtest.ranked.4.rank</span> <span class="ref" data-source="contacts.csv#K02">contacts.csv#K02</span> <span class="ref" data-source="result#backtest.ranked.4.score">result#backtest.ranked.4.score</span> <span class="ref" data-source="result#backtest.ranked.4.grade">result#backtest.ranked.4.grade</span> <span class="ref" data-source="result#backtest.ranked.4.label">result#backtest.ranked.4.label</span> <span class="ref" data-source="deals.csv#D02">deals.csv#D02</span></td></tr>
+<tr><th scope="row"><span data-source="result#backtest.ranked.5.rank">6</span></th><td><a href="leads/K04.html"><span data-source="contacts.csv#K04">K04</span></a></td><td><span data-source="result#backtest.ranked.5.score">40</span></td><td><span data-source="result#backtest.ranked.5.grade">C</span></td><td><span data-source="result#backtest.ranked.5.label">won</span></td><td><span data-source="deals.csv#D04">D04</span></td><td><span class="ref" data-source="result#backtest.ranked.5.rank">result#backtest.ranked.5.rank</span> <span class="ref" data-source="contacts.csv#K04">contacts.csv#K04</span> <span class="ref" data-source="result#backtest.ranked.5.score">result#backtest.ranked.5.score</span> <span class="ref" data-source="result#backtest.ranked.5.grade">result#backtest.ranked.5.grade</span> <span class="ref" data-source="result#backtest.ranked.5.label">result#backtest.ranked.5.label</span> <span class="ref" data-source="deals.csv#D04">deals.csv#D04</span></td></tr>
+<tr><th scope="row"><span data-source="result#backtest.ranked.6.rank">7</span></th><td><a href="leads/K05.html"><span data-source="contacts.csv#K05">K05</span></a></td><td><span data-source="result#backtest.ranked.6.score">35</span></td><td><span data-source="result#backtest.ranked.6.grade">C</span></td><td><span data-source="result#backtest.ranked.6.label">no_outcome</span></td><td>none</td><td><span class="ref" data-source="result#backtest.ranked.6.rank">result#backtest.ranked.6.rank</span> <span class="ref" data-source="contacts.csv#K05">contacts.csv#K05</span> <span class="ref" data-source="result#backtest.ranked.6.score">result#backtest.ranked.6.score</span> <span class="ref" data-source="result#backtest.ranked.6.grade">result#backtest.ranked.6.grade</span> <span class="ref" data-source="result#backtest.ranked.6.label">result#backtest.ranked.6.label</span></td></tr>
+<tr><th scope="row"><span data-source="result#backtest.ranked.7.rank">8</span></th><td><a href="leads/K09.html"><span data-source="contacts.csv#K09">K09</span></a></td><td><span data-source="result#backtest.ranked.7.score">30</span></td><td><span data-source="result#backtest.ranked.7.grade">C</span></td><td><span data-source="result#backtest.ranked.7.label">no_outcome</span></td><td>none</td><td><span class="ref" data-source="result#backtest.ranked.7.rank">result#backtest.ranked.7.rank</span> <span class="ref" data-source="contacts.csv#K09">contacts.csv#K09</span> <span class="ref" data-source="result#backtest.ranked.7.score">result#backtest.ranked.7.score</span> <span class="ref" data-source="result#backtest.ranked.7.grade">result#backtest.ranked.7.grade</span> <span class="ref" data-source="result#backtest.ranked.7.label">result#backtest.ranked.7.label</span></td></tr>
+<tr><th scope="row"><span data-source="result#backtest.ranked.8.rank">9</span></th><td><a href="leads/K12.html"><span data-source="contacts.csv#K12">K12</span></a></td><td><span data-source="result#backtest.ranked.8.score">21</span></td><td><span data-source="result#backtest.ranked.8.grade">D</span></td><td><span data-source="result#backtest.ranked.8.label">lost</span></td><td><span data-source="deals.csv#D10">D10</span></td><td><span class="ref" data-source="result#backtest.ranked.8.rank">result#backtest.ranked.8.rank</span> <span class="ref" data-source="contacts.csv#K12">contacts.csv#K12</span> <span class="ref" data-source="result#backtest.ranked.8.score">result#backtest.ranked.8.score</span> <span class="ref" data-source="result#backtest.ranked.8.grade">result#backtest.ranked.8.grade</span> <span class="ref" data-source="result#backtest.ranked.8.label">result#backtest.ranked.8.label</span> <span class="ref" data-source="deals.csv#D10">deals.csv#D10</span></td></tr>
+<tr><th scope="row"><span data-source="result#backtest.ranked.9.rank">10</span></th><td><a href="leads/K03.html"><span data-source="contacts.csv#K03">K03</span></a></td><td><span data-source="result#backtest.ranked.9.score">5</span></td><td><span data-source="result#backtest.ranked.9.grade">D</span></td><td><span data-source="result#backtest.ranked.9.label">lost</span></td><td><span data-source="deals.csv#D03">D03</span></td><td><span class="ref" data-source="result#backtest.ranked.9.rank">result#backtest.ranked.9.rank</span> <span class="ref" data-source="contacts.csv#K03">contacts.csv#K03</span> <span class="ref" data-source="result#backtest.ranked.9.score">result#backtest.ranked.9.score</span> <span class="ref" data-source="result#backtest.ranked.9.grade">result#backtest.ranked.9.grade</span> <span class="ref" data-source="result#backtest.ranked.9.label">result#backtest.ranked.9.label</span> <span class="ref" data-source="deals.csv#D03">deals.csv#D03</span></td></tr>
+</tbody></table>
+<h2>Leakage rules</h2>
+<table>
+<caption>What the backtest keeps out</caption>
+<thead><tr>
+<th scope="col">Rule</th>
+<th scope="col">What it says</th>
+<th scope="col">Source</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-source="rule#L-1">L-1</span></th><td><span data-source="rule#L-1">An event dated after the cut-off never reaches a score, a reason, a gap or a count.</span></td><td><span class="ref" data-source="rule#L-1">rule#L-1</span></td></tr>
+<tr><th scope="row"><span data-source="rule#L-2">L-2</span></th><td><span data-source="rule#L-2">A contact created after the cut-off is not scored. A company created after it is treated as absent.</span></td><td><span class="ref" data-source="rule#L-2">rule#L-2</span></td></tr>
+<tr><th scope="row"><span data-source="rule#L-3">L-3</span></th><td><span data-source="rule#L-3">Deals never feed a score. They are read only to label outcomes.</span></td><td><span class="ref" data-source="rule#L-3">rule#L-3</span></td></tr>
+<tr><th scope="row"><span data-source="rule#L-4">L-4</span></th><td><span data-source="rule#L-4">Fields that record the outcome are never scored: lifecyclestage and every deal column.</span></td><td><span class="ref" data-source="rule#L-4">rule#L-4</span></td></tr>
+<tr><th scope="row"><span data-source="rule#L-5">L-5</span></th><td><span data-source="rule#L-5">A contact whose outcome was already known at the cut-off is not in the population.</span></td><td><span class="ref" data-source="rule#L-5">rule#L-5</span></td></tr>
+<tr><th scope="row"><span data-source="rule#L-6">L-6</span></th><td><span data-source="rule#L-6">The outcome window is closed on the right: a deal closing after the window end is not an outcome.</span></td><td><span class="ref" data-source="rule#L-6">rule#L-6</span></td></tr>
+<tr><th scope="row"><span data-source="rule#L-7">L-7</span></th><td><span data-source="rule#L-7">Training sees nothing after its cut-off, and a trained model is graded only at a cut-off at or after it.</span></td><td><span class="ref" data-source="rule#L-7">rule#L-7</span></td></tr>
+</tbody></table>
+<h2>Limits of this backtest</h2>
+<p><span data-source="rule#limit-1">Limit 1, property snapshots: the CSV files hold each property&#x27;s value on the day of the export, not on the cut-off day. If a job title or a company&#x27;s size was edited after the cut-off, this backtest scored the edited value. scorebook cannot see that from the files and does not claim the backtest is free of leakage.</span></p>
+<p><span data-source="rule#limit-2">Limit 2, open deals: a contact with an open deal at the cut-off is in the population. Its engagement may partly be the sales process itself (a booked meeting), which flatters any engagement rule.</span></p>
+</body>
+</html>

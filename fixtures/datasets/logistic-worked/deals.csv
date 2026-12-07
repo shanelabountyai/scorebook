@@ -1,0 +1,9 @@
+hs_object_id,dealname,dealstage,createdate,closedate,associated_contact_ids,associated_company_id
+M01,Marrow order,closedwon,2026-04-01T00:00:00Z,2026-05-20T00:00:00Z,L01,
+M02,Vashti order,closedwon,2026-04-01T00:00:00Z,2026-05-25T00:00:00Z,L02,
+M03,Okafor order,closedwon,2026-04-01T00:00:00Z,2026-05-15T00:00:00Z,L03,
+M04,Tesk pilot,closedlost,2026-04-01T00:00:00Z,2026-05-18T00:00:00Z,L04,
+M05,Tesk second try,closedwon,2026-05-20T00:00:00Z,2026-06-15T00:00:00Z,L04,
+M06,Brennick pilot,closedlost,2026-04-01T00:00:00Z,2026-05-28T00:00:00Z,L05,
+M07,Quell pilot,closedlost,2026-04-01T00:00:00Z,2026-05-12T00:00:00Z,L06,
+M08,Denhart order,closedwon,2026-05-12T00:00:00Z,2026-05-30T00:00:00Z,L07,

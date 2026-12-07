@@ -1,0 +1,77 @@
+# ILLUSTRATIVE. A logistic spec over model A's bands and event types (P2-Q2, D-043). It holds no weights:
+# `scorebook train` writes them from the invented records of synthetic-300. Training values are in
+# millionths. Not a recommendation.
+id: logistic-a
+name: Logistic over model A's features
+illustrative: true
+hot_threshold: 50
+grades:
+  - {id: A, min_score: 70}
+  - {id: B, min_score: 50}
+  - {id: C, min_score: 30}
+  - {id: D, min_score: 0}
+fit:
+  cap: 50                    # the fit subtotal is held between 0 and this
+  attributes:                # each attribute awards at most one band: the first that matches
+    - id: seniority
+      label: Job seniority
+      field: contact.jobtitle
+      bands:
+        - {id: seniority-exec, label: Executive or director title, op: has_words,
+           values: [chief, ceo, cfo, cmo, coo, cro, cto, vp, svp, evp, vice president, head of, director]}
+        - {id: seniority-manager, label: Manager or lead title, op: has_words,
+           values: [manager, lead]}
+    - id: company-size
+      label: Company size
+      field: company.numberofemployees
+      bands:
+        - {id: size-200-1999, label: 200 to 1999 employees, op: int_between, min: 200, max: 1999}
+        - {id: size-50-199, label: 50 to 199 employees, op: int_between, min: 50, max: 199}
+        - {id: size-2000-plus, label: 2000 or more employees, op: int_between, min: 2000, max: null}
+    - id: industry
+      label: Industry
+      field: company.industry
+      bands:
+        - {id: industry-target, label: Target industry, op: in,
+           values: [COMPUTER_SOFTWARE, FINANCIAL_SERVICES]}
+        - {id: industry-adjacent, label: Adjacent industry, op: in, values: [HOSPITAL_HEALTH_CARE]}
+    - id: country
+      label: Country
+      field: company.country
+      bands:
+        - {id: country-target, label: Target country, op: in, values: [United States, Canada]}
+    - id: email-domain
+      label: Email domain
+      field: contact.email
+      bands:
+        - {id: free-email, label: Free webmail address, op: domain_in,
+           values: [gmail.com, yahoo.com, outlook.com, hotmail.com, icloud.com, freemail.example.com]}
+engagement:
+  cap: 50                    # the engagement subtotal is held between 0 and this
+  decay:                     # first bucket whose max_age_days >= the event's age; older than the last: 0%
+    - {max_age_days: 7, percent: 100}
+    - {max_age_days: 30, percent: 50}
+    - {max_age_days: 90, percent: 25}
+  rules:                     # at most one rule per event_type
+    - {id: eng-meeting, label: Meetings booked, event_type: meeting_booked, cap_events: 1, decays: true}
+    - {id: eng-form, label: Form submissions, event_type: form_submission, cap_events: 2, decays: true}
+    - {id: eng-pricing, label: Pricing page views, event_type: pricing_page_view, cap_events: 2, decays: true}
+    - {id: eng-webinar, label: Webinars attended, event_type: webinar_attended, cap_events: 2, decays: true}
+    - {id: eng-click, label: Email clicks, event_type: email_click, cap_events: 3, decays: true}
+    - {id: eng-open, label: Email opens, event_type: email_open, cap_events: 5, decays: true}
+    - {id: eng-unsubscribe, label: Unsubscribed, event_type: unsubscribe, cap_events: 1, decays: false}
+training:
+  iterations: 300
+  learning_rate: 1000000     # 1.0
+  l2: 10000                  # 0.01
+  scale: 20                  # points per whole coefficient
+  sigmoid:                   # breakpoints of a piecewise-linear logistic curve, z and p in millionths
+    - {z: -6000000, p: 2473}
+    - {z: -4000000, p: 17986}
+    - {z: -2000000, p: 119203}
+    - {z: -1000000, p: 268941}
+    - {z: 0, p: 500000}
+    - {z: 1000000, p: 731059}
+    - {z: 2000000, p: 880797}
+    - {z: 4000000, p: 982014}
+    - {z: 6000000, p: 997527}

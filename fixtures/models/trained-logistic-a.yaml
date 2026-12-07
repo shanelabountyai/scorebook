@@ -1,0 +1,191 @@
+# ILLUSTRATIVE. Written by `scorebook train` from invented records. Not a recommendation.
+# The weights below were computed, not chosen; the trained block says from what (PRD 6.6).
+id: logistic-a
+name: Logistic over model A's features
+illustrative: true
+hot_threshold: 50
+grades:
+- id: A
+  min_score: 70
+- id: B
+  min_score: 50
+- id: C
+  min_score: 30
+- id: D
+  min_score: 0
+fit:
+  cap: 50
+  attributes:
+  - id: seniority
+    label: Job seniority
+    field: contact.jobtitle
+    bands:
+    - id: seniority-exec
+      label: Executive or director title
+      op: has_words
+      values:
+      - chief
+      - ceo
+      - cfo
+      - cmo
+      - coo
+      - cro
+      - cto
+      - vp
+      - svp
+      - evp
+      - vice president
+      - head of
+      - director
+      points: 46
+    - id: seniority-manager
+      label: Manager or lead title
+      op: has_words
+      values:
+      - manager
+      - lead
+      points: -21
+  - id: company-size
+    label: Company size
+    field: company.numberofemployees
+    bands:
+    - id: size-200-1999
+      label: 200 to 1999 employees
+      op: int_between
+      min: 200
+      max: 1999
+      points: -3
+    - id: size-50-199
+      label: 50 to 199 employees
+      op: int_between
+      min: 50
+      max: 199
+      points: 24
+    - id: size-2000-plus
+      label: 2000 or more employees
+      op: int_between
+      min: 2000
+      max: null
+      points: -3
+  - id: industry
+    label: Industry
+    field: company.industry
+    bands:
+    - id: industry-target
+      label: Target industry
+      op: in
+      values:
+      - COMPUTER_SOFTWARE
+      - FINANCIAL_SERVICES
+      points: 0
+    - id: industry-adjacent
+      label: Adjacent industry
+      op: in
+      values:
+      - HOSPITAL_HEALTH_CARE
+      points: -22
+  - id: country
+    label: Country
+    field: company.country
+    bands:
+    - id: country-target
+      label: Target country
+      op: in
+      values:
+      - United States
+      - Canada
+      points: -13
+  - id: email-domain
+    label: Email domain
+    field: contact.email
+    bands:
+    - id: free-email
+      label: Free webmail address
+      op: domain_in
+      values:
+      - gmail.com
+      - yahoo.com
+      - outlook.com
+      - hotmail.com
+      - icloud.com
+      - freemail.example.com
+      points: -7
+engagement:
+  cap: 50
+  decay:
+  - max_age_days: 7
+    percent: 100
+  - max_age_days: 30
+    percent: 50
+  - max_age_days: 90
+    percent: 25
+  rules:
+  - id: eng-meeting
+    label: Meetings booked
+    event_type: meeting_booked
+    decays: true
+    points: 15
+    cap: 15
+  - id: eng-form
+    label: Form submissions
+    event_type: form_submission
+    decays: true
+    points: 5
+    cap: 10
+  - id: eng-pricing
+    label: Pricing page views
+    event_type: pricing_page_view
+    decays: true
+    points: 17
+    cap: 34
+  - id: eng-webinar
+    label: Webinars attended
+    event_type: webinar_attended
+    decays: true
+    points: -9
+    cap: -18
+  - id: eng-click
+    label: Email clicks
+    event_type: email_click
+    decays: true
+    points: -16
+    cap: -48
+  - id: eng-open
+    label: Email opens
+    event_type: email_open
+    decays: true
+    points: 24
+    cap: 120
+  - id: eng-unsubscribe
+    label: Unsubscribed
+    event_type: unsubscribe
+    decays: false
+    points: 0
+    cap: 0
+trained:
+  dataset: synthetic-300
+  cutoff: '2026-09-01T00:00:00Z'
+  window_days: 90
+  features_as_of: '2026-06-03T00:00:00Z'
+  rows: 39
+  won: 16
+  lost: 23
+  scale: 20
+  intercept: -1268908
+  coefficients:
+    seniority-exec: 2306970
+    seniority-manager: -1056598
+    size-200-1999: -188960
+    size-50-199: 1209293
+    size-2000-plus: -158186
+    industry-target: -29612
+    industry-adjacent: -1113001
+    country-target: -683297
+    free-email: -354912
+    eng-meeting: 797885
+    eng-form: 260797
+    eng-pricing: 863460
+    eng-webinar: -474217
+    eng-click: -847446
+    eng-open: 1248798
+    eng-unsubscribe: 49181

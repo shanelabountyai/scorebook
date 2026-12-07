@@ -264,7 +264,8 @@ def load_dataset(folder: Path) -> Dataset:
                 )
 
     if r.errors or meta is None:
-        raise InputErrors(r.errors)
+        order = ["dataset.yaml", *COLUMNS]
+        raise InputErrors(sorted(r.errors, key=lambda e: (order.index(e.file), e.line or 0)))
     return Dataset(
         meta=meta,
         contacts=dict(sorted(contacts.items())),

@@ -1,7 +1,7 @@
 """``scorebook``: the command-line entry point (PRD 11).
 
 Exit codes: 0 done; 1 a golden case did not match (``check`` only); 2 bad input or bad usage. Every output
-made from the files starts with the label line (PRD 3.5). Backtest, compare and report arrive in later phases.
+made from the files starts with the label line (PRD 3.5). The report arrives in Phase 3.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from typing import Annotated, NoReturn
 
 import typer
 
-from scorebook import __version__, canonical, clock
+from scorebook import __version__, backtest, canonical, clock, compare
 from scorebook.cases import CaseError, case_label, run_case
 from scorebook.dataset import Dataset, load_dataset
 from scorebook.errors import InputErrors
@@ -30,6 +30,9 @@ app = typer.Typer(
 
 DataOpt = Annotated[Path, typer.Option("--data", help="A data set folder (PRD 4).")]
 ModelOpt = Annotated[Path, typer.Option("--model", help="A model file (PRD 6).")]
+CutoffOpt = Annotated[str, typer.Option("--cutoff", help="The cut-off, YYYY-MM-DDTHH:MM:SSZ.")]
+WindowOpt = Annotated[int, typer.Option("--window-days", min=1, help="Days after the cut-off that count.")]
+JsonOpt = Annotated[Path | None, typer.Option("--json", help="Write the JSON envelope to this file.")]
 AsOfOpt = Annotated[str, typer.Option("--as-of", help="Score as of this time, YYYY-MM-DDTHH:MM:SSZ.")]
 
 
@@ -39,11 +42,26 @@ def _fail(lines: list[str]) -> NoReturn:
     raise typer.Exit(2)
 
 
-def _as_of(value: str) -> int:
+def _as_of(value: str, flag: str = "--as-of") -> int:
     try:
         return clock.parse(value)
     except ValueError as exc:
-        _fail([f"--as-of: {exc}"])
+        _fail([f"{flag}: {exc}"])
+
+
+def _emit(env: dict[str, object], text: str, json_out: Path | None, what: str) -> None:
+    """Text to stdout, or the canonical JSON to a file with the opening lines on stdout."""
+    if json_out is None:
+        typer.echo(text, nl=False)
+        return
+    json_out.write_bytes(canonical.dumps(env))
+    opening = backtest.opening(env)
+    typer.echo("\n".join([*opening, f"wrote the {what} to {json_out}", *backtest_limits(env)]))
+
+
+def backtest_limits(env: dict[str, object]) -> list[str]:
+    limits = env.get("limits", [])
+    return [str(x) for x in limits] if isinstance(limits, list) else []
 
 
 def _load(data: Path, model: Path) -> tuple[Dataset, Model]:
@@ -159,6 +177,49 @@ def explain(contact_id: str, data: DataOpt, model: ModelOpt, as_of: AsOfOpt) -> 
         _fail([f"no result for {contact_id} at {as_of}"])
     label = label_line(dataset.meta.synthetic, loaded.illustrative)
     typer.echo(explain_text(result, dataset.contacts[contact_id], loaded, as_of, label), nl=False)
+
+
+@app.command(name="backtest")
+def backtest_cmd(
+    data: DataOpt, model: ModelOpt, cutoff: CutoffOpt, window_days: WindowOpt = 90, json_out: JsonOpt = None
+) -> None:
+    """Score at --cutoff, then show how each grade ended up inside the window."""
+    _as_of(cutoff, "--cutoff")
+    dataset, loaded = _load(data, model)
+    env, _, _ = backtest.run(dataset, loaded, cutoff, window_days)
+    _emit(env, backtest.text(env), json_out, "backtest")
+
+
+@app.command(name="compare")
+def compare_cmd(
+    data: DataOpt,
+    model: ModelOpt,
+    model_b: Annotated[Path, typer.Option("--model-b", help="The second model file.")],
+    as_of: Annotated[
+        str | None, typer.Option("--as-of", help="Compare scores only, as of this time.")
+    ] = None,
+    cutoff: Annotated[str | None, typer.Option("--cutoff", help="Compare scores and outcomes.")] = None,
+    window_days: WindowOpt = 90,
+    contact: Annotated[str | None, typer.Option("--contact", help="Show this contact's reasons.")] = None,
+    json_out: JsonOpt = None,
+) -> None:
+    """Show two models side by side over the same rows. Names no winner."""
+    if (as_of is None) == (cutoff is None):
+        _fail(["give exactly one of --as-of and --cutoff"])
+    when = str(as_of if cutoff is None else cutoff)
+    _as_of(when, "--as-of" if cutoff is None else "--cutoff")
+    dataset, loaded = _load(data, model)
+    try:
+        loaded_b = load_model(model_b)
+    except InputErrors as exc:
+        _fail([f"error: {e}" for e in exc.errors])
+    try:
+        env = compare.run(
+            dataset, loaded, loaded_b, as_of=as_of, cutoff=cutoff, window_days=window_days, contact=contact
+        )
+    except LookupError:
+        _fail([f"no result for {contact} at {when}"])
+    _emit(env, compare.text(env), json_out, "comparison")
 
 
 @app.command()

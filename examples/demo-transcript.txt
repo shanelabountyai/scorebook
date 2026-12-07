@@ -162,7 +162,7 @@ engagement-floor                  12      28         +16
 total                                                -20
 Limit 1, property snapshots: the CSV files hold each property's value on the day of the export, not on the cut-off day. If a job title or a company's size was edited after the cut-off, this backtest scored the edited value. scorebook cannot see that from the files and does not claim the backtest is free of leakage.
 Limit 2, open deals: a contact with an open deal at the cut-off is in the population. Its engagement may partly be the sales process itself (a booked meeting), which flatters any engagement rule.
-$ uv run scorebook report --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/report
+$ uv run scorebook report --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/demo-report
 Synthetic data. Illustrative model.
 These figures describe invented records and say nothing about any real funnel.
-wrote 17 pages to out/report
+wrote 17 pages to out/demo-report

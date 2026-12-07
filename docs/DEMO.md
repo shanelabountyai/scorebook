@@ -97,10 +97,10 @@ change. scorebook does not name a preferred model.
 ## 7. The report
 
 ```sh
-uv run scorebook report --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/report
+uv run scorebook report --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/demo-report
 ```
 
-Open `out/report/index.html` in a browser (macOS: `open out/report/index.html`), then the lead list, then K04.
+Open `out/demo-report/index.html` in a browser (macOS: `open out/demo-report/index.html`), then the lead list, then K04.
 
 **Say:** static HTML, no JavaScript, and every number names its source. K04 is the same lead as step 2.
 
@@ -124,3 +124,4 @@ Open `out/report/index.html` in a browser (macOS: `open out/report/index.html`),
 | `Missing option '--as-of'` | scoring never reads the clock | pass `--as-of` (or `--cutoff`) |
 | `no result for K08 at 2026-09-01T00:00:00Z` | K08 was created after that date | use a later `--as-of` |
 | `logistic-a was trained on synthetic-300 and is shown only on it` | a trained model is tied to its data set | use `--data fixtures/datasets/synthetic-300` |
+| `error: --out out/demo-report must not exist or be an empty folder` | step 7 already ran once | `rm -r out/demo-report`, or pass another `--out` |

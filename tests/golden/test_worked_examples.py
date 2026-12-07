@@ -1,5 +1,6 @@
 """AC-S1: WE-01 to WE-18 reproduced by golden cases (score, grade, subtotals, every reason, every engagement
-detail, every gap). WE-35 to WE-37 refused with exit 2 and the listed errors (AC-S3)."""
+detail, every gap). WE-35 to WE-37 refused with exit 2 and the listed errors (AC-S3). AC-B1: WE-19 to WE-30,
+every count, label, deal id and percentage string (cases b01, b02). AC-C1: WE-31 to WE-34 (case c01)."""
 
 from __future__ import annotations
 
@@ -20,7 +21,7 @@ def test_case(path: Path) -> None:
     assert mismatches == []
 
 
-def test_cases_cover_the_phase_1_worked_examples() -> None:
+def test_cases_cover_every_worked_example() -> None:
     covered = {we for p in CASES for we in load_case(p).covers}
-    expected = {f"WE-{n:02d}" for n in [*range(1, 19), 35, 36, 37]}
+    expected = {f"WE-{n:02d}" for n in range(1, 38)}
     assert covered == expected

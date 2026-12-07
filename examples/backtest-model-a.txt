@@ -1,0 +1,31 @@
+Synthetic data. Illustrative model.
+These figures describe invented records and say nothing about any real funnel.
+Backtest of model-a over illustrative-12: cut-off 2026-09-01T00:00:00Z, window 90 days, window end 2026-11-30T00:00:00Z
+Contacts in the file 12; excluded 2:
+  K06 decided_before_cutoff (D06)
+  K08 created_after_cutoff
+Population 10: won 5, lost 3, no outcome 2
+grade  contacts  won  lost  no outcome  win rate
+A             2    2     0           0  2 of 2, 100.00%
+B             3    2     1           0  2 of 3, 66.67%
+C             3    1     0           2  1 of 1, 100.00%
+D             2    0     2           0  0 of 2, 0.00%
+Overall win rate: 5 of 8, 62.50%
+At the hot threshold (score >= 50), decided contacts only:
+  hot and won 4, hot and lost 1, not hot and won 1, not hot and lost 2
+  of the hot contacts, won: 4 of 5, 80.00%
+  of the won contacts, hot: 4 of 5, 80.00%
+Pair ordering, 15 won-lost pairs: in order 14, out of order 1, tied 0; 28 of 30, 93.33%
+rank  contact  score  grade  outcome     deals
+   1  K01        100  A      won         D01
+   2  K11         74  A      won         D09
+   3  K07         58  B      won         D07
+   4  K10         55  B      won         D07
+   5  K02         50  B      lost        D02
+   6  K04         40  C      won         D04
+   7  K05         35  C      no_outcome  -
+   8  K09         30  C      no_outcome  -
+   9  K12         21  D      lost        D10
+  10  K03          5  D      lost        D03
+Limit 1, property snapshots: the CSV files hold each property's value on the day of the export, not on the cut-off day. If a job title or a company's size was edited after the cut-off, this backtest scored the edited value. scorebook cannot see that from the files and does not claim the backtest is free of leakage.
+Limit 2, open deals: a contact with an open deal at the cut-off is in the population. Its engagement may partly be the sales process itself (a booked meeting), which flatters any engagement rule.

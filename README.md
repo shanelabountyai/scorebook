@@ -7,8 +7,9 @@ models side by side, and writes a static HTML report in which every number names
 
 ## Scope and honesty
 
-> **Status: Phase 1 built: the scoring engine.** `validate`, `score`, `explain` and `check` work on the
-> illustrative data set. The backtest, the comparison and the report are not built yet.
+> **Status: Phase 2 in progress.** `validate`, `score`, `explain`, `backtest`, `compare` and `check` work on
+> the illustrative data set. The logistic model, the larger seeded data set and the HTML report are not built
+> yet.
 >
 > **Synthetic data only.** Every person, company, deal and event is invented. Addresses are under
 > `example.com`. The column names are shaped like a HubSpot export's and were not copied from, or checked
@@ -49,11 +50,13 @@ uv run scorebook version
 uv run scorebook validate --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml
 uv run scorebook score    --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --as-of 2026-09-01T00:00:00Z
 uv run scorebook explain K04 --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --as-of 2026-09-01T00:00:00Z
+uv run scorebook backtest --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --cutoff 2026-09-01T00:00:00Z
+uv run scorebook compare  --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --contact K10
 uv run scorebook check fixtures/cases/s01-model-a-at-s.yaml
 ```
 
 `uv sync --locked` needs the network once, to install the pinned packages (and Python 3.12 if uv does not find
-it). After that nothing touches the network. What `explain` and `score --json` print is checked in under
+it). After that nothing touches the network. What `explain`, `score --json`, `backtest` and `compare` print is checked in under
 [`examples/`](examples/), and a test regenerates those files and fails if they drift. `scorebook version`
 prints:
 
@@ -62,8 +65,8 @@ scorebook 0.1.0
 Synthetic data only. Illustrative models. Not deployed. No network, no model call.
 ```
 
-That output is asserted by `tests/test_cli.py`. Until the open pull requests merge, the code is on the
-`phase-1` branch (`git clone --branch phase-1 ...`).
+That output is asserted by `tests/test_cli.py`. Until the open pull request merges, `backtest` and `compare`
+are on the `phase-2` branch (`git clone --branch phase-2 ...`).
 
 ## Where to read
 

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import calendar
 import re
-from datetime import datetime
+from datetime import UTC, datetime
 
 _FORM = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
 SECONDS_PER_DAY = 86400
@@ -36,3 +36,8 @@ def is_timestamp(ts: str) -> bool:
 def age_days(as_of: int, occurred_at: int) -> int:
     """Whole days between two parsed timestamps (PRD 3.2): 691,199 seconds is 7, 691,200 is 8."""
     return (as_of - occurred_at) // SECONDS_PER_DAY
+
+
+def format_ts(seconds: int) -> str:
+    """The inverse of ``parse``."""
+    return datetime.fromtimestamp(seconds, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")

@@ -1,0 +1,39 @@
+# Synthetic data, illustrative model. Values copied by hand from PRD 13.3 (WE-19 to WE-25, WE-30).
+id: b01-model-a-backtest
+kind: backtest
+synthetic: true
+description: >-
+  Model A backtested at S with a 90-day window. Invented records and an illustrative model; these figures say
+  nothing about any real funnel.
+dataset: ../datasets/illustrative-12
+model: ../models/illustrative-model-a.yaml
+cutoff: "2026-09-01T00:00:00Z"
+window_days: 90
+covers: [WE-19, WE-20, WE-21, WE-22, WE-23, WE-24, WE-25, WE-30]
+expect:
+  window_end: "2026-11-30T00:00:00Z"   # WE-20: D04 closes exactly here and counts
+  contacts_in_file: 12
+  population: 10
+  excluded:
+    - {contact_id: K06, why: decided_before_cutoff, deals: [D06]}
+    - {contact_id: K08, why: created_after_cutoff, deals: []}
+  ranked:                              # WE-22; WE-30: K07 is 58, not 74; WE-21: K11 is won on D09 alone
+    - {rank: 1, contact_id: K01, score: 100, grade: A, label: won, deals: [D01]}
+    - {rank: 2, contact_id: K11, score: 74, grade: A, label: won, deals: [D09]}
+    - {rank: 3, contact_id: K07, score: 58, grade: B, label: won, deals: [D07]}
+    - {rank: 4, contact_id: K10, score: 55, grade: B, label: won, deals: [D07]}
+    - {rank: 5, contact_id: K02, score: 50, grade: B, label: lost, deals: [D02]}
+    - {rank: 6, contact_id: K04, score: 40, grade: C, label: won, deals: [D04]}
+    - {rank: 7, contact_id: K05, score: 35, grade: C, label: no_outcome, deals: []}
+    - {rank: 8, contact_id: K09, score: 30, grade: C, label: no_outcome, deals: []}
+    - {rank: 9, contact_id: K12, score: 21, grade: D, label: lost, deals: [D10]}
+    - {rank: 10, contact_id: K03, score: 5, grade: D, label: lost, deals: [D03]}
+  by_grade:                            # WE-23
+    - {grade: A, contacts: 2, won: 2, lost: 0, no_outcome: 0, win_rate: "100.00%"}
+    - {grade: B, contacts: 3, won: 2, lost: 1, no_outcome: 0, win_rate: "66.67%"}
+    - {grade: C, contacts: 3, won: 1, lost: 0, no_outcome: 2, win_rate: "100.00%"}
+    - {grade: D, contacts: 2, won: 0, lost: 2, no_outcome: 0, win_rate: "0.00%"}
+  overall: {won: 5, lost: 3, win_rate: "62.50%"}
+  hot: {threshold: 50, hot_won: 4, hot_lost: 1, not_hot_won: 1, not_hot_lost: 2,
+        hot_that_won: "80.00%", won_that_were_hot: "80.00%"}   # WE-24
+  pairs: {total: 15, in_order: 14, out_of_order: 1, tied: 0, percent: "93.33%"}   # WE-25

@@ -1,0 +1,45 @@
+# Synthetic data, illustrative models. Values copied by hand from PRD 13.4 (WE-31 to WE-34).
+id: c01-a-versus-b
+kind: compare
+synthetic: true
+description: >-
+  Model A and model B side by side at S with a 90-day window, over the backtest population of 10. Shows the
+  two models disagreeing; names no winner.
+dataset: ../datasets/illustrative-12
+model_a: ../models/illustrative-model-a.yaml
+model_b: ../models/illustrative-model-b.yaml
+cutoff: "2026-09-01T00:00:00Z"
+window_days: 90
+covers: [WE-31, WE-32, WE-33, WE-34]
+expect:
+  deltas:                              # WE-31: contact: [score_a, score_b, delta], in output order
+    K10: [55, 32, -23]
+    K04: [40, 20, -20]
+    K07: [58, 40, -18]
+    K09: [30, 15, -15]
+    K02: [50, 38, -12]
+    K05: [35, 45, 10]
+    K03: [5, 0, -5]
+    K11: [74, 72, -2]
+    K12: [21, 20, -1]
+    K01: [100, 100, 0]
+  grade_movement:                      # WE-32
+    - {from: A, to: A, count: 2, contacts: [K01, K11]}
+    - {from: B, to: C, count: 3, contacts: [K02, K07, K10]}
+    - {from: C, to: C, count: 1, contacts: [K05]}
+    - {from: C, to: D, count: 2, contacts: [K04, K09]}
+    - {from: D, to: D, count: 2, contacts: [K03, K12]}
+  hot_only_a:                          # WE-33
+    - {contact_id: K02, label: lost}
+    - {contact_id: K07, label: won}
+    - {contact_id: K10, label: won}
+  hot_only_b: []
+  reason_difference:                   # WE-34: [id, points under A, points under B, difference]; null is absent
+    K10:
+      - [seniority-manager, 10, 10, 0]
+      - [size-200-1999, 15, null, -15]
+      - [industry-target, 10, 5, -5]
+      - [country-target, 5, null, -5]
+      - [eng-webinar, 10, 7, -3]
+      - [eng-open, 5, null, -5]
+      - [size-50-1999, null, 10, 10]

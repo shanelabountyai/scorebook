@@ -35,3 +35,25 @@ def test_score_json_example(tmp_path: Path) -> None:
     args = ["score", "--data", str(DATA), "--model", str(MODEL_A), "--as-of", S, "--json", str(out)]
     assert CliRunner().invoke(app, args).exit_code == 0
     assert out.read_bytes() == (EXAMPLES / "score-model-a.json").read_bytes()
+
+
+TEXT = [
+    ("backtest-model-a.txt", ["backtest", "--model", str(MODEL_A), "--cutoff", S]),
+    ("backtest-model-b.txt", ["backtest", "--model", str(MODEL_B), "--cutoff", S]),
+    ("compare-a-b-K10.txt", ["compare", "--model", str(MODEL_A), "--model-b", str(MODEL_B), "--cutoff", S,
+                             "--contact", "K10"]),
+]  # fmt: skip
+
+
+@pytest.mark.parametrize(("name", "args"), TEXT, ids=[t[0] for t in TEXT])
+def test_text_examples(name: str, args: list[str]) -> None:
+    result = CliRunner().invoke(app, [*args, "--data", str(DATA)])
+    assert result.exit_code == 0, result.output
+    assert result.stdout == (EXAMPLES / name).read_text(encoding="utf-8")
+
+
+def test_backtest_json_example(tmp_path: Path) -> None:
+    out = tmp_path / "backtest.json"
+    args = ["backtest", "--data", str(DATA), "--model", str(MODEL_A), "--cutoff", S, "--json", str(out)]
+    assert CliRunner().invoke(app, args).exit_code == 0
+    assert out.read_bytes() == (EXAMPLES / "backtest-model-a.json").read_bytes()

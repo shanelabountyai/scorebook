@@ -167,6 +167,8 @@ def _run_score(case: Case, base: Path) -> list[str]:
         dataset, model = load_inputs(base / case.dataset, base / case.first_model)
     except InputErrors as exc:
         return [f"input errors: {e}" for e in exc.errors]
+    if why := logistic.refusal(model, dataset.meta.id, None):
+        return [f"refused: {why}"]
     results = score_dataset(dataset, model, clock.parse(case.clock_value))
     text = canonical.dumps(envelope(dataset.meta, model, case.clock_value, results)).decode("utf-8")
     out = []
@@ -209,6 +211,8 @@ def _run_backtest(case: Case, base: Path) -> list[str]:
         dataset, model = load_inputs(base / case.dataset, base / case.first_model)
     except InputErrors as exc:
         return [f"input errors: {e}" for e in exc.errors]
+    if why := logistic.refusal(model, dataset.meta.id, clock.parse(str(case.cutoff))):
+        return [f"refused: {why}"]
     env, _, _ = backtest.run(dataset, model, str(case.cutoff), int(case.window_days or 0))
     exp = case.expect
     out = _differ("synthetic", case.synthetic, dataset.meta.synthetic)
@@ -229,6 +233,9 @@ def _run_compare(case: Case, base: Path) -> list[str]:
         model_b = load_model(base / str(case.model_b))
     except InputErrors as exc:
         return [f"input errors: {e}" for e in exc.errors]
+    for m in (model_a, model_b):
+        if why := logistic.refusal(m, dataset.meta.id, clock.parse(str(case.cutoff))):
+            return [f"refused: {why}"]
     exp = case.expect
     cutoff, window = str(case.cutoff), int(case.window_days or 0)
     env = compare.run(dataset, model_a, model_b, cutoff=cutoff, window_days=window)
@@ -253,7 +260,10 @@ def _run_train(case: Case, base: Path) -> list[str]:
         spec = logistic.load_spec(base / case.first_model)
     except InputErrors as exc:
         return [f"input errors: {e}" for e in exc.errors]
-    tr = logistic.train(dataset, spec, str(case.cutoff), int(case.window_days or 0))
+    try:
+        tr = logistic.train(dataset, spec, str(case.cutoff), int(case.window_days or 0))
+    except logistic.TrainError as exc:
+        return [f"refused: {exc}"]
     t = tr.model.trained
     assert t is not None
     exp = case.expect

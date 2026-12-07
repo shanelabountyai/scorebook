@@ -508,14 +508,15 @@ last `z`, and otherwise, on the segment with `z(k) <= z < z(k+1)`:
 the rows cannot change a coefficient.
 
 **The trained model** is the spec with each band's and each rule's `points` set to `w × scale / 1,000,000`, each
-rule's `cap` set to `points × cap_events`, and a `trained` block in place of `training`: the spec id, the data
+rule's `cap` set to `points × cap_events`, and a `trained` block in place of `training` (the model keeps the spec's `id`): the data
 set id, `cutoff` (`T`), `window_days`, `features_as_of` (`F`), the row counts, `scale`, the `intercept` and
 every coefficient in millionths. A trained band or rule may hold 0 points (it then gives a reason worth 0); a
 points model may not. The intercept moves every contact by the same amount, so it is recorded and not scored.
 
 **Where a trained model may be used.** Only on the data set it was trained on, and in a `backtest` or a
 `compare --cutoff` only at a cut-off at or after its `cutoff`, so no outcome it was trained on falls inside the
-window it is graded on (L-7). Anything else exits 2.
+window it is graded on (L-7). Anything else exits 2. Both refusals go by the data set's `id` in `dataset.yaml`: a
+copy with a new id, or edited rows under the old one, is not detected.
 
 ## 7. Scoring one contact
 

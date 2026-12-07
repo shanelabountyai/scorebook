@@ -13,6 +13,7 @@ import pytest
 from typer.testing import CliRunner
 
 from scorebook import logistic
+from scorebook.cases import run_case
 from scorebook.cli import app
 from scorebook.dataset import load_dataset
 from scorebook.errors import InputErrors
@@ -163,3 +164,31 @@ def test_p2_6_the_larger_data_set_is_what_the_generator_writes(tmp_path: Path) -
     for f in sorted(BIG.iterdir()):
         assert (tmp_path / f.name).read_bytes() == f.read_bytes(), f.name
     assert sorted(p.name for p in tmp_path.iterdir()) == sorted(p.name for p in BIG.iterdir())
+
+
+def test_a_malformed_trained_cutoff_is_an_input_error(tmp_path: Path) -> None:
+    bad = tmp_path / "trained.yaml"
+    bad.write_text(
+        TRAINED.read_text(encoding="utf-8").replace("cutoff: '2026-09-01T00:00:00Z'", "cutoff: junk")
+    )
+    with pytest.raises(InputErrors) as exc:
+        load_model(bad)
+    assert "trained.cutoff" in [e.where for e in exc.value.errors]
+
+
+def test_the_case_runner_applies_the_same_refusals(tmp_path: Path) -> None:
+    """AC-T2 for ``scorebook check``: a backtest case before the training cut-off is refused, not graded."""
+    case = tmp_path / "case.yaml"
+    case.write_text(
+        "id: x\nkind: backtest\nsynthetic: true\ndescription: x\n"
+        f"dataset: {BIG}\nmodel: {TRAINED}\n"
+        "cutoff: '2026-08-01T00:00:00Z'\nwindow_days: 90\ncovers: []\n"
+        "expect: {window_end: x, contacts_in_file: 0, population: 0, excluded: [], ranked: [],\n"
+        "  by_grade: [],\n"
+        "  overall: {}, hot: {}, pairs: {}}\n",
+        encoding="utf-8",
+    )
+    _, mismatches = run_case(case)
+    assert len(mismatches) == 1
+    assert mismatches[0].startswith("refused:")
+    assert "L-7" in mismatches[0]

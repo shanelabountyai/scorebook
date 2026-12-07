@@ -9,6 +9,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
+from scorebook import clock
 from scorebook.dataset import EVENT_TYPES
 from scorebook.errors import InputError, InputErrors
 from scorebook.yamlio import load_yaml_model
@@ -108,6 +109,10 @@ def _check(m: Model, file: str) -> list[InputError]:
     def err(where: str, code: str, message: str) -> None:
         errors.append(InputError(file=file, code=code, message=message, where=where))
 
+    if m.trained is not None:
+        for key in ("cutoff", "features_as_of"):
+            if not clock.is_timestamp(getattr(m.trained, key)):
+                err(f"trained.{key}", "training", "a timestamp of the form YYYY-MM-DDTHH:MM:SSZ is required")
     if m.hot_threshold < 0:
         err("hot_threshold", "range", f"hot_threshold {m.hot_threshold} is below 0")
 

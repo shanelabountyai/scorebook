@@ -3,6 +3,7 @@ name = "scorebook"
 version = "0.1.0"
 description = "Explainable lead scoring lab: a points model held as data, reasons for every score, a backtest with a time cut-off. Synthetic data only. Not deployed."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "pydantic==2.14.3",

@@ -15,6 +15,7 @@ from typing import Any
 from scorebook import backtest, clock, compare
 from scorebook.dataset import COLUMNS, Dataset
 from scorebook.html import link, num, page, table, tag, text
+from scorebook.matching import domain
 from scorebook.model import Model
 from scorebook.result import Result, detail_text
 from scorebook.sources import ENVELOPES, Context
@@ -33,7 +34,7 @@ RULES = {
     "limit-1": backtest.LIMITS[0],
     "limit-2": backtest.LIMITS[1],
 }
-_SAFE_ID = re.compile(r"[A-Za-z0-9_-]+")  # ids become file names and parts of references
+_SAFE_ID = re.compile(r"[A-Za-z0-9_-]+")
 
 
 class ReportError(Exception):
@@ -41,10 +42,18 @@ class ReportError(Exception):
 
 
 def _check_ids(dataset: Dataset, models: list[Model]) -> None:
-    for what, ids in (("contact", list(dataset.contacts)), ("model", [m.id for m in models])):
+    """Every id lands in a reference, split on ``.``; contact and model ids also name files (D-058)."""
+    paged = {"contact": list(dataset.contacts), "model": [m.id for m in models]}
+    others = {
+        "company": list(dataset.companies),
+        "deal": list(dataset.deals),
+        "event": [e.id for e in dataset.events],
+    }
+    for what, ids in (paged | others).items():
         for i in ids:
-            if not _SAFE_ID.fullmatch(i) or i in (*ENVELOPES, "run", "rule", "result", "rows"):
-                raise ReportError(f"{what} id {i!r} cannot name a page: use letters, digits, - and _")
+            if not _SAFE_ID.fullmatch(i) or (what in paged and i in (*ENVELOPES, "run", "rule", "result")):
+                raise ReportError(f"{what} id {i!r} cannot be used in a report: use letters, digits, - and _")
+    for what, ids in paged.items():
         if len({i.casefold() for i in ids}) != len(set(ids)):
             raise ReportError(f"two {what} ids differ only by case")
     if len(models) == 2 and models[0].id == models[1].id and models[0] != models[1]:
@@ -98,7 +107,7 @@ class _Report:
         models = f"Scores are under model {self._run('model')}."
         if "model_b" in self.run:
             models += f" The comparison page sets model {self._run('model_b')} beside it."
-        opening = backtest.opening(self.backtest)
+        opening = backtest.opening(backtest.header(self.dataset, *self.models))
         top = [tag("p", tag("strong", text(line))) for line in opening]
         top.append(
             tag(
@@ -144,7 +153,8 @@ class _Report:
             ref = f"result#{r.contact_id}"
             contact = self.dataset.contacts[r.contact_id]
             company = self.dataset.companies.get(contact.company_id)
-            if company is not None and company.name:
+            at_cutoff = clock.parse(str(self.run["cutoff"]))
+            if company is not None and company.name and company.created <= at_cutoff:
                 company_cell = num(company.name, f"companies.csv#{company.id}.name")
             else:
                 company_cell = "none"
@@ -179,7 +189,11 @@ class _Report:
             event = next(e for e in self.dataset.events if e.id == record_id)
             return num(f"{event.event_type} at {clock.format_ts(event.occurred)}", ref)
         source = self.dataset.contacts if file == "contacts.csv" else self.dataset.companies
-        return num(getattr(source[record_id], column) or "blank", ref)
+        attribute = "company_id" if column == "associatedcompanyid" else column
+        value = getattr(source[record_id], attribute)
+        if column == "email" and value:
+            value = domain(value)  # the reasons show the domain only (PRD 7.5)
+        return num(value or "blank", ref)
 
     def lead(self, r: Result) -> str:
         ref = f"result#{r.contact_id}"
@@ -206,7 +220,9 @@ class _Report:
                 gaps.append((what, "no rule for this event type"))
             else:
                 gaps.append((num(g.attribute, f"{self.a.id}#{g.attribute}"), text(g.why.replace("_", " "))))
-                if g.why == "blank" and g.field is not None:
+                if g.why == "no_company":
+                    read.append(f"contacts.csv#{contact.id}.associatedcompanyid")
+                elif g.field is not None:
                     entity, column = g.field.split(".", 1)
                     record = contact.id if entity == "contact" else contact.company_id
                     read.append(f"{'contacts' if entity == 'contact' else 'companies'}.csv#{record}.{column}")
@@ -315,13 +331,16 @@ class _Report:
                     f"{num(len(env['excluded']), 'count:backtest.excluded')}.",
                 ),
                 tag("h2", "Figures"),
-                tag("p", f"Each count is over {link('#ranked', 'the ranked list on this page')}; a source "
-                         "names the rule that was counted."),
+                tag("p", "Won, lost, no outcome, grade, hot and pair counts are over "
+                         f"{link('#ranked', 'the ranked list on this page')}: a contact is counted when its "
+                         "grade and outcome match the row and column heading, and a pair is one won and one "
+                         "lost contact. Contacts in the file counts the rows of the contacts file; excluded "
+                         "counts the excluded list."),
                 *self._figures(env, "backtest.", "this model"),
                 tag("h2", "Excluded contacts"),
                 table("Excluded", ("Contact", "Why", "Deals"), excluded),
                 '<h2 id="ranked">Ranked list</h2>',
-                table("Population, ranked",
+                table("Population, ranked among itself, so a rank can differ from the list of leads",
                       ("Rank", "Contact", "Score", "Grade", "Outcome", "Deals"), ranked),
                 tag("h2", "Leakage rules"),
                 table("What the backtest keeps out", ("Rule", "What it says"),
@@ -386,7 +405,11 @@ class _Report:
             return num(value, f"{m.id}#{entry}")
 
         def matches_on(b: Any) -> str:
-            return f"{b.min} to {b.max}" if b.op == "int_between" else ", ".join(b.values or [])
+            if b.op != "int_between":
+                return ", ".join(b.values or [])
+            if b.min is None:
+                return f"{b.max} or less"
+            return f"{b.min} or more" if b.max is None else f"{b.min} to {b.max}"
 
         body = [
             tag("p", f"Name: {at('name', m.name)}. Hot threshold {at('hot_threshold', m.hot_threshold)}. "
@@ -416,7 +439,7 @@ class _Report:
                          "scored."),
                 table("Training run", ("Item", "Value"),
                       [(text(k.replace("_", " ")), at("trained", v)) for k, v in values]),
-                table("Coefficients", ("Band or rule", "Coefficient"),
+                table("Coefficients, in millionths", ("Band or rule", "Coefficient"),
                       [(at(k, k), at("trained", v)) for k, v in t.coefficients.items()]),
             ]  # fmt: skip
         return self.page("<title>Model</title>", f"Model {self._run(key)}", body)

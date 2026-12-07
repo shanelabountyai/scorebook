@@ -305,11 +305,11 @@ def report_cmd(
         files.append(model_b)
         models.append(loaded_b)
     try:
-        pages, context = report.build(data, files, dataset, models, cutoff, window_days)
+        pages, _ = report.build(data, files, dataset, models, cutoff, window_days)
         report.write(pages, out)
-    except report.ReportError as exc:
+    except (report.ReportError, OSError) as exc:
         _fail([f"error: {exc}"])
-    opening = backtest.opening(dict(context.envelopes["backtest"]))
+    opening = backtest.opening(backtest.header(dataset, *models))
     typer.echo("\n".join([*opening, f"wrote {len(pages)} pages to {out}"]))
 
 

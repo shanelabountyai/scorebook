@@ -829,7 +829,8 @@ writes a folder of HTML files that open from disk.
 
 Extended by D-057: `<file>.csv#<id>` (a whole row), `run#<key>` (any value of the run, including input file
 hashes), `rule#<id>` (a leakage rule or a limit), `result#backtest.<path>` and `result#compare.<path>` (a value
-in that command's JSON), `count:backtest.<path>`, `count:compare.<path>` and `count:rows.<file>`.
+in that command's JSON), the model entries
+`id`, `name`, `grades`, `grade.<id>`, `hot_threshold`, `decay`, `trained` and attribute ids, `count:backtest.<path>`, `count:compare.<path>` and `count:rows.<file>`.
 
 ### 10.3 Pages
 

@@ -13,7 +13,7 @@
 <h1>Backtest</h1>
 <p>Window end <span data-source="result#backtest.window_end">2026-11-30T00:00:00Z</span>. Contacts in the file <span data-source="count:backtest.contacts_in_file">12</span>; excluded <span data-source="count:backtest.excluded">2</span>.</p>
 <h2>Figures</h2>
-<p>Each count is over <a href="#ranked">the ranked list on this page</a>; a source names the rule that was counted.</p>
+<p>Won, lost, no outcome, grade, hot and pair counts are over <a href="#ranked">the ranked list on this page</a>: a contact is counted when its grade and outcome match the row and column heading, and a pair is one won and one lost contact. Contacts in the file counts the rows of the contacts file; excluded counts the excluded list.</p>
 <table>
 <caption>Counts, this model</caption>
 <thead><tr>
@@ -90,7 +90,7 @@
 </tbody></table>
 <h2 id="ranked">Ranked list</h2>
 <table>
-<caption>Population, ranked</caption>
+<caption>Population, ranked among itself, so a rank can differ from the list of leads</caption>
 <thead><tr>
 <th scope="col">Rank</th>
 <th scope="col">Contact</th>

@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from scorebook import report, sources
+from scorebook import clock, report, sources
 from scorebook.cli import app
 from scorebook.dataset import load_dataset
 from scorebook.html import PALETTE
@@ -260,5 +260,108 @@ def test_data_is_escaped_and_an_id_cannot_leave_the_folder(data_copy: Path, tmp_
         file = data_copy / name
         file.write_text(file.read_text(encoding="utf-8").splitlines()[0] + "\n", encoding="utf-8")
     code, output = run_report(tmp_path / "out", data=data_copy, b=None)
-    assert code == 2 and "cannot name a page" in output
+    assert code == 2 and "cannot be used" in output
     assert not (tmp_path / "out").exists()
+
+
+def test_every_shown_value_equals_what_its_reference_points_at(
+    built: tuple[dict[str, str], sources.Context],
+) -> None:
+    pages, context = built
+    checked = 0
+    for name, content in pages.items():
+        for ref, _, shown in Walk(content).sourced:
+            if shown == ref or ref.endswith((".reasons", ".gaps")):
+                continue
+            value = sources.resolve(ref, context)
+            column = ref.partition("#")[2].partition(".")[2]
+            if ref.partition("#")[0].endswith(".csv"):
+                if not column or column in ("email", "associatedcompanyid"):
+                    continue  # a whole row, or a cell shown in part
+                value = getattr(value, column) or "blank"
+            elif "#" in ref and ref.partition("#")[0] in context.models:
+                continue
+            if ref.startswith("rule#") and shown == ref.removeprefix("rule#"):
+                continue  # the rule's id beside its sentence
+            expected = f"{value:+d}" if ref.endswith(".delta") else str(value)
+            assert shown == expected, f"{name}: {ref}"
+            checked += 1
+    assert checked > 200
+
+
+def test_contact_pages_show_the_reasons_running_total_and_events(
+    built: tuple[dict[str, str], sources.Context],
+) -> None:
+    pages, context = built
+    events = {e.id: e for e in context.dataset.events}
+    for cid, result in context.results.items():
+        reasons = result["reasons"]
+        assert isinstance(reasons, list)
+        spans = Walk(pages[f"leads/{cid}.html"]).sourced
+        shown = [s for ref, a, s in spans if ref == f"result#{cid}.reasons" and a.get("class") != "ref"]
+        points = [r["points"] for r in reasons]
+        assert shown[1::4] == [f"{p:+d}" for p in points], cid
+        assert shown[2::4] == [str(t) for t in itertools.accumulate(points)], cid
+        assert sum(points) == result["score"], cid
+        for ref, attrs, text in spans:
+            if ref.startswith("events.csv#") and attrs.get("class") != "ref" and " at " in text:
+                event = events[ref.partition("#")[2]]
+                assert text == f"{event.event_type} at {clock.format_ts(event.occurred)}", cid
+
+
+def edit(file: Path, old: str, new: str) -> None:
+    content = file.read_text(encoding="utf-8")
+    assert old in content
+    file.write_text(content.replace(old, new), encoding="utf-8")
+
+
+def test_the_label_line_counts_both_models(data_copy: Path, tmp_path: Path) -> None:
+    edit(data_copy / "dataset.yaml", "synthetic: true", "synthetic: false")
+    plain = tmp_path / "plain.yaml"
+    plain.write_text(MODEL_A.read_text(encoding="utf-8"), encoding="utf-8")
+    edit(plain, "illustrative: true", "illustrative: false")
+    pages, _ = build(data_copy, plain, MODEL_B)
+    assert all("Illustrative model." in p for p in pages.values())
+
+
+@pytest.mark.parametrize(("file", "old", "new"), [("events.csv", "E013", "E.13"),
+                                                  ("companies.csv", "C03", "C.3"),
+                                                  ("deals.csv", "D02", "D.2")])  # fmt: skip
+def test_an_id_with_a_dot_is_refused(data_copy: Path, tmp_path: Path, file: str, old: str, new: str) -> None:
+    for name in ("contacts.csv", "companies.csv", "deals.csv", "events.csv"):
+        path = data_copy / name
+        path.write_text(path.read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
+    code, output = run_report(tmp_path / "out", data=data_copy, b=None)
+    assert code == 2 and "cannot be used" in output, file
+
+
+def test_model_id_refusals(tmp_path: Path) -> None:
+    for i, (old, new, message) in enumerate(
+        [
+            ("id: model-b", "id: Model-A", "differ only by case"),
+            ("id: model-b", "id: model-a", "share the id"),
+            ("id: model-b", "id: backtest", "cannot be used"),
+        ]
+    ):
+        other = tmp_path / f"b{i}.yaml"
+        other.write_text(MODEL_B.read_text(encoding="utf-8"), encoding="utf-8")
+        edit(other, old, new)
+        code, output = run_report(tmp_path / f"out{i}", b=other)
+        assert code == 2 and message in output, output
+
+
+def test_a_trained_second_model_is_refused_on_another_data_set(tmp_path: Path) -> None:
+    code, output = run_report(tmp_path / "out", b=TRAINED)
+    assert code == 2 and "synthetic-300" in output
+    assert not (tmp_path / "out").exists()
+
+
+def test_a_company_created_after_the_cutoff_is_not_named(data_copy: Path) -> None:
+    path = data_copy / "companies.csv"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    header = lines[0].split(",")
+    cells = lines[1].split(",")
+    name = cells[header.index("name")]
+    cells[header.index("createdate")] = "2026-09-12T00:00:00Z"
+    path.write_text("\n".join([lines[0], ",".join(cells), *lines[2:]]) + "\n", encoding="utf-8")
+    assert name not in build(data_copy, MODEL_A, None)[0]["leads.html"]

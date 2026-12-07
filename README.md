@@ -56,8 +56,8 @@ uv run scorebook explain K04 --data fixtures/datasets/illustrative-12 --model fi
 uv run scorebook backtest --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --cutoff 2026-09-01T00:00:00Z
 uv run scorebook compare  --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --contact K10
 uv run scorebook check fixtures/cases/s01-model-a-at-s.yaml
-uv run scorebook report   --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/report
 mkdir -p out
+uv run scorebook report   --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/report
 uv run scorebook train    --data fixtures/datasets/synthetic-300 --spec fixtures/models/illustrative-logistic-spec.yaml --cutoff 2026-09-01T00:00:00Z --out out/trained-logistic-a.yaml
 uv run scorebook compare  --data fixtures/datasets/synthetic-300 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/trained-logistic-a.yaml --cutoff 2026-09-01T00:00:00Z
 ```
@@ -65,7 +65,8 @@ uv run scorebook compare  --data fixtures/datasets/synthetic-300 --model fixture
 `uv sync --locked` needs the network once, to install the pinned packages (and Python 3.12 if uv does not find
 it). After that nothing touches the network. What these commands print is
 checked in at [`examples/readme-transcript.txt`](examples/readme-transcript.txt), and a test runs them from this
-page and fails if the output drifts. `scorebook version` prints:
+page and fails if the output drifts. The last `compare` reads the checked-in trained model, byte-identical to the
+one `train` writes. `scorebook version` prints:
 
 ```text
 scorebook 0.1.0

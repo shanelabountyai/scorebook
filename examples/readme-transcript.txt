@@ -130,11 +130,11 @@ Limit 2, open deals: a contact with an open deal at the cut-off is in the popula
 $ uv run scorebook check fixtures/cases/s01-model-a-at-s.yaml
 Synthetic data. Illustrative model.
 ok s01-model-a-at-s (WE-01, WE-02, WE-03, WE-04, WE-05, WE-06, WE-07, WE-09, WE-10, WE-11, WE-12, WE-13)
+$ mkdir -p out
 $ uv run scorebook report   --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/report
 Synthetic data. Illustrative model.
 These figures describe invented records and say nothing about any real funnel.
 wrote 17 pages to out/report
-$ mkdir -p out
 $ uv run scorebook train    --data fixtures/datasets/synthetic-300 --spec fixtures/models/illustrative-logistic-spec.yaml --cutoff 2026-09-01T00:00:00Z --out out/trained-logistic-a.yaml
 Synthetic data. Illustrative model.
 These figures describe invented records and say nothing about any real funnel.

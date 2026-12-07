@@ -1,0 +1,319 @@
+Synthetic data. Illustrative model.
+These figures describe invented records and say nothing about any real funnel.
+Backtest of logistic-a over synthetic-300: cut-off 2026-09-01T00:00:00Z, window 90 days, window end 2026-11-30T00:00:00Z
+Contacts in the file 300; excluded 95:
+  K002 decided_before_cutoff (D001)
+  K003 decided_before_cutoff (D002)
+  K009 decided_before_cutoff (D004)
+  K011 decided_before_cutoff (D006)
+  K018 created_after_cutoff
+  K020 decided_before_cutoff (D011)
+  K022 decided_before_cutoff (D012)
+  K024 decided_before_cutoff (D013)
+  K026 decided_before_cutoff (D014)
+  K027 decided_before_cutoff (D015)
+  K029 decided_before_cutoff (D016)
+  K030 decided_before_cutoff (D017)
+  K035 decided_before_cutoff (D020)
+  K042 decided_before_cutoff (D022)
+  K045 decided_before_cutoff (D025)
+  K046 decided_before_cutoff (D026)
+  K052 decided_before_cutoff (D027)
+  K053 decided_before_cutoff (D028)
+  K054 decided_before_cutoff (D029)
+  K062 created_after_cutoff
+  K066 decided_before_cutoff (D032)
+  K068 decided_before_cutoff (D033)
+  K069 created_after_cutoff
+  K072 created_after_cutoff
+  K077 decided_before_cutoff (D036)
+  K079 decided_before_cutoff (D038)
+  K087 created_after_cutoff
+  K088 created_after_cutoff
+  K090 decided_before_cutoff (D042)
+  K091 decided_before_cutoff (D043)
+  K095 created_after_cutoff
+  K099 created_after_cutoff
+  K106 decided_before_cutoff (D050)
+  K111 created_after_cutoff
+  K112 decided_before_cutoff (D051)
+  K113 decided_before_cutoff (D052)
+  K121 created_after_cutoff
+  K123 decided_before_cutoff (D058)
+  K125 decided_before_cutoff (D059)
+  K127 decided_before_cutoff (D060)
+  K129 created_after_cutoff
+  K130 decided_before_cutoff (D061)
+  K135 created_after_cutoff
+  K136 created_after_cutoff
+  K137 created_after_cutoff
+  K138 decided_before_cutoff (D064)
+  K139 created_after_cutoff
+  K143 decided_before_cutoff (D065)
+  K146 decided_before_cutoff (D067)
+  K150 decided_before_cutoff (D068)
+  K158 created_after_cutoff
+  K161 created_after_cutoff
+  K171 decided_before_cutoff (D076)
+  K172 created_after_cutoff
+  K173 decided_before_cutoff (D077)
+  K174 decided_before_cutoff (D078)
+  K179 decided_before_cutoff (D079)
+  K180 decided_before_cutoff (D080)
+  K182 decided_before_cutoff (D082)
+  K185 decided_before_cutoff (D083)
+  K186 decided_before_cutoff (D084)
+  K188 created_after_cutoff
+  K193 created_after_cutoff
+  K197 created_after_cutoff
+  K200 decided_before_cutoff (D087)
+  K207 decided_before_cutoff (D090)
+  K208 decided_before_cutoff (D091)
+  K211 decided_before_cutoff (D093)
+  K212 decided_before_cutoff (D094)
+  K213 decided_before_cutoff (D095)
+  K214 created_after_cutoff
+  K217 created_after_cutoff
+  K220 created_after_cutoff
+  K223 decided_before_cutoff (D098)
+  K224 created_after_cutoff
+  K228 created_after_cutoff
+  K230 created_after_cutoff
+  K231 decided_before_cutoff (D102)
+  K234 decided_before_cutoff (D104)
+  K235 decided_before_cutoff (D105)
+  K237 decided_before_cutoff (D107)
+  K238 created_after_cutoff
+  K246 created_after_cutoff
+  K252 created_after_cutoff
+  K254 decided_before_cutoff (D112)
+  K257 created_after_cutoff
+  K259 decided_before_cutoff (D115)
+  K265 decided_before_cutoff (D118)
+  K266 decided_before_cutoff (D119)
+  K268 created_after_cutoff
+  K280 created_after_cutoff
+  K282 decided_before_cutoff (D126)
+  K286 created_after_cutoff
+  K288 decided_before_cutoff (D130)
+  K298 decided_before_cutoff (D134)
+Population 205: won 20, lost 30, no outcome 155
+grade  contacts  won  lost  no outcome  win rate
+A             8    1     1           6  1 of 2, 50.00%
+B            26    6     2          18  6 of 8, 75.00%
+C            41    4     4          33  4 of 8, 50.00%
+D           130    9    23          98  9 of 32, 28.13%
+Overall win rate: 20 of 50, 40.00%
+At the hot threshold (score >= 50), decided contacts only:
+  hot and won 7, hot and lost 3, not hot and won 13, not hot and lost 27
+  of the hot contacts, won: 7 of 10, 70.00%
+  of the won contacts, hot: 7 of 20, 35.00%
+Pair ordering, 600 won-lost pairs: in order 380, out of order 183, tied 37; 797 of 1200, 66.42%
+rank  contact  score  grade  outcome     deals
+   1  K142        94  A      no_outcome  -
+   2  K163        92  A      lost        D072
+   3  K278        86  A      won         D123
+   4  K124        81  A      no_outcome  -
+   5  K229        80  A      no_outcome  -
+   6  K198        74  A      no_outcome  -
+   7  K210        74  A      no_outcome  -
+   8  K059        70  A      no_outcome  -
+   9  K015        67  B      no_outcome  -
+  10  K114        67  B      no_outcome  -
+  11  K226        67  B      won         D099
+  12  K008        64  B      no_outcome  -
+  13  K248        64  B      won         D111
+  14  K043        63  B      won         D023
+  15  K245        63  B      no_outcome  -
+  16  K247        62  B      no_outcome  -
+  17  K001        61  B      no_outcome  -
+  18  K102        60  B      lost        D049
+  19  K297        60  B      no_outcome  -
+  20  K131        59  B      won         D062
+  21  K048        56  B      no_outcome  -
+  22  K094        56  B      won         D046
+  23  K205        56  B      lost        D089
+  24  K105        55  B      no_outcome  -
+  25  K075        50  B      no_outcome  -
+  26  K082        50  B      no_outcome  -
+  27  K154        50  B      no_outcome  -
+  28  K157        50  B      no_outcome  -
+  29  K184        50  B      no_outcome  -
+  30  K209        50  B      no_outcome  -
+  31  K232        50  B      no_outcome  -
+  32  K255        50  B      won         D113
+  33  K260        50  B      no_outcome  -
+  34  K279        50  B      no_outcome  -
+  35  K119        49  C      no_outcome  -
+  36  K227        49  C      won         D100
+  37  K156        48  C      no_outcome  -
+  38  K269        48  C      no_outcome  -
+  39  K292        48  C      lost        D132
+  40  K201        47  C      no_outcome  -
+  41  K118        46  C      lost        D055
+  42  K133        46  C      no_outcome  -
+  43  K189        46  C      no_outcome  -
+  44  K017        44  C      no_outcome  -
+  45  K147        44  C      no_outcome  -
+  46  K004        43  C      no_outcome  -
+  47  K007        43  C      lost        D003
+  48  K014        43  C      no_outcome  -
+  49  K028        43  C      no_outcome  -
+  50  K033        43  C      won         D019
+  51  K056        43  C      no_outcome  -
+  52  K132        43  C      no_outcome  -
+  53  K191        43  C      no_outcome  -
+  54  K233        43  C      won         D103
+  55  K107        42  C      no_outcome  -
+  56  K263        39  C      no_outcome  -
+  57  K167        38  C      lost        D074
+  58  K115        36  C      no_outcome  -
+  59  K272        36  C      no_outcome  -
+  60  K061        35  C      no_outcome  -
+  61  K240        33  C      no_outcome  -
+  62  K165        32  C      no_outcome  -
+  63  K170        31  C      no_outcome  -
+  64  K005        30  C      no_outcome  -
+  65  K006        30  C      no_outcome  -
+  66  K034        30  C      no_outcome  -
+  67  K047        30  C      no_outcome  -
+  68  K049        30  C      no_outcome  -
+  69  K055        30  C      no_outcome  -
+  70  K089        30  C      no_outcome  -
+  71  K177        30  C      no_outcome  -
+  72  K183        30  C      no_outcome  -
+  73  K190        30  C      no_outcome  -
+  74  K242        30  C      won         D109
+  75  K243        30  C      no_outcome  -
+  76  K104        29  D      no_outcome  -
+  77  K126        26  D      no_outcome  -
+  78  K295        25  D      lost        D133
+  79  K023        24  D      no_outcome  -
+  80  K092        24  D      no_outcome  -
+  81  K103        24  D      no_outcome  -
+  82  K110        24  D      no_outcome  -
+  83  K117        24  D      lost        D054
+  84  K149        24  D      no_outcome  -
+  85  K162        24  D      no_outcome  -
+  86  K194        24  D      no_outcome  -
+  87  K204        24  D      no_outcome  -
+  88  K264        24  D      no_outcome  -
+  89  K287        24  D      no_outcome  -
+  90  K013        23  D      no_outcome  -
+  91  K071        23  D      no_outcome  -
+  92  K093        23  D      lost        D045
+  93  K216        23  D      no_outcome  -
+  94  K296        23  D      no_outcome  -
+  95  K097        20  D      won         D048
+  96  K152        18  D      no_outcome  -
+  97  K160        18  D      no_outcome  -
+  98  K168        18  D      no_outcome  -
+  99  K256        18  D      no_outcome  -
+ 100  K281        18  D      lost        D125
+ 101  K041        17  D      no_outcome  -
+ 102  K175        17  D      no_outcome  -
+ 103  K236        17  D      lost        D106
+ 104  K078        16  D      lost        D037
+ 105  K219        16  D      no_outcome  -
+ 106  K141        15  D      no_outcome  -
+ 107  K025        14  D      no_outcome  -
+ 108  K076        14  D      won         D035
+ 109  K221        14  D      no_outcome  -
+ 110  K016        12  D      lost        D009
+ 111  K021        12  D      no_outcome  -
+ 112  K037        12  D      no_outcome  -
+ 113  K040        12  D      no_outcome  -
+ 114  K051        12  D      no_outcome  -
+ 115  K108        12  D      no_outcome  -
+ 116  K120        12  D      won         D056
+ 117  K145        12  D      lost        D066
+ 118  K187        12  D      no_outcome  -
+ 119  K199        12  D      no_outcome  -
+ 120  K215        12  D      no_outcome  -
+ 121  K277        12  D      lost        D122
+ 122  K283        12  D      no_outcome  -
+ 123  K196        11  D      no_outcome  -
+ 124  K225        11  D      no_outcome  -
+ 125  K195        10  D      no_outcome  -
+ 126  K244        10  D      no_outcome  -
+ 127  K140         9  D      no_outcome  -
+ 128  K155         8  D      lost        D070
+ 129  K166         8  D      lost        D073
+ 130  K039         6  D      no_outcome  -
+ 131  K067         6  D      no_outcome  -
+ 132  K096         6  D      no_outcome  -
+ 133  K100         6  D      no_outcome  -
+ 134  K134         6  D      no_outcome  -
+ 135  K262         6  D      won         D117
+ 136  K270         6  D      no_outcome  -
+ 137  K128         4  D      no_outcome  -
+ 138  K151         4  D      lost        D069
+ 139  K169         4  D      won         D075
+ 140  K038         3  D      no_outcome  -
+ 141  K060         3  D      lost        D031
+ 142  K098         3  D      no_outcome  -
+ 143  K144         3  D      no_outcome  -
+ 144  K044         2  D      won         D024
+ 145  K065         2  D      no_outcome  -
+ 146  K250         2  D      no_outcome  -
+ 147  K267         2  D      no_outcome  -
+ 148  K010         0  D      lost        D005
+ 149  K012         0  D      no_outcome  -
+ 150  K019         0  D      no_outcome  -
+ 151  K031         0  D      no_outcome  -
+ 152  K032         0  D      lost        D018
+ 153  K036         0  D      no_outcome  -
+ 154  K050         0  D      no_outcome  -
+ 155  K057         0  D      no_outcome  -
+ 156  K058         0  D      no_outcome  -
+ 157  K063         0  D      no_outcome  -
+ 158  K064         0  D      no_outcome  -
+ 159  K070         0  D      no_outcome  -
+ 160  K073         0  D      no_outcome  -
+ 161  K074         0  D      no_outcome  -
+ 162  K080         0  D      won         D039
+ 163  K081         0  D      no_outcome  -
+ 164  K083         0  D      no_outcome  -
+ 165  K084         0  D      lost        D040
+ 166  K085         0  D      no_outcome  -
+ 167  K086         0  D      no_outcome  -
+ 168  K101         0  D      no_outcome  -
+ 169  K109         0  D      no_outcome  -
+ 170  K116         0  D      no_outcome  -
+ 171  K122         0  D      no_outcome  -
+ 172  K148         0  D      no_outcome  -
+ 173  K153         0  D      no_outcome  -
+ 174  K159         0  D      no_outcome  -
+ 175  K164         0  D      no_outcome  -
+ 176  K176         0  D      no_outcome  -
+ 177  K178         0  D      no_outcome  -
+ 178  K181         0  D      lost        D081
+ 179  K192         0  D      lost        D085
+ 180  K202         0  D      no_outcome  -
+ 181  K203         0  D      won         D088
+ 182  K206         0  D      no_outcome  -
+ 183  K218         0  D      no_outcome  -
+ 184  K222         0  D      no_outcome  -
+ 185  K239         0  D      no_outcome  -
+ 186  K241         0  D      lost        D108
+ 187  K249         0  D      no_outcome  -
+ 188  K251         0  D      no_outcome  -
+ 189  K253         0  D      no_outcome  -
+ 190  K258         0  D      won         D114
+ 191  K261         0  D      no_outcome  -
+ 192  K271         0  D      lost        D120
+ 193  K273         0  D      lost        D121
+ 194  K274         0  D      no_outcome  -
+ 195  K275         0  D      no_outcome  -
+ 196  K276         0  D      no_outcome  -
+ 197  K284         0  D      no_outcome  -
+ 198  K285         0  D      no_outcome  -
+ 199  K289         0  D      lost        D131
+ 200  K290         0  D      no_outcome  -
+ 201  K291         0  D      no_outcome  -
+ 202  K293         0  D      no_outcome  -
+ 203  K294         0  D      no_outcome  -
+ 204  K299         0  D      lost        D135
+ 205  K300         0  D      no_outcome  -
+Limit 1, property snapshots: the CSV files hold each property's value on the day of the export, not on the cut-off day. If a job title or a company's size was edited after the cut-off, this backtest scored the edited value. scorebook cannot see that from the files and does not claim the backtest is free of leakage.
+Limit 2, open deals: a contact with an open deal at the cut-off is in the population. Its engagement may partly be the sales process itself (a booked meeting), which flatters any engagement rule.

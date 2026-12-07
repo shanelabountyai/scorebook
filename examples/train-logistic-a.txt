@@ -1,0 +1,24 @@
+Synthetic data. Illustrative model.
+These figures describe invented records and say nothing about any real funnel.
+Trained logistic-a on synthetic-300: features as of 2026-06-03T00:00:00Z, outcomes from deals closing after it up to 2026-09-01T00:00:00Z
+Rows 39: won 16, lost 23; excluded 153
+feature            coefficient  points
+seniority-exec         2306970      46
+seniority-manager     -1056598     -21
+size-200-1999          -188960      -3
+size-50-199            1209293      24
+size-2000-plus         -158186      -3
+industry-target         -29612       0
+industry-adjacent     -1113001     -22
+country-target         -683297     -13
+free-email             -354912      -7
+eng-meeting             797885      15
+eng-form                260797       5
+eng-pricing             863460      17
+eng-webinar            -474217      -9
+eng-click              -847446     -16
+eng-open               1248798      24
+eng-unsubscribe          49181       0
+intercept             -1268908  not scored
+Coefficients are in millionths. Points are coefficient x scale / 1000000, truncated (scale 20).
+wrote fixtures/models/trained-logistic-a.yaml

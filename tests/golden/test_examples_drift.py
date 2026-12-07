@@ -57,3 +57,30 @@ def test_backtest_json_example(tmp_path: Path) -> None:
     args = ["backtest", "--data", str(DATA), "--model", str(MODEL_A), "--cutoff", S, "--json", str(out)]
     assert CliRunner().invoke(app, args).exit_code == 0
     assert out.read_bytes() == (EXAMPLES / "backtest-model-a.json").read_bytes()
+
+
+BIG = ROOT / "fixtures" / "datasets" / "synthetic-300"
+TRAINED = ROOT / "fixtures" / "models" / "trained-logistic-a.yaml"
+BIG_TEXT = [
+    ("backtest-logistic-a.txt", ["backtest", "--model", str(TRAINED), "--cutoff", S]),
+    ("backtest-model-a-synthetic-300.txt", ["backtest", "--model", str(MODEL_A), "--cutoff", S]),
+    ("compare-a-logistic.txt", ["compare", "--model", str(MODEL_A), "--model-b", str(TRAINED),
+                                "--cutoff", S]),
+]  # fmt: skip
+
+
+@pytest.mark.parametrize(("name", "args"), BIG_TEXT, ids=[t[0] for t in BIG_TEXT])
+def test_synthetic_300_examples(name: str, args: list[str]) -> None:
+    result = CliRunner().invoke(app, [*args, "--data", str(BIG)])
+    assert result.exit_code == 0, result.output
+    assert result.stdout == (EXAMPLES / name).read_text(encoding="utf-8")
+
+
+def test_train_example(tmp_path: Path) -> None:
+    out = tmp_path / "trained.yaml"
+    spec = ROOT / "fixtures" / "models" / "illustrative-logistic-spec.yaml"
+    args = ["train", "--data", str(BIG), "--spec", str(spec), "--cutoff", S, "--out", str(out)]
+    result = CliRunner().invoke(app, args)
+    assert result.exit_code == 0, result.output
+    expected = (EXAMPLES / "train-logistic-a.txt").read_text(encoding="utf-8")
+    assert result.stdout.replace(str(out), "fixtures/models/trained-logistic-a.yaml") == expected

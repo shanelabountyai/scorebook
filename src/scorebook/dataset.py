@@ -6,6 +6,7 @@ Errors come out in file order (``dataset.yaml``, contacts, companies, deals, eve
 from __future__ import annotations
 
 import csv
+import io
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -115,9 +116,15 @@ class _Reader:
         if not path.is_file():
             self.err(name, "missing_file", f"{name} not found in {self.folder}")
             return None
-        # utf-8-sig drops a byte-order mark (P1-Q2).
-        with path.open(encoding="utf-8-sig", newline="") as handle:
-            reader = csv.reader(handle)
+        raw = path.read_bytes()
+        try:
+            text = raw.decode("utf-8-sig")  # drops a byte-order mark (P1-Q2)
+        except UnicodeDecodeError as exc:
+            line = raw[: exc.start].count(b"\n") + 1
+            self.err(name, "encoding", f"not UTF-8: byte {raw[exc.start]:#04x} cannot be read", line)
+            return None
+        reader = csv.reader(io.StringIO(text, newline=""))
+        try:
             header = next(reader, [])
             missing = [c for c in COLUMNS[name] if c not in header]
             for column in missing:
@@ -129,13 +136,18 @@ class _Reader:
             end = reader.line_num
             for record in reader:
                 start, end = end + 1, reader.line_num
+                if not record:
+                    continue  # an empty line is not a record (D-038)
                 if end != start:
                     self.err(name, "multiline_field", "a field holds a line break", start)
                 elif len(record) != len(header):
                     self.err(name, "fields", f"{len(record)} fields, the header has {len(header)}", start)
                 else:
                     rows.append((start, {c: record[i].strip() for c, i in index.items()}))
-            return rows
+        except csv.Error as exc:
+            self.err(name, "fields", f"the file cannot be read as CSV: {exc}", reader.line_num)
+            return None
+        return rows
 
     def ids(self, name: str, rows: list[Row], key: str) -> set[str]:
         seen: set[str] = set()

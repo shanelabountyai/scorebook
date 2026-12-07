@@ -25,6 +25,21 @@ _EXPECTED = {
 }
 
 
+class _StrictLoader(yaml.SafeLoader):
+    """``SafeLoader`` that refuses a key given twice in one mapping, instead of keeping the last value."""
+
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[object, object]:
+        seen: set[object] = set()
+        for key_node, _ in node.value:
+            key = self.construct_object(key_node, deep=deep)
+            if key in seen:
+                raise yaml.constructor.ConstructorError(
+                    None, None, f"key {key!r} appears twice in one mapping", key_node.start_mark
+                )
+            seen.add(key)
+        return super().construct_mapping(node, deep=deep)
+
+
 def where(loc: tuple[int | str, ...]) -> str:
     """``("engagement", "rules", 4, "points")`` -> ``engagement.rules[4].points``."""
     out = ""
@@ -40,7 +55,12 @@ def load_yaml_model[M: BaseModel](path: Path, cls: type[M], errors: list[InputEr
         errors.append(InputError(file=name, code="missing_file", message=f"{path} not found"))
         return None
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        text = path.read_bytes().decode("utf-8")
+    except UnicodeDecodeError as exc:
+        errors.append(InputError(file=name, code="encoding", message=f"not UTF-8 at byte {exc.start}"))
+        return None
+    try:
+        data = yaml.load(text, Loader=_StrictLoader)  # safe_load, refusing duplicate keys (D-039)
     except yaml.YAMLError as exc:
         errors.append(InputError(file=name, code="yaml", message=f"not valid YAML: {exc}".replace("\n", " ")))
         return None

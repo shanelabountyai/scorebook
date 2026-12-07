@@ -1,0 +1,164 @@
+# Fixtures
+
+Everything in this folder is **synthetic and illustrative**. The people, companies, deals and events are
+invented. The weights, caps, thresholds and decay percentages in the model files are made up so the examples
+are easy to follow. None of it describes a real funnel, a real team's scoring model or a real HubSpot portal.
+
+**Status: this file describes the format. The data files and case files do not exist yet.** Phase 1 creates
+them from the tables in PRD sections 5, 6 and 13. Until then this folder holds only this README.
+
+## Files (from Phase 1)
+
+| Path | What it is |
+|---|---|
+| `datasets/illustrative-12/contacts.csv`, `companies.csv`, `deals.csv`, `events.csv` | The four tables of PRD section 5, value for value. A test parses the PRD tables and compares |
+| `datasets/illustrative-12/dataset.yaml` | `id`, `synthetic: true`, `description` (PRD 4.5) |
+| `models/illustrative-model-a.yaml` | Model A, PRD 6.1. First line: `# ILLUSTRATIVE. Invented weights for the worked examples. Not a recommendation.` |
+| `models/illustrative-model-b.yaml` | Model B, PRD 6.5. Same first line |
+| `invalid/` | Deliberately broken copies for the refusal cases: one file per case, differing from the valid file in exactly the way the case names |
+| `cases/NNN-name.yaml` | One golden case each |
+
+## Golden cases
+
+A case is: which files, which command, which clock, and the exact result expected. The golden test runs the
+case and compares every expected value. `scorebook check <case>` does the same from the command line and exits
+1 on any difference.
+
+The loader has **no defaults**. A case writes out everything it expects: a result lists all of its reasons and
+all of its gaps, in order. A reason or gap that is produced and not listed is a mismatch, and so is one that
+is listed and not produced.
+
+| Case | Kind | Worked examples | Phase | What it shows |
+|---|---|---|---|---|
+| `s01-model-a-at-s` | `score` | WE-01 to WE-07, WE-09 to WE-13 | 1 | Both category caps, a rule cap, expiry, the floor, bucket edges to the second, a blank title, no company, an event after `as_of` left out, a contact created after `as_of` left out |
+| `s02-model-a-later` | `score` | WE-08 | 1 | The same contact nine and a half days later |
+| `s03-model-b-at-s` | `score` | WE-14 to WE-18 | 1 | A second model over the same rows; events with no rule become a gap |
+| `r01-lifecyclestage-field` | `reject` | WE-35 | 1 | A model that tries to score an outcome field |
+| `r02-float-points` | `reject` | WE-36 | 1 | A model with `points: 2.5` |
+| `r03-bad-rows` | `reject` | WE-37 | 1 | Two bad cells in two files, both reported in one run |
+| `b01-model-a-backtest` | `backtest` | WE-19 to WE-25, WE-30 | 2 | Population, labels, window edges, by-grade, hot threshold, pair ordering |
+| `b02-model-b-backtest` | `backtest` | WE-26 to WE-29 | 2 | A tie in the ranking, an empty grade shown as `n/a` |
+| `c01-a-versus-b` | `compare` | WE-31 to WE-34 | 2 | Deltas, grade movement, hot under one model only, reason difference |
+
+### Kind `score`
+
+```yaml
+id: s01-model-a-at-s
+kind: score
+synthetic: true
+description: Model A over the illustrative data set at S.
+dataset: ../datasets/illustrative-12
+model: ../models/illustrative-model-a.yaml
+as_of: "2026-09-01T00:00:00Z"
+covers: [WE-01, WE-02, WE-03, WE-04, WE-05, WE-06, WE-07, WE-09, WE-10, WE-11, WE-12, WE-13]
+expect:
+  result_count: 11
+  absent: [K08]                # ids that must not appear anywhere in the output (WE-09)
+  absent_events: [E029, E030]  # event ids that must not appear anywhere in the output (WE-07)
+  results:
+    - we: WE-04
+      contact_id: K04
+      score: 40
+      grade: C
+      fit: 40
+      engagement: 0
+      reasons:
+        - {id: seniority-exec, kind: fit, points: 25, sources: ["contacts.csv#K04.jobtitle", "model-a#seniority-exec"]}
+        - {id: size-2000-plus, kind: fit, points: 5, sources: ["companies.csv#C02.numberofemployees", "model-a#size-2000-plus"]}
+        - {id: industry-target, kind: fit, points: 10, sources: ["companies.csv#C02.industry", "model-a#industry-target"]}
+        - id: eng-click
+          kind: engagement
+          points: 3
+          hundredths: 300
+          uncapped: 3
+          cap: 9
+          expired: 0
+          events: [{id: E023, age_days: 3, percent: 100}]
+          sources: ["events.csv#E023", "model-a#eng-click"]
+        - id: eng-unsubscribe
+          kind: engagement
+          points: -15
+          hundredths: -1500
+          uncapped: -15
+          cap: -15
+          expired: 0
+          events: [{id: E022, age_days: 200, percent: 100}]
+          sources: ["events.csv#E022", "model-a#eng-unsubscribe"]
+        - {id: engagement-floor, kind: adjustment, points: 12, raw: -12, held_at: 0, sources: ["model-a#engagement"]}
+      gaps:
+        - {attribute: country, why: no_band_matched}
+    # ... one entry per result, eleven in all, in any order; the test matches them by contact_id
+```
+
+Every integer in a case file is a YAML integer. The case loader rejects a float anywhere, the same way the
+model loader does.
+
+### Kind `reject`
+
+```yaml
+id: r02-float-points
+kind: reject
+synthetic: true
+description: Model A with points 2.5 on eng-click.
+dataset: ../datasets/illustrative-12
+model: ../invalid/model-a-float-points.yaml
+as_of: "2026-09-01T00:00:00Z"
+covers: [WE-36]
+expect:
+  exit_code: 2
+  errors:                       # every error, in the order they are reported
+    - {file: model-a-float-points.yaml, where: "engagement.rules[4].points", code: integer_required}
+  no_results: true
+```
+
+For a bad CSV cell, `where` is replaced by `line` (the header is line 1) and `column`. The closed list of error
+codes is settled in Phase 1 (`PHASE-1-PLAN.md`, question P1-Q4).
+
+### Kind `backtest` (Phase 2)
+
+```yaml
+id: b01-model-a-backtest
+kind: backtest
+synthetic: true
+dataset: ../datasets/illustrative-12
+model: ../models/illustrative-model-a.yaml
+cutoff: "2026-09-01T00:00:00Z"
+window_days: 90
+covers: [WE-19, WE-20, WE-21, WE-22, WE-23, WE-24, WE-25, WE-30]
+expect:
+  window_end: "2026-11-30T00:00:00Z"
+  contacts_in_file: 12
+  population: 10
+  excluded:
+    - {contact_id: K06, why: decided_before_cutoff, deals: [D06]}
+    - {contact_id: K08, why: created_after_cutoff}
+  labels: {K01: won, K02: lost, K03: lost, K04: won, K05: no_outcome, K07: won, K09: no_outcome, K10: won, K11: won, K12: lost}
+  ranked: [K01, K11, K07, K10, K02, K04, K05, K09, K12, K03]
+  by_grade:
+    - {grade: A, contacts: 2, won: 2, lost: 0, no_outcome: 0, win_rate: "100.00%"}
+    - {grade: B, contacts: 3, won: 2, lost: 1, no_outcome: 0, win_rate: "66.67%"}
+    - {grade: C, contacts: 3, won: 1, lost: 0, no_outcome: 2, win_rate: "100.00%"}
+    - {grade: D, contacts: 2, won: 0, lost: 2, no_outcome: 0, win_rate: "0.00%"}
+  overall: {won: 5, lost: 3, win_rate: "62.50%"}
+  hot: {threshold: 50, hot_won: 4, hot_lost: 1, not_hot_won: 1, not_hot_lost: 2,
+        hot_that_won: "80.00%", won_that_were_hot: "80.00%"}
+  pairs: {total: 15, in_order: 14, out_of_order: 1, tied: 0, percent: "93.33%"}
+```
+
+The exact key names of the `backtest` and `compare` kinds are settled in `PHASE-2-PLAN.md`. The values above
+are the PRD's (WE-19 to WE-25) and do not change.
+
+### Kind `compare` (Phase 2)
+
+Two `model` keys (`model_a`, `model_b`), a `cutoff` and `window_days`, and under `expect`: `deltas` (contact id
+to `[score_a, score_b, delta]`, in the PRD's order), `grade_movement`, `hot_only_a`, `hot_only_b`, and
+`reason_difference` for the contacts the PRD works through (WE-34).
+
+## Rules for changing a fixture
+
+- Expected values come from the PRD's worked examples, derived by hand. If the engine disagrees with a case,
+  stop and work out which is wrong (`CLAUDE.md`). Never edit an expected value to make a test pass.
+- A change to a data file or a model file is a change to PRD section 5 or 6 first, with a `DECISIONS.md` row,
+  and every worked example that reads the changed value is re-derived in the same pull request.
+- New cases are welcome. They need an entry in the table above and, if they assert a number, a worked
+  derivation in the PRD or in the case file's `description`.

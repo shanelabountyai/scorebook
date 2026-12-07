@@ -1,1 +1,84 @@
 # scorebook
+
+The Explainable Lead Scoring Lab: a deterministic Python command-line tool, planned in five phases, that scores
+leads from HubSpot-shaped CSV files with a points model held as data, gives every score the list of reasons
+that add up to it, backtests a model against closed-won and closed-lost deals with a time cut-off, compares two
+models side by side, and writes a static HTML report in which every number names its source.
+
+## Scope and honesty
+
+> **Status: specified. Only the Phase 0 scaffold exists.** The scoring engine, the backtest, the comparison and
+> the report are not built. `scorebook version` is the only command.
+>
+> **Synthetic data only.** Every person, company, deal and event is invented. Addresses are under
+> `example.com`. The column names are shaped like a HubSpot export's and were not copied from, or checked
+> against, a real portal. scorebook never reads a real CRM.
+>
+> **Illustrative models.** Every weight, cap, threshold and decay percentage was made up so the examples are
+> easy to follow. None is a recommendation.
+>
+> **Backtest figures describe the invented data and nothing else.** They show that the arithmetic works. They
+> say nothing about any real funnel, and scorebook never says a model predicts anything or is better than
+> another.
+>
+> **No network, no API key, no model call.** The package opens no connection and reads no environment
+> variable. **Not deployed.** It is a file-in, file-out tool that runs on a laptop; nobody is using it.
+
+A Lab Intelligence build-log project by Shane LaBounty, written as a portfolio piece. Its siblings are
+[Yardstick](https://github.com/shanelabountyai/yardstick) (answer quality) and
+[Switchyard](https://github.com/shanelabountyai/switchyard) (model spend and reliability).
+
+## At a glance
+
+| | |
+|---|---|
+| **Who it is for** | A marketing-ops analyst who wants the scoring model as a file they can read, diff and test before it ships. A sales leader who asks "why is this lead hot?" and wants the reasons, with points, that add up to the score. A RevOps owner who wants to see how each grade actually ended up, with the future kept out of the score |
+| **What was decided** | Points are integers and the model is a data file. Decay is a bucket table; a rule's decayed total is truncated once. Every score equals the sum of its reasons, caps and floors included. A backtest scores at a cut-off and labels by what closed in the next 90 days. Deals and `lifecyclestage` can never be scored. Rates are shown as a fraction first. Seventeen questions for Shane each have a default (PRD section 17); every call is a row in [`docs/scorebook/DECISIONS.md`](docs/scorebook/DECISIONS.md) |
+| **What was left out** | A real portal or any API. A statistical or machine-learning model (a decision for Shane). Property history, so edited properties can still leak into a backtest, and the output says so. Deal value, account-level scoring, writing scores back, deployment, any performance or accuracy claim (PRD section 15) |
+| **The complete journey** | Four CSV files and a model file go in. Each contact gets fit points from bands and engagement points from decayed events, held within caps, with a reason per contribution. `explain` prints one lead's reasons. `backtest` re-scores at a cut-off and counts won and lost by grade. `compare` puts a second model beside the first and lists who moved and why. `report` writes it all as static HTML with a source on every number |
+| **Why someone comes back in week three** | Design intent, not usage: scores decay, so the same lead scored three weeks later has different reasons, and the analyst re-runs with a new `--as-of` to see who cooled off. And once a weight change is proposed, `compare` shows which leads move before anyone edits the real model |
+| **Design** | Pure Python 3.12 with the clock passed in, no randomness and canonical JSON, so the same inputs give byte-identical output. Thirty-seven worked examples in the PRD, derived by hand, become golden tests. Ten invariants (SB-01 to SB-10), most as Hypothesis property tests. A static report with no JavaScript |
+
+## What exists today
+
+```sh
+git clone https://github.com/shanelabountyai/scorebook
+cd scorebook
+uv sync --locked
+uv run scorebook version
+```
+
+`uv sync --locked` needs the network once, to install the pinned packages (and Python 3.12 if uv does not find
+it). The last command prints:
+
+```text
+scorebook 0.1.0
+Synthetic data only. Illustrative models. Not deployed. No network, no model call.
+```
+
+That output was produced by a run on 2026-12-07 and is asserted by `tests/test_cli.py`. Until the kickoff pull
+request merges, the code is on the `kickoff` branch (`git clone --branch kickoff ...`).
+
+## Where to read
+
+| File | What it is |
+|---|---|
+| [`docs/scorebook/PRD.md`](docs/scorebook/PRD.md) | The spec: the CSV contract, the model file, scoring and decay, the reasons format, the backtest and its leakage rules, the comparison, the report, 37 worked examples, acceptance criteria, non-goals, what was not verified, and 17 decisions for Shane |
+| [`docs/scorebook/DECISIONS.md`](docs/scorebook/DECISIONS.md) | Every judgment call, numbered. Outranks the PRD |
+| [`docs/scorebook/IMPLEMENTATION_PLAN.md`](docs/scorebook/IMPLEMENTATION_PLAN.md) | Phases 0 to 4 with exit criteria |
+| [`docs/scorebook/PHASE-1-PLAN.md`](docs/scorebook/PHASE-1-PLAN.md) | The next phase: the pure scoring engine |
+| [`fixtures/README.md`](fixtures/README.md) | The golden case format |
+| [`NEXT.md`](NEXT.md) | Where the project is, the gate output, and Shane's next steps |
+| [`CLAUDE.md`](CLAUDE.md) | Rules for Claude Code sessions in this repository |
+
+## Development
+
+```sh
+uv sync --locked
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv run pytest
+```
+
+All five must pass before a pull request is updated. CI runs the same five.

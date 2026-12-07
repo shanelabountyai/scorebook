@@ -1,0 +1,9 @@
+Synthetic data. Illustrative model.
+K10  Keanu Ostrander  score 32  grade C  (fit 25 + engagement 7)  model-b as of 2026-09-01T00:00:00Z
+  +10  Manager or lead title            jobtitle "Demand Generation Lead"                                                      [contacts.csv#K10.jobtitle]
+  +10  50 to 1999 employees             numberofemployees 800                                                                  [companies.csv#C05.numberofemployees]
+   +5  Target industry                  industry COMPUTER_SOFTWARE                                                             [companies.csv#C05.industry]
+   +7  Webinars attended                3 events: E033 60 days old, expired, E032 20 days old at 50%, E031 5 days old at 100%  [events.csv#E033 events.csv#E032 events.csv#E031]
+  ---
+   32
+  Not scored: email_open (7 events, no rule in model-b)

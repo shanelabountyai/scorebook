@@ -1,0 +1,16 @@
+Synthetic data. Illustrative model.
+K01  Maren Voss  score 100  grade A  (fit 50 + engagement 50)  model-a as of 2026-09-01T00:00:00Z
+  +25  Executive or director title         jobtitle "VP of Marketing"                                                           [contacts.csv#K01.jobtitle]
+  +15  200 to 1999 employees               numberofemployees 450                                                                [companies.csv#C01.numberofemployees]
+  +10  Target industry                     industry COMPUTER_SOFTWARE                                                           [companies.csv#C01.industry]
+   +5  Target country                      country "United States"                                                              [companies.csv#C01.country]
+   -5  Fit cannot go above its cap         raw 55, held at 50                                                                   [model-a#fit]
+  +20  Meetings booked                     1 event: E001 2 days old at 100%                                                     [events.csv#E001]
+  +10  Form submissions                    1 event: E002 5 days old at 100%                                                     [events.csv#E002]
+  +14  Pricing page views                  3 events: E005 40 days old at 25%, E004 10 days old at 50%, E003 2 days old at 100%  [events.csv#E005 events.csv#E004 events.csv#E003]
+   +6  Webinars attended                   1 event: E012 1 day old at 100%                                                      [events.csv#E012]
+   +3  Email clicks                        3 events: E011 35 days old at 25%, E010 20 days old at 50%, E009 10 days old at 50%  [events.csv#E011 events.csv#E010 events.csv#E009]
+   +1  Email opens                         3 events: E008 45 days old at 25%, E007 12 days old at 50%, E006 3 days old at 100%  [events.csv#E008 events.csv#E007 events.csv#E006]
+   -4  Engagement cannot go above its cap  raw 54, held at 50                                                                   [model-a#engagement]
+  ---
+  100

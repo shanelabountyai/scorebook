@@ -1,158 +1,120 @@
 # NEXT: scorebook
 
-## ▶ 2026-12-07, chat with Shane: decisions answered
+## ▶ 2026-12-07: Phase 1 built: the pure scoring engine (local session, branch `phase-1`)
 
-Shane answered all 25 decisions (PRD Q1 to Q17, Phase 1 P1-Q1 to P1-Q8) in chat. Recorded as D-023 to D-028. **Changes from the defaults:** Q1 a stdlib logistic regression in Phase 2 (D-024); Q14 MIT license, `LICENSE` added (D-025); Q15 the seeded larger data set moves to Phase 2 (D-026); Q16 the free-email rule lists real provider domains plus `freemail.example.com` (D-027). Phase 1 is unchanged and may start.
+**The scoring engine works and reproduces every Phase 1 worked example.** `validate`, `score`, `explain` and
+`check` run on the illustrative data set. **All 21 worked examples (WE-01 to WE-18, WE-35 to WE-37) passed
+the first time the engine ran, and no expected value was edited.** Nothing is deployed. All data is
+synthetic, both models are illustrative, and the package makes no network call.
 
-You: nothing more to answer before Phase 1.
-
-## 2026-12-07: PRD, kickoff kit, Phase 0 scaffold and Phase 1 plan (unattended run, branch `kickoff`)
-
-**scorebook is specified and scaffolded. No scoring code exists.** The PRD, the kickoff kit, the Phase 0 Python
-scaffold and the Phase 1 plan are on branch `kickoff`, in one draft pull request against `main`. The run stopped
-at the end of step 5 of its prompt and did not start Phase 1. **Nothing is deployed. All data is synthetic, all
-models are illustrative, and the package makes no network call.**
+Pull request: https://github.com/shanelabountyai/scorebook/pull/2 (draft, `phase-1` into `kickoff`, because
+the kickoff pull request #1 has not merged; D-022).
 
 ### What was built
 
 | Path | What it is |
 |---|---|
-| `docs/scorebook/PRD.md` | The spec: three readers, the four-file CSV contract, the illustrative data set (12 contacts, 5 companies, 11 deals, 48 events, all invented), two points models as YAML, scoring and decay, the reasons format, the backtest with six leakage rules and two stated limits, the comparison, the report, the CLI, ten invariants (SB-01 to SB-10), **37 worked examples**, acceptance criteria, non-goals, "Not verified", and **17 decisions for Shane** |
-| `CLAUDE.md` | Honesty, engineering, working and cross-repo rules; morning pickup |
-| `docs/scorebook/DECISIONS.md` | D-001 to D-022 |
-| `docs/scorebook/IMPLEMENTATION_PLAN.md` | Phases 0 to 4 with exit criteria and risks |
-| `docs/scorebook/PHASE-1-PLAN.md` | The pure scoring engine: layout, order of work, exit criteria P1-1 to P1-11, 8 more decisions for Shane |
-| `README.md` | Scope-and-honesty block, At a glance, what exists today |
-| `fixtures/README.md` | The golden case format (kinds `score`, `reject`, `backtest`, `compare`). No data files yet (D-015) |
-| `pyproject.toml`, `uv.lock`, `.gitignore`, `.github/workflows/ci.yml` | The toolchain, copied from Switchyard because Yardstick was not readable (D-002) |
-| `src/scorebook/__init__.py`, `cli.py` | The package and `scorebook version` |
-| `tests/test_cli.py`, `tests/test_scaffold.py` | 6 tests: the stub CLI; version matches `pyproject.toml`; no network, randomness, subprocess or time import; no environment read |
+| `src/scorebook/clock.py`, `canonical.py`, `errors.py`, `yamlio.py` | Timestamps (the only module with a time library); canonical JSON that refuses floats; the closed list of error codes; one strict YAML loader |
+| `src/scorebook/dataset.py`, `model.py` | Strict loaders that collect every error in file then line order. The model passes pydantic first and then the PRD 6.4 rules |
+| `src/scorebook/matching.py`, `scoring.py`, `result.py` | Bands, decay in hundredths truncated once per rule, rule caps, category caps and floors as adjustment reasons, gaps, grades; the JSON and text forms. `score_all` is never given the deals |
+| `src/scorebook/cases.py`, `cli.py` | Golden case runner (`score`, `reject`); `validate`, `score`, `explain`, `check`, with exit codes 0, 1 and 2 |
+| `fixtures/` | The data set and models A and B from PRD 4.5, 5 and 6 (a test compares them value for value); `invalid/`; cases `s01` to `s03` and `r01` to `r03`, copied by hand from PRD 13 |
+| `examples/` | `explain` for K04, K01, K02 and K03 under model A and K10 under model B, plus the `score --json` envelope. `explain-K04-model-a.txt` equals the PRD 7.5 text block byte for byte. A test regenerates them all |
+| `tests/` | 194 tests: unit tests, one per rule of PRD 4 and 6.4, golden tests, and SB-01 to SB-08 as Hypothesis properties, each with a reach check |
+| `docs/scorebook/PHASE-2-PLAN.md` | The next phase. It specifies the logistic model (D-024) and the seeded data set (D-026) before either is built |
 
-### Gate (Phase 0), local, as printed
+### Gate, local, as printed
 
-Run in the cloud session on 2026-12-07 with uv 0.11.32 and CPython 3.12.3, on the tree that was pushed.
+Run on 2026-12-07 on head `2dac05f`, with uv 0.13.0 and CPython 3.12.15 on macOS.
 
 ```text
 $ uv sync --locked
-Resolved 28 packages in 5ms
-Checked 27 packages in 1ms
+Resolved 28 packages in 7ms
+Checked 27 packages in 0.95ms
 exit 0
 $ uv run ruff check .
 All checks passed!
 exit 0
 $ uv run ruff format --check .
-12 files already formatted
+48 files already formatted
 exit 0
 $ uv run mypy
-Success: no issues found in 5 source files
+Success: no issues found in 39 source files
 exit 0
-$ uv run pytest
-......                                                                   [100%]
-6 passed in 0.25s
-exit 0
-$ uv run scorebook version
-scorebook 0.1.0
-Synthetic data only. Illustrative models. Not deployed. No network, no model call.
+$ uv run pytest -o addopts= -q
+194 passed in 103.37s (0:01:43)
 exit 0
 ```
-
-(uv also printed a deprecation warning about the `UV_NATIVE_TLS` environment variable, which belongs to the
-cloud session, on every command. It is left out above.)
 
 ### Gate, CI
 
-Pull request: https://github.com/shanelabountyai/scorebook/pull/1 (draft, `kickoff` into `main`).
-
-Polled the check runs of head `cd858cd` (the commit holding everything except this CI note) on 2026-12-07:
+Polled the check runs on 2026-12-07:
 
 ```text
-check  completed  success  https://github.com/shanelabountyai/scorebook/actions/runs/47775207005   (push)
-check  completed  success  https://github.com/shanelabountyai/scorebook/actions/runs/47775275508   (pull_request)
+9d42361  check  completed  success  https://github.com/shanelabountyai/scorebook/actions/runs/47838379891   (push)
+9d42361  check  completed  success  https://github.com/shanelabountyai/scorebook/actions/runs/47838391613   (pull_request)
+2dac05f  check  completed  success  https://github.com/shanelabountyai/scorebook/actions/runs/47839657900   (push)
+2dac05f  check  completed  success  https://github.com/shanelabountyai/scorebook/actions/runs/47839673960   (pull_request)
 ```
 
-Both runs of the `check` job (uv sync --locked, ruff check, ruff format --check, mypy, pytest) succeeded on the
-first push; nothing had to be fixed. This note was then committed on top, which starts CI once more on a
-docs-only change; that last result is in the pull request body, not here.
+This note is committed on top as a docs-only change, which starts CI once more.
 
-### Exit criteria, Phase 0
+### Independent review
 
-| # | Met? | Evidence |
-|---|---|---|
-| E0-1 | met | The local gate above |
-| E0-2 | met on `cd858cd` | "Gate, CI" above |
-| E0-3 | met | `uv run scorebook version` above; `tests/test_cli.py` |
-| E0-4 | met | `src/scorebook/` holds `__init__.py` and `cli.py` only |
+A fresh reviewer got the diff and the PRD, not this session's conclusions. It re-derived every golden value
+against PRD 13 and found none wrong. It found one must-fix: a non-UTF-8 file crashed with exit 1. That is now
+an `encoding` error with exit 2 (D-037). Also fixed: an empty CSV line is skipped (D-038); a duplicate YAML
+key is refused (D-039); a test now checks the full result order, including model B's K04 and K12 tie. Two
+nits are kept as they are, with reasons in D-040.
 
 ### Decisions made in this run
 
-D-001 to D-022 in `docs/scorebook/DECISIONS.md`. The ones that are not simply a PRD default:
+D-029 to D-040 in `docs/scorebook/DECISIONS.md`. The ones worth a look:
 
-- **D-001** `add_repo` was not offered; the repository was already in scope. `main` held one GitHub-created
-  `README.md` (11 bytes), so the preflight condition held and the run went ahead.
-- **D-002** Yardstick was not readable (HTTP 403 for this session). The Python setup was copied from
-  Switchyard, which says it copied Yardstick's pins. Not verified against Yardstick itself.
-- **D-011** The worked examples were derived by hand and recomputed by a throwaway script that is not
-  committed.
-- **D-015** The data set and models are written out in the PRD; Phase 1 turns them into files.
-- **D-017** An independent reviewer, given only the PRD, reproduced WE-01 to WE-34 exactly and found 31 prose
-  gaps (7 must-fix), none a wrong value. They were fixed; the fixes were not re-reviewed.
-- **D-018** Merge if green, from the run's prompt. This run merged nothing.
-- **D-021** `compare` never names a winner.
+- **D-029** PRD 6.1's free-email list now holds real webmail domains plus `freemail.example.com`, which
+  implements your D-027.
+- **D-033** The `explain` columns widen to fit. K04 matches the PRD exactly.
+- **D-035** Where the code differs from the plan's layout (`yamlio.py`, dataclass results, a pytest drift
+  check instead of a CI step).
+- **D-040** Whitespace around a timestamp or number is accepted.
 
-### What could not run or was not verified
+Also: `license = "MIT"` in `pyproject.toml` (D-025).
 
-- **`shanelabountyai/yardstick` could not be read**: `gh api repos/shanelabountyai/yardstick` returned HTTP
-  403, "GitHub access to this repository is not enabled for this session". Its `CLAUDE.md`, `pyproject.toml`
-  and workflows were not read. Switchyard's were read in full instead.
-- The HubSpot-shaped column names were not checked against a real export or documentation. No connector was
-  called.
-- The invented names were not searched for real namesakes (no network lookup).
-- The 37 worked examples have not been run through an engine, because none exists.
-- The PRD fixes made after the review were not re-reviewed.
+### Exit criteria, Phase 1
+
+| # | Met? | Evidence |
+|---|---|---|
+| P1-1 | met | local gate and CI on `2dac05f` above |
+| P1-2 | met | `tests/golden/test_worked_examples.py`, cases `s01` to `s03` |
+| P1-3 | met | cases `r01` to `r03`; `tests/test_cli.py` |
+| P1-4 | met: no case value differs from PRD 13 | the independent review re-checked them |
+| P1-5 | met | `tests/golden/test_fixtures_match_prd.py` |
+| P1-6 | met | `tests/invariants/`, each with a `find` reach check |
+| P1-7 | met | `tests/test_acceptance_ids.py` |
+| P1-8 | met | `tests/golden/test_examples_drift.py` |
+| P1-9 | met | `tests/test_cli.py::test_label_line_comes_first` |
+| P1-10 | met | no backtest, compare or HTML code in the diff |
+| P1-11 | met | `PHASE-2-PLAN.md`, this file |
+
+### Not verified
+
+- The HubSpot-shaped column names were still not checked against a real export.
+- The invented names were still not searched for real namesakes.
 - Whether scorebook is on the nightly merge loop's scan list.
-
-### Decisions for Shane
-
-The full table, with options, is PRD section 17. Each default is in force until you change it.
-
-1. **Q1 A second, statistical model?** Default: none; the comparison is between two points models. The
-   alternative is a standard-library logistic regression with integer-scaled coefficients.
-2. **Q2 Decay shape.** Default: a bucket table in the model file.
-3. **Q3 Rounding.** Default: truncate toward zero, once per rule.
-4. **Q4 Score scale.** Default: one number, 0 to 100, with letter grades.
-5. **Q5 Who is in a backtest.** Default: contacts created by the cut-off, minus those whose deal had already
-   closed.
-6. **Q6 How a deal's outcome reaches a contact.** Default: only contacts listed on the deal.
-7. **Q7 Contacts with no closed deal in the window.** Default: counted, left out of rates.
-8. **Q8 Outcome window.** Default: 90 days.
-9. **Q9 What "hot" means.** Default: score at or above a threshold in the model file (50).
-10. **Q10 Properties edited after the cut-off.** Default: accept, and say so on every backtest.
-11. **Q11 Timestamp format.** Default: `YYYY-MM-DDTHH:MM:SSZ` only.
-12. **Q12 A bad row.** Default: the run fails and lists every bad row.
-13. **Q13 Seniority from a job title.** Default: a whole-word list in the model file.
-14. **Q14 License and build-log number.** Default: none stated.
-15. **Q15 A larger synthetic data set for the demo.** Default: yes, in Phase 4, from a seeded generator outside
-    `src/`.
-16. **Q16 Stand-in for a free webmail domain.** Default: `freemail.example.com`.
-17. **Q17 Merge policy.** Default: merge if green (D-018).
-
-`PHASE-1-PLAN.md` section 5 has eight more (P1-Q1 to P1-Q8), none of which blocks the start of Phase 1.
+- Merged: nothing. Pull request #2 is based on `kickoff`, and #1 is still a draft, so merge-if-green (D-018)
+  was not applied in this session.
 
 ### You:
 
-- You: read PRD section 13 (the worked examples) first. They become the golden tests, so a value you
-  disagree with is cheapest to change now.
-- You: answer Q1 (a statistical second model or not). It is the one decision that changes the shape of
-  Phase 2.
-- You: skim Q5 to Q7. They decide what the backtest counts.
-- You: compare `pyproject.toml` with Yardstick's, since this run could not (D-002). To let the next run read
-  Yardstick, add it to the scheduled task's repositories.
-- You: say whether you want a `LICENSE` (Q14).
-- You: check that scorebook is on the nightly merge loop's scan list, if you want merge-if-green to apply.
-- You: record any decision you make in chat as a row in `docs/scorebook/DECISIONS.md` in your next local
-  session, before the Phase 1 run.
+- You: merge #1 (`kickoff` into `main`), then retarget #2 to `main` (`gh pr edit 2 --base main`), then merge
+  #2 if it is green. Or let the nightly loop do it, if scorebook is on its list.
+- You: answer P2-Q1 to P2-Q6 in `PHASE-2-PLAN.md` section 7 if any default is wrong. The one that shapes the
+  build is P2-Q1, the arithmetic for training. None blocks steps 1 to 6.
+- You: still open from the kickoff: compare `pyproject.toml` with Yardstick's (D-002).
 
 ### Next run
 
-Phase 1, from `docs/scorebook/PHASE-1-PLAN.md`: branch `phase-1` from `main` if the kickoff pull request has
-merged, otherwise from `kickoff` (D-022).
+Phase 2, from `docs/scorebook/PHASE-2-PLAN.md`: branch `phase-2` from `main` once #2 has merged, otherwise
+from `phase-1`.
+
+Earlier entries (the kickoff run and the chat decisions) are in git history: `git show 4d32238:NEXT.md`.

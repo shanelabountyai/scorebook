@@ -278,3 +278,22 @@ def test_no_model_value_is_written_in_src() -> None:
         tree = ast.parse((ROOT / "src" / "scorebook" / name).read_text(encoding="utf-8"))
         literals = {n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and type(n.value) is int}
         assert literals <= {0, 1, 100}, (name, literals)
+
+
+def test_a_key_given_twice_is_refused(tmp_path: Path) -> None:
+    """D-039: PyYAML would keep the last value; scorebook refuses the file."""
+    raw = MODEL_A.read_text(encoding="utf-8").replace("points: 3, cap: 9,", "points: 3, points: 30, cap: 9,")
+    path = tmp_path / "m.yaml"
+    path.write_text(raw, encoding="utf-8")
+    with pytest.raises(InputErrors) as caught:
+        load_model(path)
+    [error] = caught.value.errors
+    assert error.code == "yaml" and "'points' appears twice" in error.message
+
+
+def test_a_model_that_is_not_utf8_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / "m.yaml"
+    path.write_bytes(MODEL_A.read_bytes() + b"# \xff\n")
+    with pytest.raises(InputErrors) as caught:
+        load_model(path)
+    assert [e.code for e in caught.value.errors] == ["encoding"]

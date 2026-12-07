@@ -171,3 +171,30 @@ def test_lenient_where_the_prd_allows(data_copy: Path) -> None:
     )
     d = load_dataset(data_copy)
     assert d.deals["D01"].contact_ids == ("K01",) and d.deals["D01"].dealstage == "closedwon"
+
+
+def test_a_file_that_is_not_utf8_is_an_input_error(data_copy: Path) -> None:
+    """Exit 2 with a listed error, never a traceback (review finding, D-037)."""
+    with (data_copy / "events.csv").open("ab") as handle:
+        handle.write(b"E999,K01,email_open,2026-08-01T00:00:00Z\xff\n")
+    (data_copy / "dataset.yaml").write_bytes(b"id: x\xff\nsynthetic: true\ndescription: y\n")
+    assert _errors(data_copy) == [
+        ("dataset.yaml", None, None, "encoding"),
+        ("events.csv", 50, None, "encoding"),
+    ]
+
+
+def test_a_field_over_the_csv_size_limit_is_an_input_error(data_copy: Path) -> None:
+    _edit(data_copy, "contacts.csv", "VP of Marketing", "x" * 200_000)
+    assert _errors(data_copy)[0][::3] == ("contacts.csv", "fields")
+
+
+def test_empty_lines_are_not_records(data_copy: Path) -> None:
+    """D-038: an empty line, at the end or between records, is skipped; line numbers stay physical."""
+    path = data_copy / "events.csv"
+    path.write_text(
+        path.read_text(encoding="utf-8").replace("\nE002,", "\n\nE002,", 1) + "\n\n", encoding="utf-8"
+    )
+    assert load_dataset(data_copy) == load_dataset(DATA)
+    _edit(data_copy, "events.csv", "E002,K01,form_submission", "E002,K01,fax")
+    assert _errors(data_copy) == [("events.csv", 4, "event_type", "event_type")]

@@ -12,7 +12,7 @@ from scorebook.model import load_model
 from scorebook.result import Gap, label_line
 from scorebook.scoring import _truncate, score_all, score_dataset
 
-from .conftest import DATA, MODEL_A, ROOT, S
+from .conftest import DATA, MODEL_A, MODEL_B, ROOT, S
 
 
 def test_truncate_toward_zero() -> None:
@@ -72,3 +72,13 @@ def test_explain_k04_equals_the_prd_text() -> None:
     block = re.search(r"The same result as text.*?```text\n(.*?)```", prd, re.S)
     assert block is not None
     assert (ROOT / "examples" / "explain-K04-model-a.txt").read_text(encoding="utf-8") == block.group(1)
+
+
+def test_result_order_with_a_tie() -> None:
+    """PRD 3.4: score descending, then contact id. Model B at S has K04 and K12 tied on 20 (WE-16, WE-17);
+    the full order follows from the WE-14 to WE-18 scores."""
+    results = score_dataset(load_dataset(DATA), load_model(MODEL_B), clock.parse(S))
+    assert [(r.contact_id, r.score) for r in results] == [
+        ("K01", 100), ("K11", 72), ("K05", 45), ("K07", 40), ("K02", 38), ("K10", 32),
+        ("K06", 30), ("K04", 20), ("K12", 20), ("K09", 15), ("K03", 0),
+    ]  # fmt: skip

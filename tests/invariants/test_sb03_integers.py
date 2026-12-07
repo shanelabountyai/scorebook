@@ -37,7 +37,8 @@ def test_every_number_is_an_int(s: Scenario) -> None:
 
 
 def test_no_float_or_true_division_in_the_engine() -> None:
-    for name in ("scoring.py", "matching.py", "result.py"):
+    # dataset.py is not scanned: it joins paths with /, which the AST cannot tell from division.
+    for name in ("scoring.py", "matching.py", "result.py", "model.py"):
         tree = ast.parse((ROOT / "src" / "scorebook" / name).read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             assert not (

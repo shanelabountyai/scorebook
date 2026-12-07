@@ -55,14 +55,25 @@ cloud session, on every command. It is left out above.)
 
 ### Gate, CI
 
-CI_RESULT_PLACEHOLDER
+Pull request: https://github.com/shanelabountyai/scorebook/pull/1 (draft, `kickoff` into `main`).
+
+Polled the check runs of head `cd858cd` (the commit holding everything except this CI note) on 2026-12-07:
+
+```text
+check  completed  success  https://github.com/shanelabountyai/scorebook/actions/runs/47775207005   (push)
+check  completed  success  https://github.com/shanelabountyai/scorebook/actions/runs/47775275508   (pull_request)
+```
+
+Both runs of the `check` job (uv sync --locked, ruff check, ruff format --check, mypy, pytest) succeeded on the
+first push; nothing had to be fixed. This note was then committed on top, which starts CI once more on a
+docs-only change; that last result is in the pull request body, not here.
 
 ### Exit criteria, Phase 0
 
 | # | Met? | Evidence |
 |---|---|---|
 | E0-1 | met | The local gate above |
-| E0-2 | see "Gate, CI" | |
+| E0-2 | met on `cd858cd` | "Gate, CI" above |
 | E0-3 | met | `uv run scorebook version` above; `tests/test_cli.py` |
 | E0-4 | met | `src/scorebook/` holds `__init__.py` and `cli.py` only |
 

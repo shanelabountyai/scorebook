@@ -1,0 +1,11 @@
+Synthetic data. Illustrative model.
+K04  Lucian Aberforth  score 40  grade C  (fit 40 + engagement 0)  model-a as of 2026-09-01T00:00:00Z
+  +25  Executive or director title      jobtitle "Chief Revenue Officer"             [contacts.csv#K04.jobtitle]
+   +5  2000 or more employees           numberofemployees 3200                       [companies.csv#C02.numberofemployees]
+  +10  Target industry                  industry FINANCIAL_SERVICES                  [companies.csv#C02.industry]
+   +3  Email clicks                     1 event: E023 3 days old at 100%             [events.csv#E023]
+  -15  Unsubscribed                     1 event: E022 200 days old, does not decay   [events.csv#E022]
+  +12  Engagement cannot go below 0     raw -12, held at 0                           [model-a#engagement]
+  ---
+   40
+  Not scored: country (no band matched)

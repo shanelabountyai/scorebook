@@ -1,0 +1,11 @@
+Synthetic data. Illustrative model.
+K02  Tobias Ekwueme  score 50  grade B  (fit 30 + engagement 20)  model-a as of 2026-09-01T00:00:00Z
+  +10  Manager or lead title            jobtitle "Marketing Operations Manager"                                                                                        [contacts.csv#K02.jobtitle]
+  +10  50 to 199 employees              numberofemployees 120                                                                                                          [companies.csv#C03.numberofemployees]
+   +5  Adjacent industry                industry HOSPITAL_HEALTH_CARE                                                                                                  [companies.csv#C03.industry]
+   +5  Target country                   country Canada                                                                                                                 [companies.csv#C03.country]
+   +5  Form submissions                 1 event: E013 20 days old at 50%                                                                                               [events.csv#E013]
+   +6  Webinars attended                1 event: E014 6 days old at 100%                                                                                               [events.csv#E014]
+   +9  Email clicks                     4 events: E018 4 days old at 100%, E017 3 days old at 100%, E016 2 days old at 100%, E015 1 day old at 100% = 12, capped at 9  [events.csv#E018 events.csv#E017 events.csv#E016 events.csv#E015]
+  ---
+   50

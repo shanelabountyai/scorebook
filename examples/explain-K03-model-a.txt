@@ -1,0 +1,8 @@
+Synthetic data. Illustrative model.
+K03  Priya Dalgaard  score 5  grade D  (fit 5 + engagement 0)  model-a as of 2026-09-01T00:00:00Z
+   +5  Target country                   country "United States"                                          [companies.csv#C04.country]
+   +0  Pricing page views               1 event: E021 91 days old, expired                               [events.csv#E021]
+   +0  Email opens                      2 events: E019 100 days old, expired, E020 95 days old, expired  [events.csv#E019 events.csv#E020]
+  ---
+    5
+  Not scored: seniority (no band matched), company-size (no band matched), industry (no band matched)

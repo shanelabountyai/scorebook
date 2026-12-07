@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-# The closed list of codes (P1-Q4, D-028; `yaml` and `type` added by D-030, `encoding` by D-037).
+# The closed list of codes (P1-Q4, D-028; `yaml` and `type` added by D-030, `encoding` by D-037,
+# `training` by D-050).
 DATA_CODES = frozenset(
     {
         "missing_file", "missing_column", "fields", "blank", "duplicate_id", "unknown_id", "timestamp",
@@ -16,7 +17,7 @@ MODEL_CODES = frozenset(
     {
         "integer_required", "unknown_key", "missing_key", "duplicate_id", "reserved_id", "field_not_allowed",
         "op_not_allowed", "grades", "decay", "cap", "points", "range", "duplicate_event_type", "event_type",
-        "empty_list",
+        "empty_list", "training",
     }
 )  # fmt: skip
 YAML_CODES = frozenset({"yaml", "type"})

@@ -1,4 +1,4 @@
-"""Golden cases (``fixtures/README.md``): kinds ``score``, ``reject``, ``backtest`` and ``compare``.
+"""Golden cases (``fixtures/README.md``): kinds ``score``, ``reject``, ``backtest``, ``compare``, ``train``.
 
 The loader has no defaults. Every expected result lists all of its reasons and gaps in order; a reason or gap
 that is produced and not listed is a mismatch, and so is one that is listed and not produced. Within one
@@ -16,7 +16,7 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from scorebook import backtest, canonical, clock, compare
+from scorebook import backtest, canonical, clock, compare, logistic
 from scorebook.dataset import load_dataset
 from scorebook.errors import InputErrors
 from scorebook.model import load_model
@@ -32,7 +32,7 @@ class CaseError(Exception):
 class Case(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid", frozen=True)
     id: str
-    kind: Literal["score", "reject", "backtest", "compare"]
+    kind: Literal["score", "reject", "backtest", "compare", "train"]
     synthetic: bool
     description: str
     dataset: str
@@ -60,6 +60,7 @@ _KIND_KEYS = {
     "reject": {"model", "as_of"},
     "backtest": {"model", "cutoff", "window_days"},
     "compare": {"model_a", "model_b", "cutoff", "window_days"},
+    "train": {"model", "cutoff", "window_days", "as_of"},
 }
 _OPTIONAL = {"model", "model_a", "model_b", "as_of", "cutoff", "window_days"}
 
@@ -79,8 +80,9 @@ _BACKTEST_EXPECT = {
     "pairs",
 }
 _COMPARE_EXPECT = {"deltas", "grade_movement", "hot_only_a", "hot_only_b", "reason_difference"}
+_TRAIN_EXPECT = {"won", "lost", "excluded", "features", "intercept", "coefficients", "points", "results"}
 _EXPECT = {"score": _SCORE_EXPECT, "reject": _REJECT_EXPECT, "backtest": _BACKTEST_EXPECT,
-           "compare": _COMPARE_EXPECT}  # fmt: skip
+           "compare": _COMPARE_EXPECT, "train": _TRAIN_EXPECT}  # fmt: skip
 
 
 def _no_floats(value: object, at: str) -> None:
@@ -111,7 +113,9 @@ def load_case(path: Path) -> Case:
         raise CaseError(f"{path.name}: a {case.kind} case has exactly {sorted(_KIND_KEYS[case.kind])}")
     if extra := set(case.expect) - _EXPECT[case.kind]:
         raise CaseError(f"{path.name}: unknown expect keys {sorted(extra)}")
-    required = _EXPECT[case.kind] - {"reason_difference"} if case.kind in ("backtest", "compare") else set()
+    required = (
+        _EXPECT[case.kind] - {"reason_difference"} if case.kind in ("backtest", "compare", "train") else set()
+    )
     if missing := required - set(case.expect):
         raise CaseError(f"{path.name}: expect lacks {sorted(missing)}")
     return case
@@ -243,6 +247,38 @@ def _run_compare(case: Case, base: Path) -> list[str]:
     return out
 
 
+def _run_train(case: Case, base: Path) -> list[str]:
+    try:
+        dataset = load_dataset(base / case.dataset)
+        spec = logistic.load_spec(base / case.first_model)
+    except InputErrors as exc:
+        return [f"input errors: {e}" for e in exc.errors]
+    tr = logistic.train(dataset, spec, str(case.cutoff), int(case.window_days or 0))
+    t = tr.model.trained
+    assert t is not None
+    exp = case.expect
+    points = {b.id: b.points for a in tr.model.fit.attributes for b in a.bands}
+    points |= {r.id: r.points for r in tr.model.engagement.rules}
+    out = _differ("synthetic", case.synthetic, dataset.meta.synthetic)
+    for label in ("won", "lost"):
+        out += _differ(label, exp[label], [c for c, o in tr.rows.items() if o.label == label])
+    excluded = [{"contact_id": o.contact_id, "why": o.label, "deals": list(o.deals)} for o in tr.excluded]
+    out += _compare_list("excluded", exp["excluded"], excluded)
+    out += _differ("features", exp["features"], tr.features)
+    out += _differ("intercept", exp["intercept"], t.intercept)
+    out += _differ("coefficients", list(exp["coefficients"].items()), list(t.coefficients.items()))
+    out += _differ("points", list(exp["points"].items()), list(points.items()))
+    by_id = {r.contact_id: r for r in score_dataset(dataset, tr.model, clock.parse(str(case.as_of)))}
+    for expected in exp["results"]:
+        actual = by_id.get(expected.get("contact_id"))
+        out += (
+            [f"{expected.get('contact_id')}: no result"]
+            if actual is None
+            else _check_result(expected, actual)
+        )
+    return out
+
+
 def case_label(case: Case, base: Path) -> str:
     """The label line from whichever of the case's files load (a reject case may break either)."""
     synthetic = illustrative = False
@@ -251,7 +287,8 @@ def case_label(case: Case, base: Path) -> str:
     except InputErrors:
         synthetic = case.synthetic
     with contextlib.suppress(InputErrors):
-        illustrative = load_model(base / case.first_model).illustrative
+        load = logistic.load_spec if case.kind == "train" else load_model
+        illustrative = load(base / case.first_model).illustrative
     return label_line(synthetic, illustrative)
 
 
@@ -262,5 +299,6 @@ def run_case(path: Path) -> tuple[Case, list[str]]:
         clock.parse(case.clock_value)
     except ValueError as exc:
         raise CaseError(f"{path.name} as_of or cutoff: {exc}") from None
-    runner = {"score": _run_score, "reject": _run_reject, "backtest": _run_backtest, "compare": _run_compare}
+    runner = {"score": _run_score, "reject": _run_reject, "backtest": _run_backtest, "compare": _run_compare,
+              "train": _run_train}  # fmt: skip
     return case, runner[case.kind](case, path.parent)

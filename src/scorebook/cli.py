@@ -11,7 +11,7 @@ from typing import Annotated, NoReturn
 
 import typer
 
-from scorebook import __version__, backtest, canonical, clock, compare
+from scorebook import __version__, backtest, canonical, clock, compare, logistic
 from scorebook.cases import CaseError, case_label, run_case
 from scorebook.dataset import Dataset, load_dataset
 from scorebook.errors import InputErrors
@@ -73,11 +73,20 @@ def backtest_limits(env: dict[str, object]) -> list[str]:
     return [str(x) for x in limits] if isinstance(limits, list) else []
 
 
-def _load(data: Path, model: Path) -> tuple[Dataset, Model]:
+def _load(data: Path, model: Path, cutoff: str | None = None) -> tuple[Dataset, Model]:
     try:
-        return load_inputs(data, model)
+        dataset, loaded = load_inputs(data, model)
     except InputErrors as exc:
         _fail([f"error: {e}" for e in exc.errors])
+    _usable(loaded, dataset, cutoff)
+    return dataset, loaded
+
+
+def _usable(model: Model, dataset: Dataset, cutoff: str | None) -> None:
+    """Refuse a trained model on another data set, or graded before its own cut-off (PRD 6.6, L-7)."""
+    why = logistic.refusal(model, dataset.meta.id, None if cutoff is None else clock.parse(cutoff))
+    if why:
+        _fail([f"error: {why}"])
 
 
 @app.callback()
@@ -194,7 +203,7 @@ def backtest_cmd(
 ) -> None:
     """Score at --cutoff, then show how each grade ended up inside the window."""
     _window(cutoff, window_days)
-    dataset, loaded = _load(data, model)
+    dataset, loaded = _load(data, model, cutoff)
     env, _, _ = backtest.run(dataset, loaded, cutoff, window_days)
     _emit(env, backtest.text(env), json_out, "backtest")
 
@@ -225,11 +234,12 @@ def compare_cmd(
         _as_of(when)
     else:
         _window(cutoff, days)
-    dataset, loaded = _load(data, model)
+    dataset, loaded = _load(data, model, cutoff)
     try:
         loaded_b = load_model(model_b)
     except InputErrors as exc:
         _fail([f"error: {e}" for e in exc.errors])
+    _usable(loaded_b, dataset, cutoff)
     try:
         env = compare.run(
             dataset, loaded, loaded_b, as_of=as_of, cutoff=cutoff, window_days=days, contact=contact
@@ -237,6 +247,40 @@ def compare_cmd(
     except LookupError:
         _fail([f"no result for {contact} at {when}"])
     _emit(env, compare.text(env), json_out, "comparison")
+
+
+@app.command()
+def train(
+    data: DataOpt,
+    spec: Annotated[Path, typer.Option("--spec", help="A logistic spec file (PRD 6.6).")],
+    cutoff: CutoffOpt,
+    out: Annotated[Path, typer.Option("--out", help="Write the trained model file here.")],
+    window_days: WindowOpt = 90,
+) -> None:
+    """Train a logistic spec into a points model, on outcomes up to --cutoff (PRD 6.6)."""
+    _window(cutoff, window_days)
+    errors = []
+    dataset = loaded = None
+    try:
+        dataset = load_dataset(data)
+    except InputErrors as exc:
+        errors += exc.errors
+    try:
+        loaded = logistic.load_spec(spec)
+    except InputErrors as exc:
+        errors += exc.errors
+    if errors or dataset is None or loaded is None:
+        _fail([f"error: {e}" for e in errors])
+    try:
+        trained = logistic.train(dataset, loaded, cutoff, window_days)
+    except logistic.TrainError as exc:
+        _fail([f"error: {exc}"])
+    except InputErrors as exc:
+        _fail([f"error: {e}" for e in exc.errors])
+    out.write_text(trained.text, encoding="utf-8")
+    label = label_line(dataset.meta.synthetic, loaded.illustrative)
+    notice = backtest.NOTICE if dataset.meta.synthetic else ""
+    typer.echo("\n".join([*logistic.text(trained, label, notice), f"wrote {out}"]))
 
 
 @app.command()

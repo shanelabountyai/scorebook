@@ -1,4 +1,4 @@
-"""The static HTML report: AC-R1 to AC-R4 and SB-09 (PRD 10)."""
+"""The static HTML report: AC-R1 to AC-R6 and SB-09 (PRD 10)."""
 
 from __future__ import annotations
 
@@ -365,3 +365,34 @@ def test_a_company_created_after_the_cutoff_is_not_named(data_copy: Path) -> Non
     cells[header.index("createdate")] = "2026-09-12T00:00:00Z"
     path.write_text("\n".join([lines[0], ",".join(cells), *lines[2:]]) + "\n", encoding="utf-8")
     assert name not in build(data_copy, MODEL_A, None)[0]["leads.html"]
+
+
+def test_ac_r5_ac_r6_wrappers_landmarks_titles_and_banner(
+    built: tuple[dict[str, str], sources.Context],
+) -> None:
+    """AC-R5 (the wrapper half; the 390px render is checked by hand) and AC-R6."""
+    pages, _ = built
+    titles = []
+    for name, content in pages.items():
+        tags = Walk(content).tags
+        names = [t for t, _ in tags]
+        assert [names.count(t) for t in ("header", "nav", "main")] == [1, 1, 1], name
+        focusable = [(t, a) for t, a in tags if t == "a" or "tabindex" in a]
+        assert focusable[0] == ("a", {"class": "skip", "href": "#main"}), name
+        for i, t in enumerate(names):
+            if t == "table":
+                assert tags[i - 1][1].get("class") == "scroll" and tags[i - 1][1].get("tabindex") == "0", name
+        ids = [a["id"] for _, a in tags if "id" in a]
+        assert len(ids) == len(set(ids)), name
+        assert content.split("</a>\n", 1)[1].startswith(
+            '<header>\n<section aria-label="About this data"><p>'
+        ), name
+        titles.append(re.findall(r"<title[^>]*>(.*?)</title>", content)[0])
+    assert len(titles) == len(set(titles))
+
+
+def test_a_contact_created_after_the_cutoff_is_named_where_it_is_not_listed() -> None:
+    pages, _ = build(DATA, MODEL_A, MODEL_B)
+    for name in ("index.html", "leads.html"):
+        assert "Not listed, because created after the cut-off: <span" in pages[name], name
+        assert ">K08</span>" in pages[name], name

@@ -4,15 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>scorebook report</title>
-<style>body{background:#ffffff;color:#1a1a1a;font-family:system-ui,sans-serif;margin:2em;line-height:1.5}a{color:#0b4f9c}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #767676;padding:.25em .5em;text-align:left;vertical-align:top}.ref{color:#505050;font-family:ui-monospace,monospace;font-size:.85em;margin-right:.5em;overflow-wrap:anywhere}</style>
+<style>:root{--background:#ffffff;--text:#1a1a1a;--muted:#505050;--link:#0b4f9c;--line:#c8c8c8;}body{background:var(--background);color:var(--text);font-family:system-ui,sans-serif;margin:0;padding:1em;line-height:1.5;font-variant-numeric:tabular-nums;overflow-wrap:break-word}a{color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:2px}.skip{position:absolute;left:-999em}.skip:focus{position:static}p,li{max-width:70ch}header{color:var(--muted);font-size:.85em}header p{margin:.25em 0}nav{border-bottom:1px solid var(--line);padding:.5em 0}nav a{margin-right:1em;display:inline-block}.score{font-size:1.5em;font-weight:600}.scroll{overflow-x:auto;margin:1em 0}table{border-collapse:collapse}caption{color:var(--muted);font-size:.9em;text-align:left}th,td{border-bottom:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}.n{text-align:right}td:last-child{min-width:34ch}span[data-source^="run#sha256"]{overflow-wrap:anywhere}.ref{color:var(--muted);font-family:ui-monospace,monospace;font-size:.85em;margin-right:.5em;overflow-wrap:anywhere}</style>
 </head>
 <body>
-<p><strong>Synthetic data. Illustrative model.</strong></p>
-<p><strong>These figures describe invented records and say nothing about any real funnel.</strong></p>
-<p>Scores are under model <span data-source="run#model">model-a</span>. The comparison page sets model <span data-source="run#model_b">model-b</span> beside it. Cut-off <span data-source="run#cutoff">2026-09-01T00:00:00Z</span>. Window <span data-source="run#window_days">90</span> days. <a href="index.html">Back to the index</a>.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<section aria-label="About this data"><p>Synthetic data. Illustrative model.</p><p>These figures describe invented records and say nothing about any real funnel.</p></section>
+<p>Scores are under model <span data-source="run#model">model-a</span>. The comparison page sets model <span data-source="run#model_b">model-b</span> beside it. Cut-off <span data-source="run#cutoff">2026-09-01T00:00:00Z</span>. Window <span data-source="run#window_days">90</span> days.</p>
+</header>
+<nav aria-label="Report pages"><a href="index.html">Index</a> <a href="leads.html">Leads</a> <a href="backtest.html">Backtest</a> <a href="compare.html">Compare</a></nav>
+<main id="main">
 <h1>scorebook report</h1>
+<h2>Pages</h2>
+<ul><li><a href="leads.html">Ranked list of leads</a></li><li><a href="backtest.html">Backtest</a></li><li><a href="compare.html">Comparison of the two models</a></li><li><a href="model-model-a.html">Model <span data-source="run#model">model-a</span></a></li><li><a href="model-model-b.html">Model <span data-source="run#model_b">model-b</span></a></li><li>Contact <a href="leads/K01.html"><span data-source="contacts.csv#K01">K01</span></a>, <span data-source="contacts.csv#K01">Maren Voss</span>, score <span data-source="result#K01.score">100</span></li><li>Contact <a href="leads/K11.html"><span data-source="contacts.csv#K11">K11</span></a>, <span data-source="contacts.csv#K11">Farida Lindholm</span>, score <span data-source="result#K11.score">74</span></li><li>Contact <a href="leads/K07.html"><span data-source="contacts.csv#K07">K07</span></a>, <span data-source="contacts.csv#K07">Ines Castellane</span>, score <span data-source="result#K07.score">58</span></li><li>Contact <a href="leads/K10.html"><span data-source="contacts.csv#K10">K10</span></a>, <span data-source="contacts.csv#K10">Keanu Ostrander</span>, score <span data-source="result#K10.score">55</span></li><li>Contact <a href="leads/K02.html"><span data-source="contacts.csv#K02">K02</span></a>, <span data-source="contacts.csv#K02">Tobias Ekwueme</span>, score <span data-source="result#K02.score">50</span></li><li>Contact <a href="leads/K04.html"><span data-source="contacts.csv#K04">K04</span></a>, <span data-source="contacts.csv#K04">Lucian Aberforth</span>, score <span data-source="result#K04.score">40</span></li><li>Contact <a href="leads/K05.html"><span data-source="contacts.csv#K05">K05</span></a>, <span data-source="contacts.csv#K05">Sunniva Okafor</span>, score <span data-source="result#K05.score">35</span></li><li>Contact <a href="leads/K09.html"><span data-source="contacts.csv#K09">K09</span></a>, <span data-source="contacts.csv#K09">Rosalind Finch</span>, score <span data-source="result#K09.score">30</span></li><li>Contact <a href="leads/K12.html"><span data-source="contacts.csv#K12">K12</span></a>, <span data-source="contacts.csv#K12">Jasper Mbeki</span>, score <span data-source="result#K12.score">21</span></li><li>Contact <a href="leads/K06.html"><span data-source="contacts.csv#K06">K06</span></a>, <span data-source="contacts.csv#K06">Dmitri Halloran</span>, score <span data-source="result#K06.score">20</span></li><li>Contact <a href="leads/K03.html"><span data-source="contacts.csv#K03">K03</span></a>, <span data-source="contacts.csv#K03">Priya Dalgaard</span>, score <span data-source="result#K03.score">5</span></li></ul>
+<p>Not listed, because created after the cut-off: <span data-source="contacts.csv#K08">K08</span>.</p>
+<h2>This run</h2>
+<div class="scroll" role="group" tabindex="0" aria-labelledby="t-bb04b5c6">
 <table>
-<caption>What was run</caption>
+<caption id="t-bb04b5c6">What was run</caption>
 <thead><tr>
 <th scope="col">Item</th>
 <th scope="col">Value</th>
@@ -25,9 +34,10 @@
 <tr><th scope="row">Cut-off</th><td><span data-source="run#cutoff">2026-09-01T00:00:00Z</span></td><td><span class="ref" data-source="run#cutoff">run#cutoff</span></td></tr>
 <tr><th scope="row">Window in days</th><td><span data-source="run#window_days">90</span></td><td><span class="ref" data-source="run#window_days">run#window_days</span></td></tr>
 <tr><th scope="row">Window end</th><td><span data-source="run#window_end">2026-11-30T00:00:00Z</span></td><td><span class="ref" data-source="run#window_end">run#window_end</span></td></tr>
-</tbody></table>
+</tbody></table></div>
+<div class="scroll" role="group" tabindex="0" aria-labelledby="t-dc3ca685">
 <table>
-<caption>Input files</caption>
+<caption id="t-dc3ca685">Input files</caption>
 <thead><tr>
 <th scope="col">File</th>
 <th scope="col">File hash</th>
@@ -41,21 +51,21 @@
 <tr><th scope="row">events.csv</th><td><span data-source="run#sha256.events.csv">3c7bd14b852f65b734dddd568e2dca0c3f26617251d06ace2d02b61c0a2bdcd9</span></td><td><span class="ref" data-source="run#sha256.events.csv">run#sha256.events.csv</span></td></tr>
 <tr><th scope="row">model</th><td><span data-source="run#sha256.model">52d0e3d02c3ed4668e0d947ed5c0aa92b8effcc18aba75b27dd3d002bb8d8ce6</span></td><td><span class="ref" data-source="run#sha256.model">run#sha256.model</span></td></tr>
 <tr><th scope="row">model_b</th><td><span data-source="run#sha256.model_b">9180fd009b437098a77d44f558f58ee5ccc94a402917a805ddb2d40dca6455b1</span></td><td><span class="ref" data-source="run#sha256.model_b">run#sha256.model_b</span></td></tr>
-</tbody></table>
+</tbody></table></div>
+<div class="scroll" role="group" tabindex="0" aria-labelledby="t-b282d0ba">
 <table>
-<caption>Rows read</caption>
+<caption id="t-b282d0ba">Rows read</caption>
 <thead><tr>
 <th scope="col">File</th>
-<th scope="col">Rows</th>
+<th scope="col" class="n">Rows</th>
 <th scope="col">Source</th>
 </tr></thead>
 <tbody>
-<tr><th scope="row">contacts.csv</th><td><span data-source="count:rows.contacts.csv">12</span></td><td><span class="ref" data-source="count:rows.contacts.csv">count:rows.contacts.csv</span></td></tr>
-<tr><th scope="row">companies.csv</th><td><span data-source="count:rows.companies.csv">5</span></td><td><span class="ref" data-source="count:rows.companies.csv">count:rows.companies.csv</span></td></tr>
-<tr><th scope="row">deals.csv</th><td><span data-source="count:rows.deals.csv">11</span></td><td><span class="ref" data-source="count:rows.deals.csv">count:rows.deals.csv</span></td></tr>
-<tr><th scope="row">events.csv</th><td><span data-source="count:rows.events.csv">48</span></td><td><span class="ref" data-source="count:rows.events.csv">count:rows.events.csv</span></td></tr>
-</tbody></table>
-<h2>Pages</h2>
-<ul><li><a href="leads.html">Ranked list of leads</a></li><li><a href="backtest.html">Backtest</a></li><li><a href="compare.html">Comparison of the two models</a></li><li><a href="model-model-a.html">Model <span data-source="run#model">model-a</span></a></li><li><a href="model-model-b.html">Model <span data-source="run#model_b">model-b</span></a></li><li>Contact <a href="leads/K01.html"><span data-source="contacts.csv#K01">K01</span></a></li><li>Contact <a href="leads/K11.html"><span data-source="contacts.csv#K11">K11</span></a></li><li>Contact <a href="leads/K07.html"><span data-source="contacts.csv#K07">K07</span></a></li><li>Contact <a href="leads/K10.html"><span data-source="contacts.csv#K10">K10</span></a></li><li>Contact <a href="leads/K02.html"><span data-source="contacts.csv#K02">K02</span></a></li><li>Contact <a href="leads/K04.html"><span data-source="contacts.csv#K04">K04</span></a></li><li>Contact <a href="leads/K05.html"><span data-source="contacts.csv#K05">K05</span></a></li><li>Contact <a href="leads/K09.html"><span data-source="contacts.csv#K09">K09</span></a></li><li>Contact <a href="leads/K12.html"><span data-source="contacts.csv#K12">K12</span></a></li><li>Contact <a href="leads/K06.html"><span data-source="contacts.csv#K06">K06</span></a></li><li>Contact <a href="leads/K03.html"><span data-source="contacts.csv#K03">K03</span></a></li></ul>
+<tr><th scope="row">contacts.csv</th><td class="n"><span data-source="count:rows.contacts.csv">12</span></td><td><span class="ref" data-source="count:rows.contacts.csv">count:rows.contacts.csv</span></td></tr>
+<tr><th scope="row">companies.csv</th><td class="n"><span data-source="count:rows.companies.csv">5</span></td><td><span class="ref" data-source="count:rows.companies.csv">count:rows.companies.csv</span></td></tr>
+<tr><th scope="row">deals.csv</th><td class="n"><span data-source="count:rows.deals.csv">11</span></td><td><span class="ref" data-source="count:rows.deals.csv">count:rows.deals.csv</span></td></tr>
+<tr><th scope="row">events.csv</th><td class="n"><span data-source="count:rows.events.csv">48</span></td><td><span class="ref" data-source="count:rows.events.csv">count:rows.events.csv</span></td></tr>
+</tbody></table></div>
+</main>
 </body>
 </html>

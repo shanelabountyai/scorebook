@@ -165,4 +165,4 @@ Limit 2, open deals: a contact with an open deal at the cut-off is in the popula
 $ uv run scorebook report --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/demo-report
 Synthetic data. Illustrative model.
 These figures describe invented records and say nothing about any real funnel.
-wrote 17 pages to out/demo-report
+wrote 17 pages to out/demo-report; open out/demo-report/index.html

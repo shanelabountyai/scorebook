@@ -177,6 +177,8 @@ class _Reader:
 
 def load_dataset(folder: Path) -> Dataset:
     """Load and validate a data set folder. Raises ``InputErrors`` listing every problem."""
+    if not folder.is_dir():
+        raise InputErrors([InputError(str(folder), "missing_file", "data folder not found")])
     r = _Reader(folder)
     meta = load_yaml_model(folder / "dataset.yaml", DatasetMeta, r.errors)
 

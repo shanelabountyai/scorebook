@@ -29,6 +29,7 @@ COMPARE_RUNS = [
     [*COMPARE, *CUT, "--contact", "K10"],
     [*COMPARE, "--as-of", S, "--contact", "K06"],
     [*COMPARE, *CUT, "--window-days", "30"],
+    [*COMPARE, *CUT, "--contact", "K06"],
 ]
 
 
@@ -80,6 +81,7 @@ def test_compare_as_of_covers_every_scored_contact_and_no_outcomes() -> None:
     out = runner.invoke(app, COMPARE_RUNS[0]).stdout
     assert out.splitlines()[0] == LABEL
     assert backtest.NOTICE not in out and "won" not in out
+    assert not any(limit in out for limit in backtest.LIMITS)
     assert re.search(r"^K06 ", out, re.M)
 
 
@@ -122,6 +124,10 @@ def test_compare_backtest_columns_equal_the_backtest_command() -> None:
         ([*COMPARE, "--as-of", S, "--contact", "NOPE"], f"no result for NOPE at {S}"),
         (["backtest", *BASE, "--cutoff", "2026-09-01"], "--cutoff: '2026-09-01' is not a timestamp"),
         ([*COMPARE, "--cutoff", "yesterday"], "--cutoff: 'yesterday' is not a timestamp"),
+        ([*COMPARE, "--as-of", S, "--window-days", "5"], "--window-days needs --cutoff"),
+        (["backtest", *BASE, *CUT, "--window-days", "99999999"], "ends after 9999-12-31T23:59:59Z"),
+        (["backtest", *BASE, "--cutoff", "9999-12-31T00:00:00Z"], "ends after 9999-12-31T23:59:59Z"),
+        ([*COMPARE, "--cutoff", "9999-12-31T00:00:00Z"], "ends after 9999-12-31T23:59:59Z"),
     ],
 )
 def test_bad_usage_exits_2(args: list[str], message: str) -> None:
@@ -129,6 +135,13 @@ def test_bad_usage_exits_2(args: list[str], message: str) -> None:
     assert result.exit_code == 2
     assert result.stdout == ""
     assert message in result.stderr
+
+
+def test_contact_outside_the_population_still_gets_its_reasons() -> None:
+    """D-046: K06 is scored at S but left out of the population; --contact K06 shows its reason difference."""
+    out = runner.invoke(app, [*COMPARE, *CUT, "--contact", "K06"]).stdout
+    assert "Reason difference for K06" in out
+    assert not re.search(r"^K06 ", out, re.M)
 
 
 def test_window_days_must_be_positive() -> None:

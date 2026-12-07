@@ -17,6 +17,7 @@ from scorebook.dataset import Dataset, load_dataset
 from scorebook.errors import InputErrors
 from scorebook.matching import matches
 from scorebook.model import Model, load_model
+from scorebook.outcomes import window_end
 from scorebook.result import envelope, explain_text, label_line, score_table
 from scorebook.scoring import load_inputs, score_dataset
 
@@ -47,6 +48,14 @@ def _as_of(value: str, flag: str = "--as-of") -> int:
         return clock.parse(value)
     except ValueError as exc:
         _fail([f"{flag}: {exc}"])
+
+
+def _window(cutoff: str, window_days: int) -> None:
+    """Refuse a window that ends past the last timestamp scorebook can write (exit 2, not a traceback)."""
+    try:
+        clock.format_ts(window_end(_as_of(cutoff, "--cutoff"), window_days))
+    except (ValueError, OverflowError, OSError):
+        _fail([f"--window-days: a {window_days}-day window from {cutoff} ends after 9999-12-31T23:59:59Z"])
 
 
 def _emit(env: dict[str, object], text: str, json_out: Path | None, what: str) -> None:
@@ -184,7 +193,7 @@ def backtest_cmd(
     data: DataOpt, model: ModelOpt, cutoff: CutoffOpt, window_days: WindowOpt = 90, json_out: JsonOpt = None
 ) -> None:
     """Score at --cutoff, then show how each grade ended up inside the window."""
-    _as_of(cutoff, "--cutoff")
+    _window(cutoff, window_days)
     dataset, loaded = _load(data, model)
     env, _, _ = backtest.run(dataset, loaded, cutoff, window_days)
     _emit(env, backtest.text(env), json_out, "backtest")
@@ -199,15 +208,23 @@ def compare_cmd(
         str | None, typer.Option("--as-of", help="Compare scores only, as of this time.")
     ] = None,
     cutoff: Annotated[str | None, typer.Option("--cutoff", help="Compare scores and outcomes.")] = None,
-    window_days: WindowOpt = 90,
+    window_days: Annotated[
+        int | None, typer.Option("--window-days", min=1, help="With --cutoff: days that count (default 90).")
+    ] = None,
     contact: Annotated[str | None, typer.Option("--contact", help="Show this contact's reasons.")] = None,
     json_out: JsonOpt = None,
 ) -> None:
     """Show two models side by side over the same rows. Names no winner."""
     if (as_of is None) == (cutoff is None):
         _fail(["give exactly one of --as-of and --cutoff"])
+    if cutoff is None and window_days is not None:
+        _fail(["--window-days needs --cutoff"])
+    days = 90 if window_days is None else window_days
     when = str(as_of if cutoff is None else cutoff)
-    _as_of(when, "--as-of" if cutoff is None else "--cutoff")
+    if cutoff is None:
+        _as_of(when)
+    else:
+        _window(cutoff, days)
     dataset, loaded = _load(data, model)
     try:
         loaded_b = load_model(model_b)
@@ -215,7 +232,7 @@ def compare_cmd(
         _fail([f"error: {e}" for e in exc.errors])
     try:
         env = compare.run(
-            dataset, loaded, loaded_b, as_of=as_of, cutoff=cutoff, window_days=window_days, contact=contact
+            dataset, loaded, loaded_b, as_of=as_of, cutoff=cutoff, window_days=days, contact=contact
         )
     except LookupError:
         _fail([f"no result for {contact} at {when}"])

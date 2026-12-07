@@ -205,7 +205,7 @@ def _run_backtest(case: Case, base: Path) -> list[str]:
         dataset, model = load_inputs(base / case.dataset, base / case.first_model)
     except InputErrors as exc:
         return [f"input errors: {e}" for e in exc.errors]
-    env, _, _ = backtest.run(dataset, model, str(case.cutoff), int(str(case.window_days)))
+    env, _, _ = backtest.run(dataset, model, str(case.cutoff), int(case.window_days or 0))
     exp = case.expect
     out = _differ("synthetic", case.synthetic, dataset.meta.synthetic)
     out += _differ("window_end", exp["window_end"], env["window_end"])
@@ -226,7 +226,7 @@ def _run_compare(case: Case, base: Path) -> list[str]:
     except InputErrors as exc:
         return [f"input errors: {e}" for e in exc.errors]
     exp = case.expect
-    cutoff, window = str(case.cutoff), int(str(case.window_days))
+    cutoff, window = str(case.cutoff), int(case.window_days or 0)
     env = compare.run(dataset, model_a, model_b, cutoff=cutoff, window_days=window)
     out = _differ("synthetic", case.synthetic, dataset.meta.synthetic)
     got = {r["contact_id"]: [r["score_a"], r["score_b"], r["delta"]] for r in env["contacts"]}

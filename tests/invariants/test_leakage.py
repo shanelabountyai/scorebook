@@ -60,7 +60,7 @@ def test_l1_l2_rows_after_the_cutoff_change_no_backtest_score(rows: dict[str, li
 
 
 def test_l2_contact_created_after_the_cutoff_is_not_scored() -> None:
-    """L-2: K08 (created 2026-09-15) is excluded as created_after_cutoff and has no result."""
+    """L-2: K08 (created 2026-09-05T09:00:00Z) is excluded as created_after_cutoff and has no result."""
     env = run(DATA, MODEL_A)
     assert {"contact_id": "K08", "why": "created_after_cutoff", "deals": []} in env["excluded"]
     assert "K08" not in {r["contact_id"] for r in env["results"]}

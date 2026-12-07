@@ -54,7 +54,15 @@ exit 0
 
 ### Gate, CI
 
-Filled in below after the push.
+Pull request: https://github.com/shanelabountyai/scorebook/pull/3. Polled the check runs on 2026-12-07:
+
+```text
+3d27b9c  check  completed  success  https://github.com/shanelabountyai/scorebook/actions/runs/47846020940   (push)
+3d27b9c  check  completed  success  https://github.com/shanelabountyai/scorebook/actions/runs/47846033932   (pull_request)
+```
+
+This note is committed on top as a docs-only change, which starts CI once more; the pull request merges only
+if that run is green too (D-018).
 
 ### Independent review
 
@@ -89,7 +97,7 @@ D-041 to D-049 in `docs/scorebook/DECISIONS.md`. The one worth a look is **D-044
 
 ### You:
 
-- You: nothing blocks. If CI is green, this pull request merges under D-018.
+- You: nothing blocks. #3 merges under D-018 in this session if its last CI run is green; check its merge comment.
 - You: still open from the kickoff: compare `pyproject.toml` with Yardstick's (D-002).
 
 ### Next run

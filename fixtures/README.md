@@ -5,7 +5,7 @@ invented. The weights, caps, thresholds and decay percentages in the model files
 are easy to follow. None of it describes a real funnel, a real team's scoring model or a real HubSpot portal.
 
 **Status: the Phase 1 files exist** (the data set, both models, `invalid/`, and cases `s01` to `s03` and `r01`
-to `r03`). The `backtest` and `compare` cases arrive in Phase 2.
+to `r03`). Phase 2 added the `backtest` and `compare` cases (`b01`, `b02`, `c01`).
 
 ## Files (from Phase 1)
 
@@ -119,10 +119,14 @@ codes is settled in Phase 1 (`PHASE-1-PLAN.md`, question P1-Q4).
 
 ### Kind `backtest` (Phase 2)
 
+The keys are fixed by D-044. A case gives `model`, `cutoff` and `window_days`, and no `as_of`. Under `expect`
+every key below is required; lists compare one to one, in order, and within an entry each named key is compared.
+
 ```yaml
 id: b01-model-a-backtest
 kind: backtest
 synthetic: true
+description: Model A backtested at S with a 90-day window. Invented records; says nothing about any real funnel.
 dataset: ../datasets/illustrative-12
 model: ../models/illustrative-model-a.yaml
 cutoff: "2026-09-01T00:00:00Z"
@@ -134,28 +138,26 @@ expect:
   population: 10
   excluded:
     - {contact_id: K06, why: decided_before_cutoff, deals: [D06]}
-    - {contact_id: K08, why: created_after_cutoff}
-  labels: {K01: won, K02: lost, K03: lost, K04: won, K05: no_outcome, K07: won, K09: no_outcome, K10: won, K11: won, K12: lost}
-  ranked: [K01, K11, K07, K10, K02, K04, K05, K09, K12, K03]
+    - {contact_id: K08, why: created_after_cutoff, deals: []}
+  ranked:
+    - {rank: 1, contact_id: K01, score: 100, grade: A, label: won, deals: [D01]}
+    # ... every population contact, in ranked order
   by_grade:
     - {grade: A, contacts: 2, won: 2, lost: 0, no_outcome: 0, win_rate: "100.00%"}
-    - {grade: B, contacts: 3, won: 2, lost: 1, no_outcome: 0, win_rate: "66.67%"}
-    - {grade: C, contacts: 3, won: 1, lost: 0, no_outcome: 2, win_rate: "100.00%"}
-    - {grade: D, contacts: 2, won: 0, lost: 2, no_outcome: 0, win_rate: "0.00%"}
+    # ... every grade of the model, highest first, empty ones included
   overall: {won: 5, lost: 3, win_rate: "62.50%"}
   hot: {threshold: 50, hot_won: 4, hot_lost: 1, not_hot_won: 1, not_hot_lost: 2,
         hot_that_won: "80.00%", won_that_were_hot: "80.00%"}
   pairs: {total: 15, in_order: 14, out_of_order: 1, tied: 0, percent: "93.33%"}
 ```
 
-The exact key names of the `backtest` and `compare` kinds are settled in `PHASE-2-PLAN.md`. The values above
-are the PRD's (WE-19 to WE-25) and do not change.
-
 ### Kind `compare` (Phase 2)
 
-Two `model` keys (`model_a`, `model_b`), a `cutoff` and `window_days`, and under `expect`: `deltas` (contact id
-to `[score_a, score_b, delta]`, in the PRD's order), `grade_movement`, `hot_only_a`, `hot_only_b`, and
-`reason_difference` for the contacts the PRD works through (WE-34).
+A case gives `model_a`, `model_b`, `cutoff` and `window_days`. Under `expect`: `deltas` (contact id to
+`[score_a, score_b, delta]`, in output order, compared as an ordered list), `grade_movement` (entries
+`{from, to, count, contacts}`), `hot_only_a` and `hot_only_b` (entries `{contact_id, label}`), and, optionally,
+`reason_difference`: contact id to rows `[id, points under A, points under B, difference]`, `null` for a reason
+one model does not produce. The runner also checks that each listed contact's differences add up to its delta.
 
 ## Rules for changing a fixture
 

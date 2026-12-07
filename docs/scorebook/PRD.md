@@ -354,7 +354,7 @@ fit:
       field: contact.email
       bands:
         - {id: free-email, label: Free webmail address, op: domain_in, points: -10,
-           values: [freemail.example.com]}
+           values: [gmail.com, yahoo.com, outlook.com, hotmail.com, icloud.com, freemail.example.com]}
 engagement:
   cap: 50                    # the engagement subtotal is held between 0 and this
   decay:                     # first bucket whose max_age_days >= the event's age; older than the last: 0%

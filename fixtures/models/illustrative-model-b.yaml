@@ -1,0 +1,44 @@
+# ILLUSTRATIVE. Invented weights for the worked examples. Not a recommendation.
+id: model-b
+name: Engagement first, short memory
+illustrative: true
+hot_threshold: 50
+grades:
+  - {id: A, min_score: 70}
+  - {id: B, min_score: 50}
+  - {id: C, min_score: 30}
+  - {id: D, min_score: 0}
+fit:
+  cap: 30
+  attributes:
+    - id: seniority
+      label: Job seniority
+      field: contact.jobtitle
+      bands:
+        - {id: seniority-exec, label: Executive or director title, op: has_words, points: 15,
+           values: [chief, ceo, cfo, cmo, coo, cro, cto, vp, svp, evp, vice president, head of, director]}
+        - {id: seniority-manager, label: Manager or lead title, op: has_words, points: 10,
+           values: [manager, lead]}
+    - id: company-size
+      label: Company size
+      field: company.numberofemployees
+      bands:
+        - {id: size-50-1999, label: 50 to 1999 employees, op: int_between, min: 50, max: 1999, points: 10}
+    - id: industry
+      label: Industry
+      field: company.industry
+      bands:
+        - {id: industry-target, label: Target industry, op: in, points: 5,
+           values: [COMPUTER_SOFTWARE, FINANCIAL_SERVICES]}
+engagement:
+  cap: 70
+  decay:
+    - {max_age_days: 14, percent: 100}
+    - {max_age_days: 45, percent: 50}
+  rules:
+    - {id: eng-meeting, label: Meetings booked, event_type: meeting_booked, points: 30, cap: 30, decays: true}
+    - {id: eng-form, label: Form submissions, event_type: form_submission, points: 15, cap: 30, decays: true}
+    - {id: eng-pricing, label: Pricing page views, event_type: pricing_page_view, points: 10, cap: 20, decays: true}
+    - {id: eng-webinar, label: Webinars attended, event_type: webinar_attended, points: 5, cap: 10, decays: true}
+    - {id: eng-click, label: Email clicks, event_type: email_click, points: 2, cap: 6, decays: true}
+    - {id: eng-unsubscribe, label: Unsubscribed, event_type: unsubscribe, points: -30, cap: -30, decays: false}

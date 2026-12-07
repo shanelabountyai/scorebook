@@ -1,0 +1,13 @@
+hs_object_id,email,firstname,lastname,jobtitle,associatedcompanyid,createdate,lifecyclestage
+K01,maren.voss@quillfeather.example.com,Maren,Voss,VP of Marketing,C01,2026-03-02T14:00:00Z,customer
+K02,tobias.ekwueme@tansyhollow.example.com,Tobias,Ekwueme,Marketing Operations Manager,C03,2026-04-11T09:30:00Z,other
+K03,priya.dalgaard@pebblewick.example.com,Priya,Dalgaard,Marketing Coordinator,C04,2026-02-20T16:45:00Z,other
+K04,lucian.aberforth@brindlemoor.example.com,Lucian,Aberforth,Chief Revenue Officer,C02,2026-01-15T11:00:00Z,customer
+K05,sunniva.okafor@freemail.example.com,Sunniva,Okafor,Director,,2026-06-30T08:15:00Z,customer
+K06,dmitri.halloran@freemail.example.com,Dmitri,Halloran,Owner,,2026-05-05T13:20:00Z,other
+K07,ines.castellane@mossgate.example.com,Ines,Castellane,Head of Demand Generation,C05,2026-07-19T10:10:00Z,customer
+K08,bao.whitlock@quillfeather.example.com,Bao,Whitlock,Marketing Director,C01,2026-09-05T09:00:00Z,lead
+K09,rosalind.finch@quillfeather.example.com,Rosalind,Finch,,C01,2026-06-01T12:00:00Z,opportunity
+K10,keanu.ostrander@mossgate.example.com,Keanu,Ostrander,Demand Generation Lead,C05,2026-05-22T15:30:00Z,customer
+K11,farida.lindholm@brindlemoor.example.com,Farida,Lindholm,IT Director,C02,2026-04-02T10:00:00Z,customer
+K12,jasper.mbeki@pebblewick.example.com,Jasper,Mbeki,Marketing Manager,C04,2026-07-01T09:00:00Z,other

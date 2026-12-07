@@ -1,0 +1,60 @@
+# ILLUSTRATIVE. Invented weights for the worked examples. Not a recommendation.
+id: model-a
+name: Balanced fit and engagement
+illustrative: true
+hot_threshold: 50            # a contact with score >= 50 is "hot" in the backtest (section 8.4)
+grades:                      # highest first; the last must have min_score 0
+  - {id: A, min_score: 70}
+  - {id: B, min_score: 50}
+  - {id: C, min_score: 30}
+  - {id: D, min_score: 0}
+fit:
+  cap: 50                    # the fit subtotal is held between 0 and this
+  attributes:                # each attribute awards at most one band: the first that matches
+    - id: seniority
+      label: Job seniority
+      field: contact.jobtitle
+      bands:
+        - {id: seniority-exec, label: Executive or director title, op: has_words, points: 25,
+           values: [chief, ceo, cfo, cmo, coo, cro, cto, vp, svp, evp, vice president, head of, director]}
+        - {id: seniority-manager, label: Manager or lead title, op: has_words, points: 10,
+           values: [manager, lead]}
+    - id: company-size
+      label: Company size
+      field: company.numberofemployees
+      bands:
+        - {id: size-200-1999, label: 200 to 1999 employees, op: int_between, min: 200, max: 1999, points: 15}
+        - {id: size-50-199, label: 50 to 199 employees, op: int_between, min: 50, max: 199, points: 10}
+        - {id: size-2000-plus, label: 2000 or more employees, op: int_between, min: 2000, max: null, points: 5}
+    - id: industry
+      label: Industry
+      field: company.industry
+      bands:
+        - {id: industry-target, label: Target industry, op: in, points: 10,
+           values: [COMPUTER_SOFTWARE, FINANCIAL_SERVICES]}
+        - {id: industry-adjacent, label: Adjacent industry, op: in, points: 5, values: [HOSPITAL_HEALTH_CARE]}
+    - id: country
+      label: Country
+      field: company.country
+      bands:
+        - {id: country-target, label: Target country, op: in, points: 5, values: [United States, Canada]}
+    - id: email-domain
+      label: Email domain
+      field: contact.email
+      bands:
+        - {id: free-email, label: Free webmail address, op: domain_in, points: -10,
+           values: [gmail.com, yahoo.com, outlook.com, hotmail.com, icloud.com, freemail.example.com]}
+engagement:
+  cap: 50                    # the engagement subtotal is held between 0 and this
+  decay:                     # first bucket whose max_age_days >= the event's age; older than the last: 0%
+    - {max_age_days: 7, percent: 100}
+    - {max_age_days: 30, percent: 50}
+    - {max_age_days: 90, percent: 25}
+  rules:                     # at most one rule per event_type
+    - {id: eng-meeting, label: Meetings booked, event_type: meeting_booked, points: 20, cap: 20, decays: true}
+    - {id: eng-form, label: Form submissions, event_type: form_submission, points: 10, cap: 20, decays: true}
+    - {id: eng-pricing, label: Pricing page views, event_type: pricing_page_view, points: 8, cap: 16, decays: true}
+    - {id: eng-webinar, label: Webinars attended, event_type: webinar_attended, points: 6, cap: 12, decays: true}
+    - {id: eng-click, label: Email clicks, event_type: email_click, points: 3, cap: 9, decays: true}
+    - {id: eng-open, label: Email opens, event_type: email_open, points: 1, cap: 5, decays: true}
+    - {id: eng-unsubscribe, label: Unsubscribed, event_type: unsubscribe, points: -15, cap: -15, decays: false}

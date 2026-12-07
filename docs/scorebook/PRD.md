@@ -465,6 +465,58 @@ engagement:
 Model B has no rule for `email_open`, no country attribute and no free-webmail penalty. The highest possible
 score is `fit.cap + engagement.cap`: 100 in both models.
 
+### 6.6 The logistic model (D-024, D-041, D-050)
+
+A logistic model is trained from a **spec file** into an ordinary points model, so scoring, reasons, gaps,
+`explain`, `backtest` and `compare` treat it exactly as they treat models A and B. Training writes the weights;
+the spec holds none.
+
+**Spec file.** The keys of a points model (`id`, `name`, `illustrative`, `hot_threshold`, `grades`, `fit`,
+`engagement`), with two differences, and a `training` block:
+
+- a band has no `points`; a rule has no `points` and no `cap` but a `cap_events` of 1 or more: the most
+  events the rule counts (a points model's `cap` is `points × cap_events`);
+- `training`: `iterations` (1 or more), `learning_rate` and `l2` (millionths; 1 or more, and 0 or more),
+  `scale` (points per whole coefficient, 1 or more) and `sigmoid`, a list of two or more `{z, p}` breakpoints
+  in millionths, `z` strictly rising, `p` from 0 to 1,000,000 and never falling.
+
+The spec is checked by every rule of section 6.4 that does not read points.
+
+**Rows.** `scorebook train --cutoff T --window-days W` sets the feature time `F = T - W days`. The rows are the
+contacts labelled `won` or `lost` by section 8.2 with cut-off `F` and window end `T`; `no_outcome` and both
+exclusions are left out. `y` is 1,000,000 for `won` and 0 for `lost`; `n` is the number of rows. Training
+refuses a run with no rows, and refuses the data set `illustrative-12`, which stays the golden set (D-043).
+
+**Features**, measured at `F` by sections 7.1 to 7.3 with every band and rule worth 1 point. All are in
+hundredths: the intercept is 100 on every row; a band is 100 when it is the band its attribute awards the
+contact, else 0; a rule is the sum of its events' percents, held at `100 × cap_events`.
+
+**Arithmetic** (integers only, SB-03). Every division truncates toward zero, as in section 7.3. Coefficients
+are in millionths and start at 0. Each iteration computes, from the previous iteration's coefficients:
+
+```text
+z(i)  = (sum over features j of w(j) × x(i, j)) / 100
+p(i)  = sigmoid(z(i))
+e(i)  = p(i) - y(i)
+g(j)  = (sum over rows i of e(i) × x(i, j)) / (100 × n)  +  l2 × w(j) / 1,000,000   (no l2 term for the intercept)
+w(j) <- w(j) - learning_rate × g(j) / 1,000,000
+```
+
+`sigmoid(z)` is the first breakpoint's `p` at or below the first `z`, the last breakpoint's `p` at or above the
+last `z`, and otherwise, on the segment with `z(k) <= z < z(k+1)`:
+`p(k) + (p(k+1) - p(k)) × (z - z(k)) / (z(k+1) - z(k))`. Sums are exact before any division, so the order of
+the rows cannot change a coefficient.
+
+**The trained model** is the spec with each band's and each rule's `points` set to `w × scale / 1,000,000`, each
+rule's `cap` set to `points × cap_events`, and a `trained` block in place of `training`: the spec id, the data
+set id, `cutoff` (`T`), `window_days`, `features_as_of` (`F`), the row counts, `scale`, the `intercept` and
+every coefficient in millionths. A trained band or rule may hold 0 points (it then gives a reason worth 0); a
+points model may not. The intercept moves every contact by the same amount, so it is recorded and not scored.
+
+**Where a trained model may be used.** Only on the data set it was trained on, and in a `backtest` or a
+`compare --cutoff` only at a cut-off at or after its `cutoff`, so no outcome it was trained on falls inside the
+window it is graded on (L-7). Anything else exits 2.
+
 ## 7. Scoring one contact
 
 Inputs: the data set, one model, `as_of`. Output: one result per contact whose `createdate <= as_of`. A contact
@@ -709,6 +761,7 @@ by tests, not by care.
 | L-4 | Fields that record the outcome are never scored: `lifecyclestage`, every deal column | The allowlist in section 6.2. A model naming one is rejected at load |
 | L-5 | A contact whose outcome was already known at the cut-off is not in the population | Section 8.3 |
 | L-6 | The outcome window is closed on the right: a deal closing after `window_end` is not an outcome | Section 8.2 |
+| L-7 | Training sees nothing after its cut-off `T`: no deal closing after `T`, and no event, contact or company dated after `F = T - W`, reaches a coefficient. A trained model is graded only at a cut-off at or after `T` | Section 6.6. A named test adds such rows and shows the coefficients do not change |
 
 **What these rules cannot fix: property snapshots.** A CSV export holds each property's value on the day of
 the export, not on the cut-off day. If a contact's `jobtitle` or a company's `numberofemployees` was edited
@@ -792,6 +845,7 @@ scorebook validate --data <folder> [--model <file>]
 scorebook score    --data <folder> --model <file> --as-of <ts> [--json <file>]
 scorebook explain  <contact_id> --data <folder> --model <file> --as-of <ts>
 scorebook backtest --data <folder> --model <file> --cutoff <ts> [--window-days 90] [--json <file>]
+scorebook train    --data <folder> --spec <file> --cutoff <ts> [--window-days 90] --out <file>
 scorebook compare  --data <folder> --model <a> --model-b <b> (--as-of <ts> | --cutoff <ts> [--window-days 90])
                    [--contact <id>] [--json <file>]
 scorebook report   --data <folder> --model <a> [--model-b <b>] --cutoff <ts> [--window-days 90] --out <folder>
@@ -896,13 +950,44 @@ Invented records, illustrative models: these figures say nothing about any real 
 | WE-36 | Model A with `points: 2.5` on `eng-click` | Rejected at load, exit 2: an integer is required. Not rounded, not truncated |
 | WE-37 | `companies.csv` with `numberofemployees` `"1,200"` (quoted in the file, so it is one field) on `C01`; and `events.csv` with `occurred_at` `2026-08-29 15:00` on `E001` | Exit 2. Both errors are listed in one run, each with file, line and column. No score is written |
 
-Thirty-seven worked examples: 13 scoring under model A, 5 under model B, 12 backtest, 4 comparison, 3 refusals.
+### 13.6 Training the logistic model (data set `logistic-worked`)
+
+Invented records, an illustrative spec. Six training rows are far too few to mean anything; they exist so every
+step can be followed by hand. Spec `fixtures/models/worked-logistic-spec.yaml`: one band, `seniority-exec`
+(`contact.jobtitle` `has_words [vp, director]`); one rule, `eng-form` (`form_submission`, decays,
+`cap_events: 2`); decay 7 days 100%, 30 days 50%; fit cap 50, engagement cap 100; grades A 80, B 50, C 20,
+D 0; `iterations: 3`, `learning_rate: 1000000`, `l2: 100000`, `scale: 100`; sigmoid breakpoints `z` −4,000,000,
+−2,000,000, 0, 2,000,000, 4,000,000 with `p` 17,986, 119,203, 500,000, 880,797, 982,014.
+
+Run: `train --cutoff T --window-days 30` with `T = 2026-06-01T00:00:00Z`, so `F = 2026-05-02T00:00:00Z`. No
+companies. Contacts `L01` to `L06` were created 2026-03-01, `L07` on 2026-05-10.
+
+| Contact | Job title | Form submissions (age at `F`) | Deals |
+|---|---|---|---|
+| L01 | VP of Sales | E01 2026-04-29 (3 days, 100%), E02 2026-04-12 (20 days, 50%) | M01 closedwon 2026-05-20 |
+| L02 | Director of Operations | E03 2026-04-22 (10 days, 50%) | M02 closedwon 2026-05-25 |
+| L03 | Sales Analyst | E04 2026-04-30 (2 days, 100%) | M03 closedwon 2026-05-15 |
+| L04 | VP Finance | none | M04 closedlost 2026-05-18; M05 closedwon **2026-06-15**, after `T` |
+| L05 | Analyst | E05 **2026-05-07**, after `F` | M06 closedlost 2026-05-28 |
+| L06 | Office Coordinator | E06 2026-03-23 (40 days, expired) | M07 closedlost 2026-05-12 |
+| L07 | VP Marketing, created **2026-05-10**, after `F` | none | M08 closedwon 2026-05-30 |
+
+All times are 00:00:00Z. Every closed deal lists one contact.
+
+| ID | What | Expected |
+|---|---|---|
+| WE-38 | Rows and features (L-7) | Six rows. Won: `L01`, `L02`, `L03`. Lost: `L04` (M04; M05 closes after `T` and is not read), `L05`, `L06`. Excluded: `L07`, `created_after_cutoff`. Features (intercept, `seniority-exec`, `eng-form`) in hundredths: `L01` 100, 100, 150. `L02` 100, 100, 50. `L03` 100, 0, 100. `L04` 100, 100, 0. `L05` 100, 0, 0 (E05 is after `F`). `L06` 100, 0, 0 (E06 has expired) |
+| WE-39 | The three iterations | **1.** Every `z` is 0, so every `p` is 500,000; `e` is −500,000 for the won rows and +500,000 for the lost. Sums of `e × x`: intercept 0; band −50,000,000; rule −150,000,000. Divided by 600: `g` = 0, −83,333 (−83,333.3 truncated), −250,000. New `w`: 0, 83,333, 250,000. **2.** `z`: `L01` 458,333; `L02` 208,333; `L03` 250,000; `L04` 83,333; `L05` and `L06` 0. On the segment 0 to 2,000,000, `p = 500,000 + 380,797 × z / 2,000,000`: 587,265; 539,666; 547,599; 515,866; 500,000; 500,000. `e`: −412,735; −460,334; −452,401; 515,866; 500,000; 500,000. Sums of `e × x`: 19,039,600; −35,720,300; −130,167,050. `g`: 31,732; −59,533 + 8,333 (l2 × 83,333) = −51,200; −216,945 + 25,000 = −191,945. New `w`: −31,732; 134,533; 441,945. **3.** `z`: 765,718; 323,773; 410,213; 102,801; −31,732; −31,732. `p`: 645,791; 561,645; 578,103; 519,573; and on the segment −2,000,000 to 0, `119,203 + 380,797 × 1,968,268 / 2,000,000` = 493,958 twice. Sums of `e × x`: 29,302,800; −27,299,100; −117,238,800. `g`: 48,838; −45,498 + 13,453 = −32,045; −195,398 + 44,194 = −151,204. **Final `w`: intercept −80,570; `seniority-exec` 166,578; `eng-form` 593,149** |
+| WE-40 | Points | `w × 100 / 1,000,000`, truncated: `seniority-exec` 16; `eng-form` 59, cap `59 × 2` = 118. The intercept would be −8 and is not scored |
+| WE-41 | `L01` under the trained model, `as_of` `F` | Score 104, grade A (fit 16 + engagement 88). `seniority-exec` +16. `eng-form` 88: E02 20 days at 50%, E01 3 days at 100%, 5,900 + 2,950 = 8,850h, uncapped 88, cap 118. No gaps |
+
+Forty-one worked examples: 13 scoring under model A, 5 under model B, 12 backtest, 4 comparison, 3 refusals, 4 training.
 
 **How they were checked.** Each was derived by hand while the data set was being designed. A throwaway script
 in the run's sandbox then recomputed WE-01 to WE-34 and agreed on every value; it is not committed, because it
 would be a second, unreviewed engine (D-011). An independent reviewer, given this document alone, then wrote its own
 implementation and reproduced WE-01 to WE-34 exactly (34 of 34); it also found 31 gaps and contradictions in
-the prose, none a wrong value, which were fixed in this document afterwards and not re-reviewed (D-017). The golden tests in Phases 1 and 2 are the real check. If the engine and a worked example
+the prose, none a wrong value, which were fixed in this document afterwards and not re-reviewed (D-017). WE-38 to WE-41 were added in Phase 2's second pull request, written here before any training code, and checked with a throwaway calculator that is not committed (D-011); no independent reviewer has derived them yet. The golden tests in Phases 1 and 2 are the real check. If the engine and a worked example
 disagree, the rule in `CLAUDE.md` applies: stop, work out which is wrong, never edit an expected value to pass.
 
 ## 14. Acceptance criteria
@@ -936,6 +1021,9 @@ disagree, the rule in `CLAUDE.md` applies: stop, work out which is wrong, never 
 - AC-B3. Both limits of section 8.5 are printed on every backtest output.
 - AC-C1. WE-31 to WE-34 are reproduced. For every contact, the reason differences add up to the delta.
 - AC-C2. No output of `compare` contains "better", "worse", "winner" or "best".
+- AC-T1. WE-38 to WE-41 are reproduced: the rows, every coefficient, every point value and `L01`'s reasons.
+- AC-T2. L-7 has a named test. Shuffling the rows of any file, or training twice, gives a byte-identical
+  trained model. A trained model is refused on another data set and at an earlier cut-off.
 
 **Report (Phase 3)**
 

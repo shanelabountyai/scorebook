@@ -120,7 +120,7 @@ Open `out/demo-report/index.html` in a browser (macOS: `open out/demo-report/ind
 |---|---|---|
 | `command not found: uv` (zsh) or `uv: command not found` (bash) | uv is not installed | install uv, then `uv sync --locked` |
 | `uv sync` fails to download | the first sync needs the network | connect once, sync, then disconnect |
-| `missing_file` from scorebook, or `No such file or directory` from `grep` or `sed` | not at the repository root | `cd scorebook` |
+| `missing_file` or `data folder not found` from scorebook, or `No such file or directory` from `grep` or `sed` | not at the repository root | `cd scorebook` |
 | `Missing option '--as-of'` | scoring never reads the clock | pass `--as-of` (or `--cutoff`) |
 | `no result for K08 at 2026-09-01T00:00:00Z` | K08 was created after that date | use a later `--as-of` |
 | `logistic-a was trained on synthetic-300 and is shown only on it, not on illustrative-12` | a trained model is tied to its data set | use `--data fixtures/datasets/synthetic-300` |

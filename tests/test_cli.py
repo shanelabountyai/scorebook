@@ -139,3 +139,11 @@ def test_check_exit_codes(tmp_path: Path) -> None:
     finally:
         wrong.unlink(missing_ok=True)
         broken.unlink(missing_ok=True)
+
+
+@pytest.mark.parametrize(
+    "command", ["version", "validate", "score", "explain", "backtest", "compare", "train", "report", "check"]
+)
+def test_help_cites_no_prd_section(command: str) -> None:
+    result = CliRunner().invoke(app, [command, "--help"])
+    assert result.exit_code == 0 and "PRD" not in result.output

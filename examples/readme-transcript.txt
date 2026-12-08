@@ -134,7 +134,7 @@ $ mkdir -p out
 $ uv run scorebook report   --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/report
 Synthetic data. Illustrative model.
 These figures describe invented records and say nothing about any real funnel.
-wrote 17 pages to out/report
+wrote 17 pages to out/report; open out/report/index.html
 $ uv run scorebook train    --data fixtures/datasets/synthetic-300 --spec fixtures/models/illustrative-logistic-spec.yaml --cutoff 2026-09-01T00:00:00Z --out out/trained-logistic-a.yaml
 Synthetic data. Illustrative model.
 These figures describe invented records and say nothing about any real funnel.

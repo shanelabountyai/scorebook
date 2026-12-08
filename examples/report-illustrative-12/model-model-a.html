@@ -3,85 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Model</title>
-<style>body{background:#ffffff;color:#1a1a1a;font-family:system-ui,sans-serif;margin:2em;line-height:1.5}a{color:#0b4f9c}table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #767676;padding:.25em .5em;text-align:left;vertical-align:top}.ref{color:#505050;font-family:ui-monospace,monospace;font-size:.85em;margin-right:.5em;overflow-wrap:anywhere}</style>
+<title data-source="model-a#id">Model model-a</title>
+<style>:root{--background:#ffffff;--text:#1a1a1a;--muted:#505050;--link:#0b4f9c;--line:#c8c8c8;}body{background:var(--background);color:var(--text);font-family:system-ui,sans-serif;margin:0;padding:1em;line-height:1.5;font-variant-numeric:tabular-nums;overflow-wrap:break-word}a{color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:2px}.skip{position:absolute;left:-999em}.skip:focus{position:static}p,li{max-width:70ch}header{color:var(--muted);font-size:.85em}header p{margin:.25em 0}nav{border-bottom:1px solid var(--line);padding:.5em 0}nav a{margin-right:1em;display:inline-block}.score{font-size:1.5em;font-weight:600}.scroll{overflow-x:auto;margin:1em 0}table{border-collapse:collapse}caption{color:var(--muted);font-size:.9em;text-align:left}th,td{border-bottom:1px solid var(--line);padding:.25em .5em;text-align:left;vertical-align:top}.n{text-align:right}td:last-child{min-width:34ch}span[data-source^="run#sha256"]{overflow-wrap:anywhere}.ref{color:var(--muted);font-family:ui-monospace,monospace;font-size:.85em;margin-right:.5em;overflow-wrap:anywhere}</style>
 </head>
 <body>
-<p><strong>Synthetic data. Illustrative model.</strong></p>
-<p><strong>These figures describe invented records and say nothing about any real funnel.</strong></p>
-<p>Scores are under model <span data-source="run#model">model-a</span>. The comparison page sets model <span data-source="run#model_b">model-b</span> beside it. Cut-off <span data-source="run#cutoff">2026-09-01T00:00:00Z</span>. Window <span data-source="run#window_days">90</span> days. <a href="index.html">Back to the index</a>.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<section aria-label="About this data"><p>Synthetic data. Illustrative model.</p><p>These figures describe invented records and say nothing about any real funnel.</p></section>
+<p>Scores are under model <span data-source="run#model">model-a</span>. The comparison page sets model <span data-source="run#model_b">model-b</span> beside it. Cut-off <span data-source="run#cutoff">2026-09-01T00:00:00Z</span>. Window <span data-source="run#window_days">90</span> days.</p>
+</header>
+<nav aria-label="Report pages"><a href="index.html">Index</a> <a href="leads.html">Leads</a> <a href="backtest.html">Backtest</a> <a href="compare.html">Compare</a></nav>
+<main id="main">
 <h1>Model <span data-source="run#model">model-a</span></h1>
 <p>Name: <span data-source="model-a#name">Balanced fit and engagement</span>. Hot threshold <span data-source="model-a#hot_threshold">50</span>. Fit cap <span data-source="model-a#fit">50</span>. Engagement cap <span data-source="model-a#engagement">50</span>.</p>
 <h2>Grades</h2>
+<div class="scroll" role="group" tabindex="0" aria-labelledby="t-4d36da6a">
 <table>
-<caption>Lowest score for each grade</caption>
+<caption id="t-4d36da6a">Lowest score for each grade</caption>
 <thead><tr>
 <th scope="col">Grade</th>
-<th scope="col">Lowest score</th>
+<th scope="col" class="n">Lowest score</th>
 <th scope="col">Source</th>
 </tr></thead>
 <tbody>
-<tr><th scope="row"><span data-source="model-a#grade.A">A</span></th><td><span data-source="model-a#grade.A">70</span></td><td><span class="ref" data-source="model-a#grade.A">model-a#grade.A</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#grade.B">B</span></th><td><span data-source="model-a#grade.B">50</span></td><td><span class="ref" data-source="model-a#grade.B">model-a#grade.B</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#grade.C">C</span></th><td><span data-source="model-a#grade.C">30</span></td><td><span class="ref" data-source="model-a#grade.C">model-a#grade.C</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#grade.D">D</span></th><td><span data-source="model-a#grade.D">0</span></td><td><span class="ref" data-source="model-a#grade.D">model-a#grade.D</span></td></tr>
-</tbody></table>
+<tr><th scope="row"><span data-source="model-a#grade.A">A</span></th><td class="n"><span data-source="model-a#grade.A">70</span></td><td><span class="ref" data-source="model-a#grade.A">model-a#grade.A</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#grade.B">B</span></th><td class="n"><span data-source="model-a#grade.B">50</span></td><td><span class="ref" data-source="model-a#grade.B">model-a#grade.B</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#grade.C">C</span></th><td class="n"><span data-source="model-a#grade.C">30</span></td><td><span class="ref" data-source="model-a#grade.C">model-a#grade.C</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#grade.D">D</span></th><td class="n"><span data-source="model-a#grade.D">0</span></td><td><span class="ref" data-source="model-a#grade.D">model-a#grade.D</span></td></tr>
+</tbody></table></div>
 <h2>Fit bands</h2>
+<div class="scroll" role="group" tabindex="0" aria-labelledby="t-e40da65d">
 <table>
-<caption>Bands, tried in this order</caption>
+<caption id="t-e40da65d">Bands, tried in this order</caption>
 <thead><tr>
 <th scope="col">Band</th>
 <th scope="col">Label</th>
 <th scope="col">Field</th>
 <th scope="col">Match</th>
 <th scope="col">Values</th>
-<th scope="col">Points</th>
+<th scope="col" class="n">Points</th>
 <th scope="col">Source</th>
 </tr></thead>
 <tbody>
-<tr><th scope="row"><span data-source="model-a#seniority-exec">seniority-exec</span></th><td><span data-source="model-a#seniority-exec">Executive or director title</span></td><td><span data-source="model-a#seniority">contact.jobtitle</span></td><td><span data-source="model-a#seniority-exec">has_words</span></td><td><span data-source="model-a#seniority-exec">chief, ceo, cfo, cmo, coo, cro, cto, vp, svp, evp, vice president, head of, director</span></td><td><span data-source="model-a#seniority-exec">25</span></td><td><span class="ref" data-source="model-a#seniority-exec">model-a#seniority-exec</span> <span class="ref" data-source="model-a#seniority">model-a#seniority</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#seniority-manager">seniority-manager</span></th><td><span data-source="model-a#seniority-manager">Manager or lead title</span></td><td><span data-source="model-a#seniority">contact.jobtitle</span></td><td><span data-source="model-a#seniority-manager">has_words</span></td><td><span data-source="model-a#seniority-manager">manager, lead</span></td><td><span data-source="model-a#seniority-manager">10</span></td><td><span class="ref" data-source="model-a#seniority-manager">model-a#seniority-manager</span> <span class="ref" data-source="model-a#seniority">model-a#seniority</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#size-200-1999">size-200-1999</span></th><td><span data-source="model-a#size-200-1999">200 to 1999 employees</span></td><td><span data-source="model-a#company-size">company.numberofemployees</span></td><td><span data-source="model-a#size-200-1999">int_between</span></td><td><span data-source="model-a#size-200-1999">200 to 1999</span></td><td><span data-source="model-a#size-200-1999">15</span></td><td><span class="ref" data-source="model-a#size-200-1999">model-a#size-200-1999</span> <span class="ref" data-source="model-a#company-size">model-a#company-size</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#size-50-199">size-50-199</span></th><td><span data-source="model-a#size-50-199">50 to 199 employees</span></td><td><span data-source="model-a#company-size">company.numberofemployees</span></td><td><span data-source="model-a#size-50-199">int_between</span></td><td><span data-source="model-a#size-50-199">50 to 199</span></td><td><span data-source="model-a#size-50-199">10</span></td><td><span class="ref" data-source="model-a#size-50-199">model-a#size-50-199</span> <span class="ref" data-source="model-a#company-size">model-a#company-size</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#size-2000-plus">size-2000-plus</span></th><td><span data-source="model-a#size-2000-plus">2000 or more employees</span></td><td><span data-source="model-a#company-size">company.numberofemployees</span></td><td><span data-source="model-a#size-2000-plus">int_between</span></td><td><span data-source="model-a#size-2000-plus">2000 or more</span></td><td><span data-source="model-a#size-2000-plus">5</span></td><td><span class="ref" data-source="model-a#size-2000-plus">model-a#size-2000-plus</span> <span class="ref" data-source="model-a#company-size">model-a#company-size</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#industry-target">industry-target</span></th><td><span data-source="model-a#industry-target">Target industry</span></td><td><span data-source="model-a#industry">company.industry</span></td><td><span data-source="model-a#industry-target">in</span></td><td><span data-source="model-a#industry-target">COMPUTER_SOFTWARE, FINANCIAL_SERVICES</span></td><td><span data-source="model-a#industry-target">10</span></td><td><span class="ref" data-source="model-a#industry-target">model-a#industry-target</span> <span class="ref" data-source="model-a#industry">model-a#industry</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#industry-adjacent">industry-adjacent</span></th><td><span data-source="model-a#industry-adjacent">Adjacent industry</span></td><td><span data-source="model-a#industry">company.industry</span></td><td><span data-source="model-a#industry-adjacent">in</span></td><td><span data-source="model-a#industry-adjacent">HOSPITAL_HEALTH_CARE</span></td><td><span data-source="model-a#industry-adjacent">5</span></td><td><span class="ref" data-source="model-a#industry-adjacent">model-a#industry-adjacent</span> <span class="ref" data-source="model-a#industry">model-a#industry</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#country-target">country-target</span></th><td><span data-source="model-a#country-target">Target country</span></td><td><span data-source="model-a#country">company.country</span></td><td><span data-source="model-a#country-target">in</span></td><td><span data-source="model-a#country-target">United States, Canada</span></td><td><span data-source="model-a#country-target">5</span></td><td><span class="ref" data-source="model-a#country-target">model-a#country-target</span> <span class="ref" data-source="model-a#country">model-a#country</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#free-email">free-email</span></th><td><span data-source="model-a#free-email">Free webmail address</span></td><td><span data-source="model-a#email-domain">contact.email</span></td><td><span data-source="model-a#free-email">domain_in</span></td><td><span data-source="model-a#free-email">gmail.com, yahoo.com, outlook.com, hotmail.com, icloud.com, freemail.example.com</span></td><td><span data-source="model-a#free-email">-10</span></td><td><span class="ref" data-source="model-a#free-email">model-a#free-email</span> <span class="ref" data-source="model-a#email-domain">model-a#email-domain</span></td></tr>
-</tbody></table>
+<tr><th scope="row"><span data-source="model-a#seniority-exec">seniority-exec</span></th><td><span data-source="model-a#seniority-exec">Executive or director title</span></td><td><span data-source="model-a#seniority">contact.jobtitle</span></td><td><span data-source="model-a#seniority-exec">has_words</span></td><td><span data-source="model-a#seniority-exec">chief, ceo, cfo, cmo, coo, cro, cto, vp, svp, evp, vice president, head of, director</span></td><td class="n"><span data-source="model-a#seniority-exec">25</span></td><td><span class="ref" data-source="model-a#seniority-exec">model-a#seniority-exec</span> <span class="ref" data-source="model-a#seniority">model-a#seniority</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#seniority-manager">seniority-manager</span></th><td><span data-source="model-a#seniority-manager">Manager or lead title</span></td><td><span data-source="model-a#seniority">contact.jobtitle</span></td><td><span data-source="model-a#seniority-manager">has_words</span></td><td><span data-source="model-a#seniority-manager">manager, lead</span></td><td class="n"><span data-source="model-a#seniority-manager">10</span></td><td><span class="ref" data-source="model-a#seniority-manager">model-a#seniority-manager</span> <span class="ref" data-source="model-a#seniority">model-a#seniority</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#size-200-1999">size-200-1999</span></th><td><span data-source="model-a#size-200-1999">200 to 1999 employees</span></td><td><span data-source="model-a#company-size">company.numberofemployees</span></td><td><span data-source="model-a#size-200-1999">int_between</span></td><td><span data-source="model-a#size-200-1999">200 to 1999</span></td><td class="n"><span data-source="model-a#size-200-1999">15</span></td><td><span class="ref" data-source="model-a#size-200-1999">model-a#size-200-1999</span> <span class="ref" data-source="model-a#company-size">model-a#company-size</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#size-50-199">size-50-199</span></th><td><span data-source="model-a#size-50-199">50 to 199 employees</span></td><td><span data-source="model-a#company-size">company.numberofemployees</span></td><td><span data-source="model-a#size-50-199">int_between</span></td><td><span data-source="model-a#size-50-199">50 to 199</span></td><td class="n"><span data-source="model-a#size-50-199">10</span></td><td><span class="ref" data-source="model-a#size-50-199">model-a#size-50-199</span> <span class="ref" data-source="model-a#company-size">model-a#company-size</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#size-2000-plus">size-2000-plus</span></th><td><span data-source="model-a#size-2000-plus">2000 or more employees</span></td><td><span data-source="model-a#company-size">company.numberofemployees</span></td><td><span data-source="model-a#size-2000-plus">int_between</span></td><td><span data-source="model-a#size-2000-plus">2000 or more</span></td><td class="n"><span data-source="model-a#size-2000-plus">5</span></td><td><span class="ref" data-source="model-a#size-2000-plus">model-a#size-2000-plus</span> <span class="ref" data-source="model-a#company-size">model-a#company-size</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#industry-target">industry-target</span></th><td><span data-source="model-a#industry-target">Target industry</span></td><td><span data-source="model-a#industry">company.industry</span></td><td><span data-source="model-a#industry-target">in</span></td><td><span data-source="model-a#industry-target">COMPUTER_SOFTWARE, FINANCIAL_SERVICES</span></td><td class="n"><span data-source="model-a#industry-target">10</span></td><td><span class="ref" data-source="model-a#industry-target">model-a#industry-target</span> <span class="ref" data-source="model-a#industry">model-a#industry</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#industry-adjacent">industry-adjacent</span></th><td><span data-source="model-a#industry-adjacent">Adjacent industry</span></td><td><span data-source="model-a#industry">company.industry</span></td><td><span data-source="model-a#industry-adjacent">in</span></td><td><span data-source="model-a#industry-adjacent">HOSPITAL_HEALTH_CARE</span></td><td class="n"><span data-source="model-a#industry-adjacent">5</span></td><td><span class="ref" data-source="model-a#industry-adjacent">model-a#industry-adjacent</span> <span class="ref" data-source="model-a#industry">model-a#industry</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#country-target">country-target</span></th><td><span data-source="model-a#country-target">Target country</span></td><td><span data-source="model-a#country">company.country</span></td><td><span data-source="model-a#country-target">in</span></td><td><span data-source="model-a#country-target">United States, Canada</span></td><td class="n"><span data-source="model-a#country-target">5</span></td><td><span class="ref" data-source="model-a#country-target">model-a#country-target</span> <span class="ref" data-source="model-a#country">model-a#country</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#free-email">free-email</span></th><td><span data-source="model-a#free-email">Free webmail address</span></td><td><span data-source="model-a#email-domain">contact.email</span></td><td><span data-source="model-a#free-email">domain_in</span></td><td><span data-source="model-a#free-email">gmail.com, yahoo.com, outlook.com, hotmail.com, icloud.com, freemail.example.com</span></td><td class="n"><span data-source="model-a#free-email">-10</span></td><td><span class="ref" data-source="model-a#free-email">model-a#free-email</span> <span class="ref" data-source="model-a#email-domain">model-a#email-domain</span></td></tr>
+</tbody></table></div>
 <h2>Decay</h2>
+<div class="scroll" role="group" tabindex="0" aria-labelledby="t-05238de3">
 <table>
-<caption>Percent of points kept by age</caption>
+<caption id="t-05238de3">Percent of points kept by age</caption>
 <thead><tr>
-<th scope="col">Age in days, at most</th>
-<th scope="col">Percent</th>
+<th scope="col" class="n">Age in days, at most</th>
+<th scope="col" class="n">Percent</th>
 <th scope="col">Source</th>
 </tr></thead>
 <tbody>
-<tr><th scope="row"><span data-source="model-a#decay">7</span></th><td><span data-source="model-a#decay">100</span></td><td><span class="ref" data-source="model-a#decay">model-a#decay</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#decay">30</span></th><td><span data-source="model-a#decay">50</span></td><td><span class="ref" data-source="model-a#decay">model-a#decay</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#decay">90</span></th><td><span data-source="model-a#decay">25</span></td><td><span class="ref" data-source="model-a#decay">model-a#decay</span></td></tr>
-</tbody></table>
+<tr><th scope="row" class="n"><span data-source="model-a#decay">7</span></th><td class="n"><span data-source="model-a#decay">100</span></td><td><span class="ref" data-source="model-a#decay">model-a#decay</span></td></tr>
+<tr><th scope="row" class="n"><span data-source="model-a#decay">30</span></th><td class="n"><span data-source="model-a#decay">50</span></td><td><span class="ref" data-source="model-a#decay">model-a#decay</span></td></tr>
+<tr><th scope="row" class="n"><span data-source="model-a#decay">90</span></th><td class="n"><span data-source="model-a#decay">25</span></td><td><span class="ref" data-source="model-a#decay">model-a#decay</span></td></tr>
+</tbody></table></div>
 <h2>Engagement rules</h2>
+<div class="scroll" role="group" tabindex="0" aria-labelledby="t-c6cdc511">
 <table>
-<caption>One rule per event type</caption>
+<caption id="t-c6cdc511">One rule per event type</caption>
 <thead><tr>
 <th scope="col">Rule</th>
 <th scope="col">Label</th>
 <th scope="col">Event type</th>
-<th scope="col">Points</th>
-<th scope="col">Cap</th>
+<th scope="col" class="n">Points</th>
+<th scope="col" class="n">Cap</th>
 <th scope="col">Decays</th>
 <th scope="col">Source</th>
 </tr></thead>
 <tbody>
-<tr><th scope="row"><span data-source="model-a#eng-meeting">eng-meeting</span></th><td><span data-source="model-a#eng-meeting">Meetings booked</span></td><td><span data-source="model-a#eng-meeting">meeting_booked</span></td><td><span data-source="model-a#eng-meeting">20</span></td><td><span data-source="model-a#eng-meeting">20</span></td><td>yes</td><td><span class="ref" data-source="model-a#eng-meeting">model-a#eng-meeting</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#eng-form">eng-form</span></th><td><span data-source="model-a#eng-form">Form submissions</span></td><td><span data-source="model-a#eng-form">form_submission</span></td><td><span data-source="model-a#eng-form">10</span></td><td><span data-source="model-a#eng-form">20</span></td><td>yes</td><td><span class="ref" data-source="model-a#eng-form">model-a#eng-form</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#eng-pricing">eng-pricing</span></th><td><span data-source="model-a#eng-pricing">Pricing page views</span></td><td><span data-source="model-a#eng-pricing">pricing_page_view</span></td><td><span data-source="model-a#eng-pricing">8</span></td><td><span data-source="model-a#eng-pricing">16</span></td><td>yes</td><td><span class="ref" data-source="model-a#eng-pricing">model-a#eng-pricing</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#eng-webinar">eng-webinar</span></th><td><span data-source="model-a#eng-webinar">Webinars attended</span></td><td><span data-source="model-a#eng-webinar">webinar_attended</span></td><td><span data-source="model-a#eng-webinar">6</span></td><td><span data-source="model-a#eng-webinar">12</span></td><td>yes</td><td><span class="ref" data-source="model-a#eng-webinar">model-a#eng-webinar</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#eng-click">eng-click</span></th><td><span data-source="model-a#eng-click">Email clicks</span></td><td><span data-source="model-a#eng-click">email_click</span></td><td><span data-source="model-a#eng-click">3</span></td><td><span data-source="model-a#eng-click">9</span></td><td>yes</td><td><span class="ref" data-source="model-a#eng-click">model-a#eng-click</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#eng-open">eng-open</span></th><td><span data-source="model-a#eng-open">Email opens</span></td><td><span data-source="model-a#eng-open">email_open</span></td><td><span data-source="model-a#eng-open">1</span></td><td><span data-source="model-a#eng-open">5</span></td><td>yes</td><td><span class="ref" data-source="model-a#eng-open">model-a#eng-open</span></td></tr>
-<tr><th scope="row"><span data-source="model-a#eng-unsubscribe">eng-unsubscribe</span></th><td><span data-source="model-a#eng-unsubscribe">Unsubscribed</span></td><td><span data-source="model-a#eng-unsubscribe">unsubscribe</span></td><td><span data-source="model-a#eng-unsubscribe">-15</span></td><td><span data-source="model-a#eng-unsubscribe">-15</span></td><td>no</td><td><span class="ref" data-source="model-a#eng-unsubscribe">model-a#eng-unsubscribe</span></td></tr>
-</tbody></table>
+<tr><th scope="row"><span data-source="model-a#eng-meeting">eng-meeting</span></th><td><span data-source="model-a#eng-meeting">Meetings booked</span></td><td><span data-source="model-a#eng-meeting">meeting_booked</span></td><td class="n"><span data-source="model-a#eng-meeting">20</span></td><td class="n"><span data-source="model-a#eng-meeting">20</span></td><td>yes</td><td><span class="ref" data-source="model-a#eng-meeting">model-a#eng-meeting</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#eng-form">eng-form</span></th><td><span data-source="model-a#eng-form">Form submissions</span></td><td><span data-source="model-a#eng-form">form_submission</span></td><td class="n"><span data-source="model-a#eng-form">10</span></td><td class="n"><span data-source="model-a#eng-form">20</span></td><td>yes</td><td><span class="ref" data-source="model-a#eng-form">model-a#eng-form</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#eng-pricing">eng-pricing</span></th><td><span data-source="model-a#eng-pricing">Pricing page views</span></td><td><span data-source="model-a#eng-pricing">pricing_page_view</span></td><td class="n"><span data-source="model-a#eng-pricing">8</span></td><td class="n"><span data-source="model-a#eng-pricing">16</span></td><td>yes</td><td><span class="ref" data-source="model-a#eng-pricing">model-a#eng-pricing</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#eng-webinar">eng-webinar</span></th><td><span data-source="model-a#eng-webinar">Webinars attended</span></td><td><span data-source="model-a#eng-webinar">webinar_attended</span></td><td class="n"><span data-source="model-a#eng-webinar">6</span></td><td class="n"><span data-source="model-a#eng-webinar">12</span></td><td>yes</td><td><span class="ref" data-source="model-a#eng-webinar">model-a#eng-webinar</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#eng-click">eng-click</span></th><td><span data-source="model-a#eng-click">Email clicks</span></td><td><span data-source="model-a#eng-click">email_click</span></td><td class="n"><span data-source="model-a#eng-click">3</span></td><td class="n"><span data-source="model-a#eng-click">9</span></td><td>yes</td><td><span class="ref" data-source="model-a#eng-click">model-a#eng-click</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#eng-open">eng-open</span></th><td><span data-source="model-a#eng-open">Email opens</span></td><td><span data-source="model-a#eng-open">email_open</span></td><td class="n"><span data-source="model-a#eng-open">1</span></td><td class="n"><span data-source="model-a#eng-open">5</span></td><td>yes</td><td><span class="ref" data-source="model-a#eng-open">model-a#eng-open</span></td></tr>
+<tr><th scope="row"><span data-source="model-a#eng-unsubscribe">eng-unsubscribe</span></th><td><span data-source="model-a#eng-unsubscribe">Unsubscribed</span></td><td><span data-source="model-a#eng-unsubscribe">unsubscribe</span></td><td class="n"><span data-source="model-a#eng-unsubscribe">-15</span></td><td class="n"><span data-source="model-a#eng-unsubscribe">-15</span></td><td>no</td><td><span class="ref" data-source="model-a#eng-unsubscribe">model-a#eng-unsubscribe</span></td></tr>
+</tbody></table></div>
+</main>
 </body>
 </html>

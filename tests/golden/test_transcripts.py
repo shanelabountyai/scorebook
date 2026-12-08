@@ -80,6 +80,7 @@ FAILURES = [
      "logistic-a was trained on synthetic-300 and is shown only on it, not on illustrative-12"),
     (f"report {A} {S} --out fixtures", "must not exist or be an empty folder"),
     ("validate --data nowhere --model nowhere.yaml", "missing_file"),
+    ("validate --data nowhere", "data folder not found"),
 ]  # fmt: skip
 
 

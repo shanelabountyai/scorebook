@@ -1040,6 +1040,9 @@ disagree, the rule in `CLAUDE.md` applies: stop, work out which is wrong, never 
 - AC-R3. Every number on `backtest.html` and `compare.html` equals the JSON of the matching command.
 - AC-R4. Two runs give byte-identical folders. Accessibility basics are tested: one `h1`, heading levels in
   order, `th` with `scope`, `lang`, text contrast of the palette computed from its values.
+- AC-R5. At a 390px viewport no page scrolls sideways; a wide table scrolls inside its own focusable wrapper.
+- AC-R6. Every page has one `header`, one `nav`, one `main`, a skip link that is the first focusable element,
+  and a `title` no other page shares.
 
 **Demo and closeout (Phase 4)**
 

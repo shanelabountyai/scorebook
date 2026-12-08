@@ -1,5 +1,88 @@
 # NEXT: scorebook
 
+## ▶ 2026-12-07: P5-9 done, closed again (local session, branch `p5-9`)
+
+Nothing is deployed. All data is synthetic and every model is illustrative.
+
+**Done:** both report screenshots in [scorebook in Brief](https://claude.ai/artifact/Wj4zWVjZrzVKUhjEmCSEAD) retaken
+from the Phase 5 report (identical to `examples/report-illustrative-12`) with headless Chrome; the brief's commit,
+test count, decision count and pull request list updated.
+
+**Gate, local, `5a5d347`:** `uv sync --locked`, `ruff check`, `ruff format --check`, `mypy` and `pytest` all exit 0;
+pytest: `366 passed in 25.92s`. This change touches `NEXT.md` only.
+
+**Not verified:** the updated brief as it renders in a browser.
+
+**Open:** draft pull request #8 (five-lens review, findings only) was never merged or closed.
+
+**You:**
+
+- You: look at the two pictures in the brief.
+- You: close or merge pull request #8.
+- You: still open: open `out/demo-report/index.html` in a browser once.
+
+**Next:** nothing planned. The project is closed.
+
+## ▶ 2026-12-07: Phase 5 built: report polish and accessibility (local session, branch `phase-5`)
+
+Nothing is deployed. All data is synthetic and every model is illustrative.
+
+**Built:** tables scroll inside focusable wrappers; `header`, `nav`, `main`, skip link and focus outline; the score
+first on a lead page and numbers right-aligned; one title per model page; the index lists pages first, with names and
+scores; K08 named on the index and leads pages; command-line text. AC-R5 and AC-R6 added to the PRD; D-065, D-066.
+
+**Gate, local, code head `9f53247`:** `uv sync --locked`, `ruff check`, `ruff format --check`, `mypy` and `pytest`
+all exit 0; pytest: `366 passed in 34.46s`. CI is on pull request #9.
+
+**390px (P5-2):** headless Chrome, each page in a 390px iframe: all 17 pages of the 12-contact report and the 6
+top-level and model pages of the 300-contact report have no sideways scroll. Its 266 lead pages were not rendered.
+
+**Offline (P5-7):** from a fresh clone with the network denied, README (11 commands) and demo (14) exit 0 and match
+their transcripts. The uv cache was warm.
+
+**Independent review (D-066):** no must-fix.
+
+**Not verified:** a real screen reader; zoom to 200% and 400%; 320px; dark mode, forced colours, print; any browser
+but Chrome. Ranked-list rows are tall on a phone, because every reference stays visible.
+
+**Open:** P5-9 only.
+
+**You:**
+
+- You: open `out/demo-report/index.html` (after the demo) in a browser once.
+
+**Next:** P5-9: retake the exec brief's two report screenshots from the Phase 5 report and update
+[scorebook in Brief](https://claude.ai/artifact/Wj4zWVjZrzVKUhjEmCSEAD) (D-063). Then scorebook is closed again.
+
+## ▶ 2026-12-07: Reopened for Phase 5, plan only (local session, branch `phase-5`)
+
+scorebook was closed; Shane reopened it for one bounded phase (D-063). **This session wrote the plan and no code.**
+Nothing is deployed. All data is synthetic and every model is illustrative.
+
+**Reviewed:** the HTML report and the command line, by design, accessibility and UX lenses, then a product owner
+ranking. Every `docs/DEMO.md` command exited 0 and matched. **Not reviewed:** a real screen reader, zoom to 200%
+and 400%, a 320px render, dark mode and forced colours, print, security, code, and the brief's screenshots.
+
+**Decided (D-063, D-064):** Phase 5 covers reflow, landmarks and nav, hierarchy, distinct model-page titles (D-064
+reverses that clause of D-060), a tidier index with the K08 note, and command-line text. Regenerating the golden
+transcripts and `DEMO.md` output is approved. Hiding or demoting the Source column is refused (PRD 10.1, SB-09,
+D-057). Items 7, 9 and 10 stay Later. The plan is `docs/scorebook/PHASE-5-PLAN.md`.
+
+**D-002 pin check, done this session:** every pin scorebook shares with Yardstick (read through `gh`) and
+Switchyard (local checkout) matches, and scorebook has no pin of its own that they lack. Python range, build
+backend and the dev tools are the same.
+
+**Gate, local, docs only:** `uv sync --locked`, `ruff check`, `ruff format --check`, `mypy` and `pytest -q` all exit 0 (the quiet run prints dots and no count line, so no test count is claimed).
+
+**You:**
+
+- You: review the draft pull request (the plan) and mark it ready; it is not merged.
+- You: read `PHASE-5-PLAN.md` section 9; the four open questions have defaults, say if any is wrong.
+- You: after Phase 5 merges, the last task is retaking the brief's two report screenshots (D-063).
+- You: still open: open `out/demo-report/index.html` in a browser once.
+
+**Next:** build Phase 5 from `docs/scorebook/PHASE-5-PLAN.md`, in its order of work.
+
 ## ▶ 2026-12-07: Closed (local session, branch `closure`)
 
 All five closure deliverables exist. Nothing is deployed; all data is synthetic and every model is illustrative.
@@ -19,7 +102,7 @@ not from a capture spec (the project has none).
 
 - You: read the brief and the two posts. The brief says no practitioner reviewed the model; add one line if that changed.
 - You: the Ledger's project filter has no `scorebook` chip (uptake has none either); the cards still show the project tag.
-- You: still open: open `out/demo-report/index.html` in a browser once; compare `pyproject.toml` with Yardstick's (D-002).
+- You: still open: open `out/demo-report/index.html` in a browser once. (The `pyproject.toml` comparison with Yardstick's, D-002, was done in the Phase 5 plan session: see the top section.)
 
 **Next:** nothing planned. The project is closed.
 

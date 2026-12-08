@@ -29,8 +29,8 @@ app = typer.Typer(
     add_completion=False,
 )
 
-DataOpt = Annotated[Path, typer.Option("--data", help="A data set folder (PRD 4).")]
-ModelOpt = Annotated[Path, typer.Option("--model", help="A model file (PRD 6).")]
+DataOpt = Annotated[Path, typer.Option("--data", help="A data set folder.")]
+ModelOpt = Annotated[Path, typer.Option("--model", help="A model file.")]
 CutoffOpt = Annotated[str, typer.Option("--cutoff", help="The cut-off, YYYY-MM-DDTHH:MM:SSZ.")]
 WindowOpt = Annotated[int, typer.Option("--window-days", min=1, help="Days after the cut-off that count.")]
 JsonOpt = Annotated[Path | None, typer.Option("--json", help="Write the JSON envelope to this file.")]
@@ -186,7 +186,12 @@ def score(
 
 
 @app.command()
-def explain(contact_id: str, data: DataOpt, model: ModelOpt, as_of: AsOfOpt) -> None:
+def explain(
+    contact_id: Annotated[str, typer.Argument(help="The contact's hs_object_id in contacts.csv.")],
+    data: DataOpt,
+    model: ModelOpt,
+    as_of: AsOfOpt,
+) -> None:
     """Show one contact's score with every reason and gap."""
     at = _as_of(as_of)
     dataset, loaded = _load(data, model)
@@ -225,7 +230,7 @@ def compare_cmd(
 ) -> None:
     """Show two models side by side over the same rows. Names no winner."""
     if (as_of is None) == (cutoff is None):
-        _fail(["give exactly one of --as-of and --cutoff"])
+        _fail(["give exactly one of --as-of and --cutoff: --as-of gives scores, --cutoff adds outcomes"])
     if cutoff is None and window_days is not None:
         _fail(["--window-days needs --cutoff"])
     days = 90 if window_days is None else window_days
@@ -252,12 +257,12 @@ def compare_cmd(
 @app.command()
 def train(
     data: DataOpt,
-    spec: Annotated[Path, typer.Option("--spec", help="A logistic spec file (PRD 6.6).")],
+    spec: Annotated[Path, typer.Option("--spec", help="A logistic spec file.")],
     cutoff: CutoffOpt,
     out: Annotated[Path, typer.Option("--out", help="Write the trained model file here.")],
     window_days: WindowOpt = 90,
 ) -> None:
-    """Train a logistic spec into a points model, on outcomes up to --cutoff (PRD 6.6)."""
+    """Train a logistic spec into a points model, on outcomes up to --cutoff."""
     _window(cutoff, window_days)
     errors = []
     dataset = loaded = None
@@ -292,7 +297,7 @@ def report_cmd(
     model_b: Annotated[Path | None, typer.Option("--model-b", help="A second model to compare.")] = None,
     window_days: WindowOpt = 90,
 ) -> None:
-    """Write the static HTML report (PRD 10)."""
+    """Write the static HTML report."""
     _window(cutoff, window_days)
     dataset, loaded = _load(data, model, cutoff)
     files, models = [model], [loaded]
@@ -310,11 +315,13 @@ def report_cmd(
     except (report.ReportError, OSError) as exc:
         _fail([f"error: {exc}"])
     opening = backtest.opening(backtest.header(dataset, *models))
-    typer.echo("\n".join([*opening, f"wrote {len(pages)} pages to {out}"]))
+    typer.echo("\n".join([*opening, f"wrote {len(pages)} pages to {out}; open {out / 'index.html'}"]))
 
 
 @app.command()
-def check(case_file: Path) -> None:
+def check(
+    case_file: Annotated[Path, typer.Argument(help="A golden case YAML file.")],
+) -> None:
     """Run one golden case. Exit 1 on any difference."""
     try:
         case, mismatches = run_case(case_file)

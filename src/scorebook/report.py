@@ -108,15 +108,27 @@ class _Report:
         if "model_b" in self.run:
             models += f" The comparison page sets model {self._run('model_b')} beside it."
         opening = backtest.opening(backtest.header(self.dataset, *self.models))
-        top = [tag("p", tag("strong", text(line))) for line in opening]
-        top.append(
-            tag(
-                "p",
-                f"{models} Cut-off {self._run('cutoff')}. "
-                f"Window {self._run('window_days')} days. {link(up + 'index.html', 'Back to the index')}.",
-            )
+        banner = "".join(tag("p", text(line)) for line in opening)
+        top = [
+            f'<section aria-label="About this data">{banner}</section>',
+            tag("p", f"{models} Cut-off {self._run('cutoff')}. Window {self._run('window_days')} days."),
+        ]
+        targets = [("index.html", "Index"), ("leads.html", "Leads"), ("backtest.html", "Backtest")]
+        if "compare" in self.envelopes:
+            targets.append(("compare.html", "Compare"))
+        nav = [link(up + href, label) for href, label in targets]
+        return page(title, top, nav, [tag("h1", heading), *body])
+
+    def _not_listed(self) -> list[str]:
+        """Names the contacts the ranked list cannot hold, from the backtest's own excluded list."""
+        late = [
+            num(x["contact_id"], f"contacts.csv#{x['contact_id']}")
+            for x in self.backtest["excluded"]
+            if x["why"] == "created_after_cutoff"
+        ]
+        return (
+            [tag("p", f"Not listed, because created after the cut-off: {', '.join(late)}.")] if late else []
         )
-        return page(title, [*top, tag("h1", heading), *body])
 
     # ---- pages --------------------------------------------------------------------------------------------
 
@@ -125,7 +137,13 @@ class _Report:
         if "compare" in self.envelopes:
             pages.append(link("compare.html", "Comparison of the two models"))
         pages += [self._model_link(m, k) for m, k in zip(self.models, ("model", "model_b"), strict=False)]
-        pages += [f"Contact {self._contact(r.contact_id)}" for r in self.results]
+        for r in self.results:
+            contact = self.dataset.contacts[r.contact_id]
+            name = f"{contact.firstname} {contact.lastname}".strip() or "(no name)"
+            pages.append(
+                f"Contact {self._contact(r.contact_id)}, {num(name, f'contacts.csv#{contact.id}')}, "
+                f"score {num(r.score, f'result#{contact.id}.score')}"
+            )
         runs = [
             ("Data set", "dataset"), ("Model", "model"), ("Second model", "model_b"), ("Cut-off", "cutoff"),
             ("Window in days", "window_days"), ("Window end", "window_end"),
@@ -135,6 +153,10 @@ class _Report:
             "<title>scorebook report</title>",
             "scorebook report",
             [
+                tag("h2", "Pages"),
+                tag("ul", "".join(tag("li", p) for p in pages)),
+                *self._not_listed(),
+                tag("h2", "This run"),
                 table("What was run", ("Item", "Value"),
                       [(text(label), self._run(key)) for label, key in runs if key in self.run]),
                 table("Input files", ("File", "File hash"),
@@ -142,8 +164,6 @@ class _Report:
                        for k in self.run if k.startswith("sha256.")]),
                 table("Rows read", ("File", "Rows"),
                       [(text(n), num(len(rows), f"count:rows.{n}")) for n, rows in counts.items()]),
-                tag("h2", "Pages"),
-                tag("ul", "".join(tag("li", p) for p in pages)),
             ],
         )  # fmt: skip
 
@@ -178,7 +198,7 @@ class _Report:
         return self.page(
             "<title>Ranked list of leads</title>",
             "Ranked list of leads",
-            [table("Every contact scored at the cut-off", head, rows, extra)],
+            [table("Every contact scored at the cut-off", head, rows, extra), *self._not_listed()],
         )
 
     def _cell_value(self, ref: str) -> str:
@@ -226,11 +246,12 @@ class _Report:
                     entity, column = g.field.split(".", 1)
                     record = contact.id if entity == "contact" else contact.company_id
                     read.append(f"{'contacts' if entity == 'contact' else 'companies'}.csv#{record}.{column}")
+        score = f"Score {num(r.score, ref + '.score')}, grade {num(r.grade, ref + '.grade')}"
         body = [
+            f'<p class="score">{score}</p>',
             tag(
                 "p",
-                f"Score {num(r.score, ref + '.score')}, grade {num(r.grade, ref + '.grade')}: fit "
-                f"{num(r.fit, ref + '.fit')} plus engagement {num(r.engagement, ref + '.engagement')}. "
+                f"Fit {num(r.fit, ref + '.fit')} plus engagement {num(r.engagement, ref + '.engagement')}. "
                 f"Rank {num(self.results.index(r) + 1, ref + '.rank')}. "
                 + ("" if r.contact_id in self.population else "Left out of the backtest population."),
             ),
@@ -442,7 +463,8 @@ class _Report:
                 table("Coefficients, in millionths", ("Band or rule", "Coefficient"),
                       [(at(k, k), at("trained", v)) for k, v in t.coefficients.items()]),
             ]  # fmt: skip
-        return self.page("<title>Model</title>", f"Model {self._run(key)}", body)
+        title = f'<title data-source="{text(m.id)}#id">Model {text(m.id)}</title>'
+        return self.page(title, f"Model {self._run(key)}", body)
 
     def pages(self) -> dict[str, str]:
         out = {"index.html": self.index(), "leads.html": self.leads(), "backtest.html": self.backtest_page()}

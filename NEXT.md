@@ -1,5 +1,54 @@
 # NEXT: scorebook
 
+## ▶ 2026-12-08: five-lens must-fix, and four PRDs awaiting Shane (unattended cloud run, branch `fix/five-lens-must-fix-2026-12-07`)
+
+Nothing is deployed. All data is synthetic and every model is illustrative. Docs only: no file under `src/`,
+`tests/`, `fixtures/` or `examples/` changed.
+
+**Built (the review's one must-fix, D-067):** the PRD has a dated note and a corrected status line; CLAUDE.md says
+41 worked examples and names all five phase plans; the Phase 1 and 2 plans say "Built"; the README's status line
+and plan table include Phase 5, which merged after the review. The PRD for it is
+`docs/scorebook/prds/PRD-five-lens-must-fix-2026-12-07.md`.
+
+**Numbers, each printed by its command in this run:** `grep -c '^| WE-[0-9]' docs/scorebook/PRD.md` prints `41`.
+
+**Gate, cloud session, on this branch:**
+
+| Command | Output as printed |
+|---|---|
+| `uv sync --locked` | `Resolved 28 packages in 1ms`, `Checked 27 packages in 0.24ms` |
+| `uv run ruff check .` | `All checks passed!` |
+| `uv run ruff format --check .` | `74 files already formatted` |
+| `uv run mypy` | `Success: no issues found in 54 source files` |
+| `uv run pytest` | `366 passed in 68.27s (0:01:08)` |
+
+**Decided:** D-067 (Shane's go and his banner choice, relayed by the scheduled task's prompt, plus this run's five
+judgment calls).
+
+**PRDs awaiting Shane's go (written, not built), in `docs/scorebook/prds/`:**
+
+- `PRD-A-docs-truth-pass-remainder.md`: closure links and housekeeping in the release notes, loose wording.
+- `PRD-B-readme-first-screen.md`: the README's first screen, and a caution beside `train`.
+- `PRD-D-clean-failures.md`: tracebacks, the YAML alias flood, `explain` and `check` messages.
+- `PRD-E-test-hardening.md`: three boundary tests, a wider SB-03 scan, temporary cases out of `fixtures/`.
+- No PRD C: Phase 5 already built the review's report items (D-063 to D-066).
+
+**Not verified:** how the changed pages render on github.com. The review's findings that this run did not re-run
+are marked so in each PRD (the mutation probe, the hostile YAML files, control characters, the 5,000-digit
+number). Whether the two closure links open for a visitor. The independent review of this diff and CI are
+reported on the pull request, not here.
+
+**Open:** pull request #8 (the review itself) is still a draft, untouched by this run.
+
+**You:**
+
+- You: read the draft pull request "Five-lens must-fixes 2026-12-07"; the nightly loop merges it if green (D-018).
+- You: say go or no for each of PRD A, B, D and E. A and B each start with a decision only you can make (the
+  exec brief link; who writes "How this was built").
+- You: close or merge pull request #8.
+
+**Next:** nothing until you answer. The project stays closed.
+
 ## ▶ 2026-12-07: P5-9 done, closed again (local session, branch `p5-9`)
 
 Nothing is deployed. All data is synthetic and every model is illustrative.

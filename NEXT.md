@@ -1,5 +1,19 @@
 # NEXT: scorebook
 
+## ▶ 2026-12-08: pull request #8 merged (local session)
+
+Nothing is deployed. All data is synthetic and every model is illustrative.
+
+**Done:** Shane chose to merge the five-lens review. It adds `docs/reviews/FIVE-LENS-2026-12-07.md`, findings only.
+The review read `main` at `164b810`, before Phase 5, so some findings are already fixed; they were not re-checked.
+
+**You:**
+
+- You: look at the two pictures in the brief.
+- You: open `out/demo-report/index.html` (after the demo) in a browser once.
+
+**Next:** nothing planned. The project is closed.
+
 ## ▶ 2026-12-07: P5-9 done, closed again (local session, branch `p5-9`)
 
 Nothing is deployed. All data is synthetic and every model is illustrative.

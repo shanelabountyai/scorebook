@@ -396,3 +396,22 @@ def test_a_contact_created_after_the_cutoff_is_named_where_it_is_not_listed() ->
     for name in ("index.html", "leads.html"):
         assert "Not listed, because created after the cut-off: <span" in pages[name], name
         assert ">K08</span>" in pages[name], name
+
+
+def test_index_names_each_contact_and_number_columns_are_right_aligned(
+    built: tuple[dict[str, str], sources.Context],
+) -> None:
+    """The index's names are sourced to whole rows, which the value walk skips, so check them here."""
+    pages, context = built
+    for cid in context.results:
+        contact = context.dataset.contacts[cid]
+        name = f"{contact.firstname} {contact.lastname}".strip() or "(no name)"
+        line = next(x for x in pages["index.html"].split("<li>") if f'href="leads/{cid}.html"' in x)
+        assert f">{name}</span>, score " in line, cid
+    for page, content in pages.items():
+        assert 'id="main"' in content, page
+        for found in re.findall(r"<table>.*?</table>", content, re.S):
+            if '<th scope="row"' not in found:
+                continue  # a lead with no reasons: no cells to align
+            for head in ("Rank", "Score", "Points", "Running total"):
+                assert f'<th scope="col">{head}</th>' not in found, f"{page}: {head}"

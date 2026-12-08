@@ -1,5 +1,36 @@
 # NEXT: scorebook
 
+## ▶ 2026-12-07: Phase 5 built: report polish and accessibility (local session, branch `phase-5`)
+
+Nothing is deployed. All data is synthetic and every model is illustrative.
+
+**Built:** tables scroll inside focusable wrappers; `header`, `nav`, `main`, skip link and focus outline; the score
+first on a lead page and numbers right-aligned; one title per model page; the index lists pages first, with names and
+scores; K08 named on the index and leads pages; command-line text. AC-R5 and AC-R6 added to the PRD; D-065, D-066.
+
+**Gate, local, code head `9f53247`:** `uv sync --locked`, `ruff check`, `ruff format --check`, `mypy` and `pytest`
+all exit 0; pytest: `366 passed in 34.46s`. CI is on pull request #9.
+
+**390px (P5-2):** headless Chrome, each page in a 390px iframe: all 17 pages of the 12-contact report and the 6
+top-level and model pages of the 300-contact report have no sideways scroll. Its 266 lead pages were not rendered.
+
+**Offline (P5-7):** from a fresh clone with the network denied, README (11 commands) and demo (14) exit 0 and match
+their transcripts. The uv cache was warm.
+
+**Independent review (D-066):** no must-fix.
+
+**Not verified:** a real screen reader; zoom to 200% and 400%; 320px; dark mode, forced colours, print; any browser
+but Chrome. Ranked-list rows are tall on a phone, because every reference stays visible.
+
+**Open:** P5-9 only.
+
+**You:**
+
+- You: open `out/demo-report/index.html` (after the demo) in a browser once.
+
+**Next:** P5-9: retake the exec brief's two report screenshots from the Phase 5 report and update
+[scorebook in Brief](https://claude.ai/artifact/Wj4zWVjZrzVKUhjEmCSEAD) (D-063). Then scorebook is closed again.
+
 ## ▶ 2026-12-07: Reopened for Phase 5, plan only (local session, branch `phase-5`)
 
 scorebook was closed; Shane reopened it for one bounded phase (D-063). **This session wrote the plan and no code.**

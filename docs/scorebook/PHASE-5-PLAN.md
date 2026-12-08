@@ -2,7 +2,8 @@
 
 Scope: the HTML report (PRD section 10, AC-R1 to AC-R4) and the command-line text (PRD sections 4 and 6). Branch
 `phase-5` from `main`, one draft pull request, merge if green (D-018). Nothing is deployed. **This pull request is
-the plan only: Phase 5 starts no code.** The build is the next session's work. Reopens a closed project by
+the plan only: Phase 5 starts no code.** The build is the next session's work. (**Built 2026-12-07**, pull request #9, merge commit `5a5d347`; note
+added 2026-12-08, D-067.) Reopens a closed project by
 Shane's decision (D-063); every number, banner and Source cell the PRD requires stays.
 
 ## 1. Problem and evidence

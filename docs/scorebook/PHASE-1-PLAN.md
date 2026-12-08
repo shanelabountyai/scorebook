@@ -7,7 +7,8 @@ validated and then used by nothing. Branch `phase-1` (D-022), one draft pull req
 Done means: CI green, SB-01 to SB-08 green, those 21 worked examples reproduced by golden tests with no
 expected value edited.
 
-**This plan is not started.** The kickoff run stopped after writing it.
+**Built 2026-12-07** (pull request #2, merge commit `bb76df2`). Until 2026-12-08 this line said the plan was not
+started (D-067).
 
 ## 1. Repository layout after Phase 1
 

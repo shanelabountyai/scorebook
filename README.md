@@ -7,7 +7,7 @@ models side by side, and writes a static HTML report in which every number names
 
 ## Scope and honesty
 
-> **Status: Phase 4 built.** `validate`, `score`, `explain`, `backtest`, `compare`, `train`, `report` and
+> **Status: Phases 0 to 5 built.** `validate`, `score`, `explain`, `backtest`, `compare`, `train`, `report` and
 > `check` work. `train` turns a logistic spec into trained weights, scored like a points model (not an exact
 > logistic regression, D-050), on a 300-contact data set written by a seeded generator. `report` writes static
 > HTML; [an example from invented records](examples/report-illustrative-12/) is checked in. Not deployed.
@@ -87,6 +87,7 @@ rule (printed in its `dataset.yaml`) and nothing else.
 | [`docs/scorebook/PHASE-2-PLAN.md`](docs/scorebook/PHASE-2-PLAN.md) | Phase 2, built: backtest, comparison, the logistic model and the larger data set |
 | [`docs/scorebook/PHASE-3-PLAN.md`](docs/scorebook/PHASE-3-PLAN.md) | Phase 3, built: the static HTML report |
 | [`docs/scorebook/PHASE-4-PLAN.md`](docs/scorebook/PHASE-4-PLAN.md) | Phase 4, built: demo and closeout |
+| [`docs/scorebook/PHASE-5-PLAN.md`](docs/scorebook/PHASE-5-PLAN.md) | Phase 5, built: report polish and accessibility |
 | [`docs/DEMO.md`](docs/DEMO.md) | The demo script |
 | [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) | What is in 0.1.0 and the known gaps |
 | [`examples/`](examples/) | Output written by the CLI, checked for drift |

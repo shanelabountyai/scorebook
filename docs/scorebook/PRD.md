@@ -6,8 +6,16 @@ shape as [Switchyard](https://github.com/shanelabountyai/switchyard) (uv, pydant
 ruff, mypy `--strict`). YAML is read with PyYAML's `safe_load`; pydantic models are strict (no coercion: `10.0`,
 `"10"` and `true` are not integers).
 
-Status: **specified. The scoring engine, backtest, comparison and report are not built. Nothing is deployed.**
-Phase 0 (an empty package with a `version` command) is the only code. Every person, company, event and deal in
+> **Note added 2026-12-08 (D-067).** This document is the spec as written at kickoff on 2026-12-07 and amended by
+> the pull requests that built each phase. Its status line below was corrected on this date; it used to say
+> nothing was built. Three parts are kept as they stood and are out of date: section 17's questions were answered
+> in D-023 to D-027; the last paragraph of section 13 says no independent reviewer has derived WE-38 to WE-41,
+> and one since has (D-056); section 16 says there is no engine and no page, and section 17 (Q14) says there is no `LICENSE`
+> file; all three exist. For where the project is now, read `README.md` and `NEXT.md`. Where this document and
+> `DECISIONS.md` differ, `DECISIONS.md` wins.
+
+Status: **built, Phases 0 to 5, all on 2026-12-07. The commands `validate`, `score`, `explain`, `backtest`,
+`compare`, `train`, `report` and `check` exist. Nothing is deployed.** Every person, company, event and deal in
 this document is **invented**. Every weight, cap, threshold and decay percentage is **illustrative**: chosen so
 the examples are easy to follow, not a recommendation and not a claim about how any real team scores leads.
 Every backtest figure describes that invented data and nothing else.

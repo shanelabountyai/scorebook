@@ -38,16 +38,29 @@ now says six phases).
 are marked so in each PRD (the mutation probe, the hostile YAML files, control characters, the 5,000-digit
 number). Whether the two closure links open for a visitor. CI is reported on the pull request, not here.
 
-**Open:** pull request #8 (the review itself) is still a draft, untouched by this run.
+**Open:** pull request #8 (the review itself) was merged to `main` while this run worked (`4e80fa6`); this branch merges that `main` in. The review file is now on `main`.
 
 **You:**
 
 - You: read the draft pull request "Five-lens must-fixes 2026-12-07"; the nightly loop merges it if green (D-018).
 - You: say go or no for each of PRD A, B, D and E. A and B each start with a decision only you can make (the
   exec brief link; who writes "How this was built").
-- You: close or merge pull request #8.
 
 **Next:** nothing until you answer. The project stays closed.
+
+## ▶ 2026-12-08: pull request #8 merged (local session)
+
+Nothing is deployed. All data is synthetic and every model is illustrative.
+
+**Done:** Shane chose to merge the five-lens review. It adds `docs/reviews/FIVE-LENS-2026-12-07.md`, findings only.
+The review read `main` at `164b810`, before Phase 5, so some findings are already fixed; they were not re-checked.
+
+**You:**
+
+- You: look at the two pictures in the brief.
+- You: open `out/demo-report/index.html` (after the demo) in a browser once.
+
+**Next:** nothing planned. The project is closed.
 
 ## ▶ 2026-12-07: P5-9 done, closed again (local session, branch `p5-9`)
 

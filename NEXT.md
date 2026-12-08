@@ -1,5 +1,28 @@
 # NEXT: scorebook
 
+## ▶ 2026-12-07: P5-9 done, closed again (local session, branch `p5-9`)
+
+Nothing is deployed. All data is synthetic and every model is illustrative.
+
+**Done:** both report screenshots in [scorebook in Brief](https://claude.ai/artifact/Wj4zWVjZrzVKUhjEmCSEAD) retaken
+from the Phase 5 report (identical to `examples/report-illustrative-12`) with headless Chrome; the brief's commit,
+test count, decision count and pull request list updated.
+
+**Gate, local, `5a5d347`:** `uv sync --locked`, `ruff check`, `ruff format --check`, `mypy` and `pytest` all exit 0;
+pytest: `366 passed in 25.92s`. This change touches `NEXT.md` only.
+
+**Not verified:** the updated brief as it renders in a browser.
+
+**Open:** draft pull request #8 (five-lens review, findings only) was never merged or closed.
+
+**You:**
+
+- You: look at the two pictures in the brief.
+- You: close or merge pull request #8.
+- You: still open: open `out/demo-report/index.html` in a browser once.
+
+**Next:** nothing planned. The project is closed.
+
 ## ▶ 2026-12-07: Phase 5 built: report polish and accessibility (local session, branch `phase-5`)
 
 Nothing is deployed. All data is synthetic and every model is illustrative.

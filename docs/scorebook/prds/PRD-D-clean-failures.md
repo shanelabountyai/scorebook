@@ -1,6 +1,6 @@
 # PRD D: bad input and bad paths end cleanly with exit 2
 
-Status: **awaiting Shane's go. Not built.** Written 2026-12-08 from `docs/reviews/FIVE-LENS-2026-12-07.md`,
+Status: **awaiting Shane's go. Not built.** Written 2026-12-07 from `docs/reviews/FIVE-LENS-2026-12-07.md`,
 items 6, 7, 10, 12 and 14. Nothing is deployed; all data is synthetic.
 
 ## Problem

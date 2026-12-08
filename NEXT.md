@@ -1,6 +1,6 @@
 # NEXT: scorebook
 
-## ▶ 2026-12-08: five-lens must-fix, and four PRDs awaiting Shane (unattended cloud run, branch `fix/five-lens-must-fix-2026-12-07`)
+## ▶ 2026-12-07: five-lens must-fix, and four PRDs awaiting Shane (unattended cloud run, branch `fix/five-lens-must-fix-2026-12-07`)
 
 Nothing is deployed. All data is synthetic and every model is illustrative. Docs only: no file under `src/`,
 `tests/`, `fixtures/` or `examples/` changed.
@@ -23,7 +23,8 @@ and plan table include Phase 5, which merged after the review. The PRD for it is
 | `uv run pytest` | `366 passed in 68.27s (0:01:08)` |
 
 **Decided:** D-067 (Shane's go and his banner choice, relayed by the scheduled task's prompt, plus this run's five
-judgment calls).
+judgment calls). D-068: the independent review found no must-fix; three should-fix items fixed (the README lede
+now says six phases).
 
 **PRDs awaiting Shane's go (written, not built), in `docs/scorebook/prds/`:**
 
@@ -35,8 +36,7 @@ judgment calls).
 
 **Not verified:** how the changed pages render on github.com. The review's findings that this run did not re-run
 are marked so in each PRD (the mutation probe, the hostile YAML files, control characters, the 5,000-digit
-number). Whether the two closure links open for a visitor. The independent review of this diff and CI are
-reported on the pull request, not here.
+number). Whether the two closure links open for a visitor. CI is reported on the pull request, not here.
 
 **Open:** pull request #8 (the review itself) is still a draft, untouched by this run.
 

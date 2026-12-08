@@ -6,7 +6,7 @@ shape as [Switchyard](https://github.com/shanelabountyai/switchyard) (uv, pydant
 ruff, mypy `--strict`). YAML is read with PyYAML's `safe_load`; pydantic models are strict (no coercion: `10.0`,
 `"10"` and `true` are not integers).
 
-> **Note added 2026-12-08 (D-067).** This document is the spec as written at kickoff on 2026-12-07 and amended by
+> **Note added 2026-12-07 (D-067).** This document is the spec as written at kickoff on 2026-12-07 and amended by
 > the pull requests that built each phase. Its status line below was corrected on this date; it used to say
 > nothing was built. Three parts are kept as they stood and are out of date: section 17's questions were answered
 > in D-023 to D-027; the last paragraph of section 13 says no independent reviewer has derived WE-38 to WE-41,

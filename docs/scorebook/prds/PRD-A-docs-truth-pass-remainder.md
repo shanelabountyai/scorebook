@@ -1,6 +1,6 @@
 # PRD A (remainder): closure links, housekeeping and loose wording in public docs
 
-Status: **awaiting Shane's go. Not built.** Written 2026-12-08 from `docs/reviews/FIVE-LENS-2026-12-07.md`
+Status: **awaiting Shane's go. Not built.** Written 2026-12-07 from `docs/reviews/FIVE-LENS-2026-12-07.md`
 (branch `review/five-lens-2026-12-07`), items 2 and 11. Item 1 of the review's group A was the must-fix and is
 done in `PRD-five-lens-must-fix-2026-12-07.md`. Nothing is deployed; all data is synthetic.
 
@@ -9,7 +9,7 @@ done in `PRD-five-lens-must-fix-2026-12-07.md`. Nothing is deployed; all data is
 The release notes of a public repository link to documents a visitor may not be able to open, and carry notes
 about unposted drafts. A few sentences are looser than the repository's own rules.
 
-## Evidence (re-read on `main` at `a0836f6`)
+## Evidence (re-read on `main` at `a0836f6`; `NEXT.md` line numbers are from before this pull request, which adds a section at the top)
 
 | Where | Observed |
 |---|---|
@@ -33,7 +33,7 @@ Whether the two links open for a visitor is **not verified** (this run did not o
 3. README: "made up" becomes wording that covers the trained model too (chosen by hand, or computed from invented
    records). Note: the scope block is quoted by tests and transcripts; change it only with the tests that pin it.
 4. "ten minutes": drop the figure or label it an estimate.
-5. `NEXT.md:93`: "shipped" becomes "were added".
+5. `NEXT.md`, the sentence "The demo script, release notes and cost review shipped in Phase 4": "shipped" becomes "were added".
 6. Add a short Phase 5 entry to the release notes.
 
 ## Acceptance criteria

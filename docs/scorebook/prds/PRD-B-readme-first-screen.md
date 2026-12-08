@@ -1,6 +1,6 @@
 # PRD B: a README first screen for the five-minute reader
 
-Status: **awaiting Shane's go. Not built.** Written 2026-12-08 from `docs/reviews/FIVE-LENS-2026-12-07.md`,
+Status: **awaiting Shane's go. Not built.** Written 2026-12-07 from `docs/reviews/FIVE-LENS-2026-12-07.md`,
 items 3 and 4. Nothing is deployed; all data is synthetic and every model is illustrative.
 
 ## Problem
@@ -17,7 +17,6 @@ nothing says the sample is too small for the signs to mean anything.
 | `README.md:44-63` | Quick start of ten `scorebook` commands and a `mkdir`; it never says to open the report |
 | `README.md:71-74` | The only pasted output is the two-line `version` banner; `explain K04` is not shown |
 | Repository | No image is tracked (review's `git ls-files` check; not re-run here) |
-| `README.md:3` (found in this run) | "built in five phases": Phases 0 to 4 are five, and Phase 5 was added later |
 | `scorebook train` on `synthetic-300`, the README command, re-run in this run | Prints `Rows 39: won 16, lost 23; excluded 153`, then points including `seniority-manager -21`, `eng-click -16`, `eng-open 24`, `eng-meeting 15`. No line says 39 rows is too few |
 
 ## Change
@@ -28,7 +27,6 @@ nothing says the sample is too small for the signs to mean anything.
 4. One sentence beside the `train` command and in the demo's "what to concede" list: with this few rows per
    weight, on invented data, the signs are noise.
 5. A short "How this was built" paragraph (see decision below).
-6. Fix "five phases".
 
 ## Acceptance criteria
 

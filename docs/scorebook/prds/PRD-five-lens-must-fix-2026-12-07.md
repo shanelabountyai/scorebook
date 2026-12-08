@@ -56,15 +56,15 @@ row". So:
 
 **Out of scope.** Rewriting sections 13, 16 and 17 of the PRD line by line (the banner covers them; this is the
 option Shane picked). `fixtures/README.md:7`, read again in this run: it says which phase added which files, and
-that is still true. The README lede's "built in five phases" (Phases 0 to 4 are five; Phase 5 was a reopening)
-and the rest of the README's first screen, which belong to PRD B. `docs/RELEASE_NOTES.md`, which belongs to
+that is still true. The rest of the README's first screen, which belongs to PRD B (the lede's phase count is corrected here,
+D-068). `docs/RELEASE_NOTES.md`, which belongs to
 PRD A. Any worked example, expected value, test, or line of code.
 
 ## 5. Acceptance criteria
 
 - AC-1. `grep -n "not built\|not started\|37 worked" CLAUDE.md README.md docs/scorebook/PRD.md docs/scorebook/PHASE-*-PLAN.md`
   finds only the dated notes that quote the old wording.
-- AC-2. `grep -c '^| WE-[0-9]' docs/scorebook/PRD.md` prints `41`, the number CLAUDE.md and the README now both give.
+- AC-2. `grep -c '^| WE-[0-9]' docs/scorebook/PRD.md` prints `41`, the number CLAUDE.md now gives and the README already gave.
 - AC-3. `git diff --stat origin/main` lists no file under `src/`, `tests/`, `fixtures/` or `examples/`.
 - AC-4. The five gate commands exit 0 with the output pasted in `NEXT.md` and the pull request. In particular
   `tests/golden/test_fixtures_match_prd.py` and `tests/golden/test_transcripts.py`, which read the PRD and the

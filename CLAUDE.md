@@ -6,9 +6,10 @@ model with a time cut-off, compares two models and writes a static HTML report. 
 project by Shane LaBounty, written as a portfolio piece. Read these before doing anything:
 
 1. `NEXT.md`: where the project is and what to do next.
-2. `docs/scorebook/PRD.md`: the spec, the acceptance criteria and the 37 worked examples.
+2. `docs/scorebook/PRD.md`: the spec, the acceptance criteria and the 41 worked examples.
 3. `docs/scorebook/DECISIONS.md`: decisions in force (D-001 onward). It outranks the PRD where they differ.
-4. `docs/scorebook/IMPLEMENTATION_PLAN.md` and the plan for the current phase (`PHASE-1-PLAN.md`).
+4. `docs/scorebook/IMPLEMENTATION_PLAN.md` and the phase plans (`PHASE-1-PLAN.md` to `PHASE-5-PLAN.md`). All
+   five are built and no phase is open; `NEXT.md` says so if that changes.
 5. `fixtures/README.md`: the golden case format.
 
 ## Honesty rules (never break these)

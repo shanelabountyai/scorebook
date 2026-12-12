@@ -9,7 +9,8 @@ Done means: CI green; WE-19 to WE-34 reproduced by golden tests with no expected
 the new L-7 each named by a test; the logistic model built to the specification in section 4 below, with its
 own hand-derived worked examples; the larger data set generated and committed; `PHASE-3-PLAN.md` written.
 
-**This plan is not started.** Phase 1 stopped after writing it.
+**Built 2026-12-07** (pull requests #3 and #4, merge commits `8892531` and `9403312`). Before the five-lens fix (D-067) this line said the plan was
+not started.
 
 ## 1. What Phase 1 leaves in place
 

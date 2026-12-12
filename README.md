@@ -1,13 +1,13 @@
 # scorebook
 
-The Explainable Lead Scoring Lab: a deterministic Python command-line tool, built in five phases, that scores
+The Explainable Lead Scoring Lab: a deterministic Python command-line tool, built in six phases (0 to 5), that scores
 leads from HubSpot-shaped CSV files with a points model held as data, gives every score the list of reasons
 that add up to it, backtests a model against closed-won and closed-lost deals with a time cut-off, compares two
 models side by side, and writes a static HTML report in which every number names its source.
 
 ## Scope and honesty
 
-> **Status: Phase 4 built.** `validate`, `score`, `explain`, `backtest`, `compare`, `train`, `report` and
+> **Status: Phases 0 to 5 built.** `validate`, `score`, `explain`, `backtest`, `compare`, `train`, `report` and
 > `check` work. `train` turns a logistic spec into trained weights, scored like a points model (not an exact
 > logistic regression, D-050), on a 300-contact data set written by a seeded generator. `report` writes static
 > HTML; [an example from invented records](examples/report-illustrative-12/) is checked in. Not deployed.
@@ -82,11 +82,12 @@ rule (printed in its `dataset.yaml`) and nothing else.
 |---|---|
 | [`docs/scorebook/PRD.md`](docs/scorebook/PRD.md) | The spec: the CSV contract, the model file, scoring and decay, the reasons format, the backtest and its leakage rules, the comparison, the report, 41 worked examples, acceptance criteria, non-goals, what was not verified, and 17 decisions for Shane |
 | [`docs/scorebook/DECISIONS.md`](docs/scorebook/DECISIONS.md) | Every judgment call, numbered. Outranks the PRD |
-| [`docs/scorebook/IMPLEMENTATION_PLAN.md`](docs/scorebook/IMPLEMENTATION_PLAN.md) | Phases 0 to 4 with exit criteria |
+| [`docs/scorebook/IMPLEMENTATION_PLAN.md`](docs/scorebook/IMPLEMENTATION_PLAN.md) | Phases 0 to 4 with exit criteria (Phase 5 was added later and has its own plan, below) |
 | [`docs/scorebook/PHASE-1-PLAN.md`](docs/scorebook/PHASE-1-PLAN.md) | Phase 1, built: the pure scoring engine |
 | [`docs/scorebook/PHASE-2-PLAN.md`](docs/scorebook/PHASE-2-PLAN.md) | Phase 2, built: backtest, comparison, the logistic model and the larger data set |
 | [`docs/scorebook/PHASE-3-PLAN.md`](docs/scorebook/PHASE-3-PLAN.md) | Phase 3, built: the static HTML report |
 | [`docs/scorebook/PHASE-4-PLAN.md`](docs/scorebook/PHASE-4-PLAN.md) | Phase 4, built: demo and closeout |
+| [`docs/scorebook/PHASE-5-PLAN.md`](docs/scorebook/PHASE-5-PLAN.md) | Phase 5, built: report polish and accessibility |
 | [`docs/DEMO.md`](docs/DEMO.md) | The demo script |
 | [`docs/RELEASE_NOTES.md`](docs/RELEASE_NOTES.md) | What is in 0.1.0 and the known gaps |
 | [`examples/`](examples/) | Output written by the CLI, checked for drift |

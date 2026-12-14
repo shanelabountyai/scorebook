@@ -82,3 +82,34 @@ def test_result_order_with_a_tie() -> None:
         ("K01", 100), ("K11", 72), ("K05", 45), ("K07", 40), ("K02", 38), ("K10", 32),
         ("K06", 30), ("K04", 20), ("K12", 20), ("K09", 15), ("K03", 0),
     ]  # fmt: skip
+
+
+def test_a_contact_created_exactly_at_as_of_is_scored() -> None:
+    """PRD E boundary 1: a contact created at the second of ``as_of`` is scored; a second later it is not."""
+    d = load_dataset(DATA)
+    at = clock.parse(S)
+    k04 = d.contacts["K04"]
+    for created, scored in ((at, True), (at + 1, False)):
+        contacts = {**d.contacts, "K04": replace(k04, created=created)}
+        ids = {
+            r.contact_id for r in score_all(contacts.values(), d.companies, d.events, load_model(MODEL_A), at)
+        }
+        assert ("K04" in ids) is scored, created
+
+
+def test_a_company_created_exactly_at_as_of_counts() -> None:
+    """PRD E boundary 2: a company created at the second of ``as_of`` still counts; one second later it is no
+    company (the other side of the test above)."""
+    d = load_dataset(DATA)
+    at = clock.parse(S)
+    gaps: dict[int, set[str]] = {}
+    for created in (at, at + 1):
+        companies = {**d.companies, "C02": replace(d.companies["C02"], created=created)}
+        [k04] = [
+            r
+            for r in score_all(d.contacts.values(), companies, d.events, load_model(MODEL_A), at)
+            if r.contact_id == "K04"
+        ]
+        gaps[created] = {g.why for g in k04.gaps}
+    assert "no_company" not in gaps[at]
+    assert gaps[at + 1] == {"no_company"}

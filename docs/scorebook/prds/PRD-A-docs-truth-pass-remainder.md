@@ -1,6 +1,6 @@
 # PRD A (remainder): closure links, housekeeping and loose wording in public docs
 
-Status: **awaiting Shane's go. Not built.** Written 2026-12-07 from `docs/reviews/FIVE-LENS-2026-12-07.md`
+Status: **built 2026-12-14 on branch `prds-abde-2026-12-14` (D-069), awaiting merge.** Was: awaiting Shane's go. Written 2026-12-07 from `docs/reviews/FIVE-LENS-2026-12-07.md`
 (branch `review/five-lens-2026-12-07`), items 2 and 11. Item 1 of the review's group A was the must-fix and is
 done in `PRD-five-lens-must-fix-2026-12-07.md`. Nothing is deployed; all data is synthetic.
 

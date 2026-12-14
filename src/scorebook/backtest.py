@@ -134,7 +134,8 @@ def figures_text(f: dict[str, Any]) -> list[str]:
         f"not hot and won {h['not_hot_won']}, not hot and lost {h['not_hot_lost']}",
         f"  of the hot contacts, won: {shown(h['hot_won'], h['hot_won'] + h['hot_lost'])}",
         f"  of the won contacts, hot: {shown(h['hot_won'], o['won'])}",
-        f"Pair ordering, {p['total']} won-lost pairs: in order {p['in_order']}, out of order "
+        f"Pair ordering, {p['total']} won-lost {'pair' if p['total'] == 1 else 'pairs'}: "
+        f"in order {p['in_order']}, out of order "
         f"{p['out_of_order']}, tied {p['tied']}; {shown(2 * p['in_order'] + p['tied'], 2 * p['total'])}",
     ]
     return lines

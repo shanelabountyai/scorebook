@@ -1,6 +1,6 @@
 # PRD E: test hardening (tests only, no behaviour change)
 
-Status: **awaiting Shane's go. Not built.** Written 2026-12-07 from `docs/reviews/FIVE-LENS-2026-12-07.md`,
+Status: **built 2026-12-14 on branch `prds-abde-2026-12-14` (D-069), awaiting merge.** Was: awaiting Shane's go. Written 2026-12-07 from `docs/reviews/FIVE-LENS-2026-12-07.md`,
 item 8. Nothing is deployed; all data is synthetic.
 
 ## Problem

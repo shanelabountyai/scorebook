@@ -62,3 +62,10 @@ def test_created_after_cutoff_whatever_its_deals_say() -> None:
 
 def test_created_at_the_cutoff_is_in_the_population() -> None:
     assert label(contact(created=CUT), [], CUT, END).label == "no_outcome"
+
+
+def test_l6_a_lost_deal_closing_at_window_end_is_lost() -> None:
+    """PRD E boundary 3: the window is closed on the right for lost deals too, not only won ones."""
+    assert label(contact(), [deal("D1", "closedlost", END)], CUT, END).label == "lost"
+    late = label(contact(), [deal("D1", "closedlost", END + 1)], CUT, END)
+    assert (late.label, late.deals) == ("no_outcome", ())

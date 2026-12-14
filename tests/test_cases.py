@@ -8,29 +8,21 @@ import pytest
 
 from scorebook.cases import CaseError, run_case
 
-from .conftest import FIXTURES
+from .conftest import FIXTURES, case_in
 
 S01 = (FIXTURES / "cases" / "s01-model-a-at-s.yaml").read_text(encoding="utf-8")
 
 
-def _case(tmp_path: Path, text: str) -> Path:
-    # Keep relative paths working: the case sits where the real ones do.
-    path = FIXTURES / "cases" / f"_tmp_{tmp_path.name}.yaml"
-    path.write_text(text, encoding="utf-8")
-    return path
-
-
 @pytest.fixture
 def write_case(tmp_path: Path):  # type: ignore[no-untyped-def]
-    made: list[Path] = []
+    count = 0
 
     def go(text: str) -> Path:
-        made.append(_case(tmp_path, text))
-        return made[-1]
+        nonlocal count
+        count += 1
+        return case_in(tmp_path, text, f"case{count}")
 
-    yield go
-    for p in made:
-        p.unlink()
+    return go
 
 
 @pytest.mark.parametrize(

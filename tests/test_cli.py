@@ -82,13 +82,21 @@ def test_score_json_is_the_envelope(tmp_path: Path) -> None:
     )
 
 
-@pytest.mark.parametrize("contact", ["K08", "K99"])
-def test_explain_without_result_exits_2(contact: str) -> None:
+@pytest.mark.parametrize(
+    ("contact", "why"),
+    [
+        ("K08", "K08 was created at 2026-09-05T09:00:00Z; use a later time"),
+        ("K99", "no contact K99 in contacts.csv (ids are matched exactly, case included)"),
+        ("k04", "no contact k04 in contacts.csv (ids are matched exactly, case included)"),
+    ],
+)
+def test_explain_without_result_exits_2(contact: str, why: str) -> None:
+    """PRD D: an unknown id and a contact created later get different reasons, both after ``error:``."""
     result = runner.invoke(
         app, ["explain", contact, "--data", str(DATA), "--model", str(MODEL_A), "--as-of", S]
     )
     assert result.exit_code == 2
-    assert result.output == f"no result for {contact} at {S}\n"
+    assert result.output == f"error: no result for {contact} at {S}: {why}\n"
 
 
 @pytest.mark.parametrize(

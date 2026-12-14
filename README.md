@@ -16,8 +16,8 @@ models side by side, and writes a static HTML report in which every number names
 > `example.com`. The column names are shaped like a HubSpot export's and were not copied from, or checked
 > against, a real portal. scorebook never reads a real CRM.
 >
-> **Illustrative models.** Every weight, cap, threshold and decay percentage was made up so the examples are
-> easy to follow. None is a recommendation.
+> **Illustrative models.** Every weight, cap, threshold and decay percentage was chosen by hand so the examples
+> are easy to follow, or, in the trained model, computed from invented records. None is a recommendation.
 >
 > **Backtest figures describe the invented data and nothing else.** They show that the arithmetic works. They
 > say nothing about any real funnel, and scorebook never says a model predicts anything or is better than
@@ -35,7 +35,7 @@ A Lab Intelligence build-log project by Shane LaBounty, written as a portfolio p
 | | |
 |---|---|
 | **Who it is for** | A marketing-ops analyst who wants the scoring model as a file they can read, diff and test before it ships. A sales leader who asks "why is this lead hot?" and wants the reasons, with points, that add up to the score. A RevOps owner who wants to see how each grade actually ended up, with the future kept out of the score |
-| **What was decided** | Points are integers and the model is a data file. Decay is a bucket table; a rule's decayed total is truncated once. Every score equals the sum of its reasons, caps and floors included. A backtest scores at a cut-off and labels by what closed in the next 90 days. Deals and `lifecyclestage` can never be scored. Rates are shown as a fraction first. Seventeen questions for Shane each have a default (PRD section 17); every call is a row in [`docs/scorebook/DECISIONS.md`](docs/scorebook/DECISIONS.md) |
+| **What was decided** | Points are integers and the model is a data file. Decay is a bucket table; a rule's decayed total is truncated once. Every score equals the sum of its reasons, caps and floors included. A backtest scores at a cut-off and labels by what closed in the next 90 days. Deals and `lifecyclestage` can never be scored. Rates are shown as a fraction first. The seventeen questions for Shane in PRD section 17 were decided (D-023 to D-027); every call is a row in [`docs/scorebook/DECISIONS.md`](docs/scorebook/DECISIONS.md) |
 | **What was left out** | A real portal or any API. A machine-learning library: the logistic model is trained in integers with the standard library and scored as a points model (D-024, D-050). Property history, so edited properties can still leak into a backtest, and the output says so. Deal value, account-level scoring, writing scores back, deployment, any performance or accuracy claim (PRD section 15) |
 | **The complete journey** | Four CSV files and a model file go in. Each contact gets fit points from bands and engagement points from decayed events, held within caps, with a reason per contribution. `explain` prints one lead's reasons. `backtest` re-scores at a cut-off and counts won and lost by grade. `compare` puts a second model beside the first and lists who moved and why. `report` writes it all as static HTML with a source on every number |
 | **Why someone comes back in week three** | Design intent, not usage: scores decay, so the same lead scored three weeks later has different reasons, and the analyst re-runs with a new `--as-of` to see who cooled off. And once a weight change is proposed, `compare` shows which leads move before anyone edits the real model |
@@ -43,7 +43,7 @@ A Lab Intelligence build-log project by Shane LaBounty, written as a portfolio p
 
 ## Quick start
 
-With only [uv](https://docs.astral.sh/uv/) installed. [`docs/DEMO.md`](docs/DEMO.md) is the ten-minute walk-through.
+With only [uv](https://docs.astral.sh/uv/) installed. [`docs/DEMO.md`](docs/DEMO.md) is the walk-through.
 
 ```sh
 git clone https://github.com/shanelabountyai/scorebook

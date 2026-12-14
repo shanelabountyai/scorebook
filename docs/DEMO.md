@@ -1,7 +1,7 @@
 # scorebook demo: one lead from CSV rows to score to report
 
-About ten minutes. Every record is invented, every weight is illustrative, and scorebook is not deployed: it
-reads files and writes files on this laptop.
+Every record is invented, every weight is illustrative, and scorebook is not deployed: it reads files and
+writes files on this laptop.
 
 Run every command from the repository root. The output of all of them is checked in at
 [`examples/demo-transcript.txt`](../examples/demo-transcript.txt), and a test runs the commands on this page and

@@ -152,7 +152,7 @@ All five closure deliverables exist. Nothing is deployed; all data is synthetic 
 **Built:** the exec brief, [scorebook in Brief](https://claude.ai/artifact/Wj4zWVjZrzVKUhjEmCSEAD), a Claude Doc
 matching the uptake, Countersign and Truckroll briefs; two LinkedIn drafts, posts 193 and 194 in the
 [Lab Intelligence Ledger](https://claude.ai/artifact/Ai5xKScgT2sWtqXRQ1ZA8i), picked by Shane from four candidates.
-Both links are in `docs/RELEASE_NOTES.md`. The demo script, release notes and cost review shipped in Phase 4.
+Both links are in `docs/RELEASE_NOTES.md`. The demo script, release notes and cost review were added in Phase 4.
 
 **Gate, local, `99aa499`:** `uv sync --locked`, `ruff check`, `ruff format --check`, `mypy` and `pytest` all exit 0;
 pytest: 351 passed. This change touches docs only.

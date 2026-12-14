@@ -111,6 +111,8 @@ Open `out/demo-report/index.html` in a browser (macOS: `open out/demo-report/ind
 - A backtest reads properties as they were exported, so a title edited after the cut-off leaks in. The output
   says so; the files cannot show it.
 - The logistic model is trained weights scored like a points model, not an exact logistic regression (D-050).
+- `train` learns from 39 won-or-lost rows of invented data (`Rows 39: won 16, lost 23`), far too few for the
+  signs of its weights to mean anything (D-054). A negative weight on a manager title is noise, not a finding.
 - Not deployed, no users, no write-back, no deal value, no account-level scoring.
 - The report pages are checked by tests; no screen reader pass has been done.
 

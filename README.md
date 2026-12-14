@@ -1,9 +1,23 @@
 # scorebook
 
-The Explainable Lead Scoring Lab: a deterministic Python command-line tool, built in six phases (0 to 5), that scores
-leads from HubSpot-shaped CSV files with a points model held as data, gives every score the list of reasons
-that add up to it, backtests a model against closed-won and closed-lost deals with a time cut-off, compares two
-models side by side, and writes a static HTML report in which every number names its source.
+A lead score decides who sales calls first, and three questions about it are hard to answer: why is this lead
+hot, did high scores close more often than low ones, and which leads move if someone changes the points?
+scorebook answers them from files, and every score comes with the reasons that add up to it, like this one from
+invented records:
+
+```text
+Synthetic data. Illustrative model.
+K04  Lucian Aberforth  score 40  grade C  (fit 40 + engagement 0)  model-a as of 2026-09-01T00:00:00Z
+  +25  Executive or director title      jobtitle "Chief Revenue Officer"             [contacts.csv#K04.jobtitle]
+   +5  2000 or more employees           numberofemployees 3200                       [companies.csv#C02.numberofemployees]
+  +10  Target industry                  industry FINANCIAL_SERVICES                  [companies.csv#C02.industry]
+   +3  Email clicks                     1 event: E023 3 days old at 100%             [events.csv#E023]
+  -15  Unsubscribed                     1 event: E022 200 days old, does not decay   [events.csv#E022]
+  +12  Engagement cannot go below 0     raw -12, held at 0                           [model-a#engagement]
+  ---
+   40
+  Not scored: country (no band matched)
+```
 
 ## Scope and honesty
 
@@ -25,6 +39,11 @@ models side by side, and writes a static HTML report in which every number names
 >
 > **No network, no API key, no model call.** The package opens no connection and reads no environment
 > variable. **Not deployed.** It is a file-in, file-out tool that runs on a laptop; nobody is using it.
+
+The Explainable Lead Scoring Lab: a deterministic Python command-line tool, built in six phases (0 to 5), that scores
+leads from HubSpot-shaped CSV files with a points model held as data, gives every score the list of reasons
+that add up to it, backtests a model against closed-won and closed-lost deals with a time cut-off, compares two
+models side by side, and writes a static HTML report in which every number names its source.
 
 A Lab Intelligence build-log project by Shane LaBounty, written as a portfolio piece. Its siblings are
 [Yardstick](https://github.com/shanelabountyai/yardstick) (answer quality) and
@@ -49,24 +68,37 @@ With only [uv](https://docs.astral.sh/uv/) installed. [`docs/DEMO.md`](docs/DEMO
 git clone https://github.com/shanelabountyai/scorebook
 cd scorebook
 uv sync --locked
+uv run scorebook explain K04 --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --as-of 2026-09-01T00:00:00Z
+mkdir -p out
+uv run scorebook report   --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/report
+```
+
+Then open `out/report/index.html` in a browser. `explain` prints the block at the top of this page; the report
+puts every score, reason and backtest figure on static pages, each number with its source.
+
+`uv sync --locked` needs the network once, to install the pinned packages (and Python 3.12 if uv does not find
+it). After that nothing touches the network.
+
+### More commands
+
+```sh
 uv run scorebook version
 uv run scorebook validate --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml
 uv run scorebook score    --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --as-of 2026-09-01T00:00:00Z
-uv run scorebook explain K04 --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --as-of 2026-09-01T00:00:00Z
 uv run scorebook backtest --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --cutoff 2026-09-01T00:00:00Z
 uv run scorebook compare  --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --contact K10
 uv run scorebook check fixtures/cases/s01-model-a-at-s.yaml
-mkdir -p out
-uv run scorebook report   --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/report
 uv run scorebook train    --data fixtures/datasets/synthetic-300 --spec fixtures/models/illustrative-logistic-spec.yaml --cutoff 2026-09-01T00:00:00Z --out out/trained-logistic-a.yaml
 uv run scorebook compare  --data fixtures/datasets/synthetic-300 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/trained-logistic-a.yaml --cutoff 2026-09-01T00:00:00Z
 ```
 
-`uv sync --locked` needs the network once, to install the pinned packages (and Python 3.12 if uv does not find
-it). After that nothing touches the network. What these commands print is
-checked in at [`examples/readme-transcript.txt`](examples/readme-transcript.txt), and a test runs them from this
-page and fails if the output drifts. The last `compare` reads the checked-in trained model, byte-identical to the
-one `train` writes. `scorebook version` prints:
+**A caution on `train`.** It learns from `Rows 39: won 16, lost 23` of invented data, which is far too few for
+the signs of its weights to mean anything (D-054): read the negative points it gives `seniority-manager` (-21)
+as noise, not a finding.
+
+What these commands print is checked in at [`examples/readme-transcript.txt`](examples/readme-transcript.txt),
+and a test runs them from this page and fails if the output drifts. The last `compare` reads the checked-in
+trained model, byte-identical to the one `train` writes. `scorebook version` prints:
 
 ```text
 scorebook 0.1.0

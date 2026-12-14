@@ -1,3 +1,20 @@
+$ uv run scorebook explain K04 --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --as-of 2026-09-01T00:00:00Z
+Synthetic data. Illustrative model.
+K04  Lucian Aberforth  score 40  grade C  (fit 40 + engagement 0)  model-a as of 2026-09-01T00:00:00Z
+  +25  Executive or director title      jobtitle "Chief Revenue Officer"             [contacts.csv#K04.jobtitle]
+   +5  2000 or more employees           numberofemployees 3200                       [companies.csv#C02.numberofemployees]
+  +10  Target industry                  industry FINANCIAL_SERVICES                  [companies.csv#C02.industry]
+   +3  Email clicks                     1 event: E023 3 days old at 100%             [events.csv#E023]
+  -15  Unsubscribed                     1 event: E022 200 days old, does not decay   [events.csv#E022]
+  +12  Engagement cannot go below 0     raw -12, held at 0                           [model-a#engagement]
+  ---
+   40
+  Not scored: country (no band matched)
+$ mkdir -p out
+$ uv run scorebook report   --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/report
+Synthetic data. Illustrative model.
+These figures describe invented records and say nothing about any real funnel.
+wrote 17 pages to out/report; open out/report/index.html
 $ uv run scorebook version
 scorebook 0.1.0
 Synthetic data only. Illustrative models. Not deployed. No network, no model call.
@@ -22,18 +39,6 @@ rank  contact  score  grade  fit  engagement
    9  K12         21  D       15           6
   10  K06         20  D        0          20
   11  K03          5  D        5           0
-$ uv run scorebook explain K04 --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --as-of 2026-09-01T00:00:00Z
-Synthetic data. Illustrative model.
-K04  Lucian Aberforth  score 40  grade C  (fit 40 + engagement 0)  model-a as of 2026-09-01T00:00:00Z
-  +25  Executive or director title      jobtitle "Chief Revenue Officer"             [contacts.csv#K04.jobtitle]
-   +5  2000 or more employees           numberofemployees 3200                       [companies.csv#C02.numberofemployees]
-  +10  Target industry                  industry FINANCIAL_SERVICES                  [companies.csv#C02.industry]
-   +3  Email clicks                     1 event: E023 3 days old at 100%             [events.csv#E023]
-  -15  Unsubscribed                     1 event: E022 200 days old, does not decay   [events.csv#E022]
-  +12  Engagement cannot go below 0     raw -12, held at 0                           [model-a#engagement]
-  ---
-   40
-  Not scored: country (no band matched)
 $ uv run scorebook backtest --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --cutoff 2026-09-01T00:00:00Z
 Synthetic data. Illustrative model.
 These figures describe invented records and say nothing about any real funnel.
@@ -130,11 +135,6 @@ Limit 2, open deals: a contact with an open deal at the cut-off is in the popula
 $ uv run scorebook check fixtures/cases/s01-model-a-at-s.yaml
 Synthetic data. Illustrative model.
 ok s01-model-a-at-s (WE-01, WE-02, WE-03, WE-04, WE-05, WE-06, WE-07, WE-09, WE-10, WE-11, WE-12, WE-13)
-$ mkdir -p out
-$ uv run scorebook report   --data fixtures/datasets/illustrative-12 --model fixtures/models/illustrative-model-a.yaml --model-b fixtures/models/illustrative-model-b.yaml --cutoff 2026-09-01T00:00:00Z --out out/report
-Synthetic data. Illustrative model.
-These figures describe invented records and say nothing about any real funnel.
-wrote 17 pages to out/report; open out/report/index.html
 $ uv run scorebook train    --data fixtures/datasets/synthetic-300 --spec fixtures/models/illustrative-logistic-spec.yaml --cutoff 2026-09-01T00:00:00Z --out out/trained-logistic-a.yaml
 Synthetic data. Illustrative model.
 These figures describe invented records and say nothing about any real funnel.

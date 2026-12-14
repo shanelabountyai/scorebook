@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict
 
 from scorebook import clock
 from scorebook.errors import InputError, InputErrors
-from scorebook.yamlio import load_yaml_model
+from scorebook.yamlio import control_character, load_yaml_model
 
 EVENT_TYPES = (
     "email_open", "email_click", "form_submission", "page_view", "pricing_page_view",
@@ -23,6 +23,16 @@ EVENT_TYPES = (
 )  # fmt: skip
 CLOSED_STAGES = ("closedwon", "closedlost")
 _DIGITS = re.compile(r"[0-9]+")
+
+# Columns that hold an id or a name: a control character in one is refused, so it cannot rewrite the terminal
+# (D-072). Other columns are not checked (D-072 says why).
+ID_AND_NAME_COLUMNS = frozenset(
+    {
+        "hs_object_id", "event_id", "contact_id", "associatedcompanyid", "associated_contact_ids",
+        "associated_company_id", "firstname", "lastname", "name", "dealname",
+    }
+)  # fmt: skip
+MAX_DIGITS = 18  # an input-safety bound on numberofemployees (D-071), not a model value
 
 COLUMNS = {
     "contacts.csv": (
@@ -129,7 +139,10 @@ class _Reader:
             missing = [c for c in COLUMNS[name] if c not in header]
             for column in missing:
                 self.err(name, "missing_column", f"required column {column} is missing", 1, column)
-            if missing:
+            twice = [c for c in COLUMNS[name] if header.count(c) > 1]
+            for column in twice:
+                self.err(name, "duplicate_column", f"column {column} appears more than once", 1, column)
+            if missing or twice:
                 return None
             index = {c: header.index(c) for c in COLUMNS[name]}
             rows: list[Row] = []
@@ -143,7 +156,12 @@ class _Reader:
                 elif len(record) != len(header):
                     self.err(name, "fields", f"{len(record)} fields, the header has {len(header)}", start)
                 else:
-                    rows.append((start, {c: record[i].strip() for c, i in index.items()}))
+                    row = {c: record[i].strip() for c, i in index.items()}
+                    for column in sorted(ID_AND_NAME_COLUMNS & row.keys(), key=COLUMNS[name].index):
+                        if ch := control_character(row[column]):
+                            message = f"a control character ({ch}) is not allowed in an id or a name"
+                            self.err(name, "control_character", message, start, column)
+                    rows.append((start, row))
         except csv.Error as exc:
             self.err(name, "fields", f"the file cannot be read as CSV: {exc}", reader.line_num)
             return None
@@ -221,7 +239,11 @@ def load_dataset(folder: Path) -> Dataset:
         for line, row in rows:
             size = row["numberofemployees"]
             if size and not _DIGITS.fullmatch(size):
-                r.err(name, "integer", f"{size!r} is not a whole number of digits", line, "numberofemployees")
+                shown = repr(size) if len(size) <= 40 else repr(size[:37] + "...")
+                r.err(name, "integer", f"{shown} is not a whole number of digits", line, "numberofemployees")
+            elif len(size) > MAX_DIGITS:
+                message = f"{len(size)} digits; at most {MAX_DIGITS} are read"
+                r.err(name, "integer", message, line, "numberofemployees")
             created = r.timestamp(name, line, row, "createdate")
             if row["hs_object_id"] and created is not None:
                 companies.setdefault(

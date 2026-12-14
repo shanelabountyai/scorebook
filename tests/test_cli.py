@@ -12,7 +12,7 @@ from typer.testing import CliRunner
 from scorebook import __version__
 from scorebook.cli import SCOPE_LINE, app
 
-from .conftest import DATA, FIXTURES, MODEL_A, MODEL_B, S
+from .conftest import DATA, FIXTURES, MODEL_A, MODEL_B, S, case_in
 
 runner = CliRunner()
 LABEL = "Synthetic data. Illustrative model."
@@ -125,20 +125,12 @@ def test_bad_as_of_exits_2() -> None:
 
 def test_check_exit_codes(tmp_path: Path) -> None:
     case = (FIXTURES / "cases" / "s02-model-a-later.yaml").read_text(encoding="utf-8")
-    wrong = FIXTURES / "cases" / "_tmp_cli_wrong.yaml"
-    broken = FIXTURES / "cases" / "_tmp_cli_broken.yaml"
-    try:
-        wrong.write_text(case.replace("score: 74", "score: 75"), encoding="utf-8")
-        broken.write_text(case.replace("score: 74", "score: 74.0"), encoding="utf-8")
-        assert (
-            runner.invoke(app, ["check", str(FIXTURES / "cases" / "s02-model-a-later.yaml")]).exit_code == 0
-        )
-        result = runner.invoke(app, ["check", str(wrong)])
-        assert result.exit_code == 1 and "K07.score: expected 75, got 74" in result.output
-        assert runner.invoke(app, ["check", str(broken)]).exit_code == 2
-    finally:
-        wrong.unlink(missing_ok=True)
-        broken.unlink(missing_ok=True)
+    wrong = case_in(tmp_path, case.replace("score: 74", "score: 75"), "wrong")
+    broken = case_in(tmp_path, case.replace("score: 74", "score: 74.0"), "broken")
+    assert runner.invoke(app, ["check", str(FIXTURES / "cases" / "s02-model-a-later.yaml")]).exit_code == 0
+    result = runner.invoke(app, ["check", str(wrong)])
+    assert result.exit_code == 1 and "K07.score: expected 75, got 74" in result.output
+    assert runner.invoke(app, ["check", str(broken)]).exit_code == 2
 
 
 @pytest.mark.parametrize(

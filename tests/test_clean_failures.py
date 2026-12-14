@@ -5,6 +5,7 @@ Every input here is invented, and every file is written under ``tmp_path``.
 
 from __future__ import annotations
 
+import re
 import shutil
 import time
 from pathlib import Path
@@ -107,7 +108,9 @@ def test_check_a_missing_case_file_names_it() -> None:
 def test_compare_help_states_the_one_of_rule() -> None:
     result = _run(["compare", "--help"])
     assert result.exit_code == 0
-    assert "exactly one of --as-of (scores only) and --cutoff" in " ".join(result.output.split()).lower()
+    # Rich may colour and box the help (CI does): drop escape codes and box edges, then join the words.
+    plain = re.sub(r"\x1b\[[0-9;]*m", "", result.output).replace("│", " ")
+    assert "exactly one of --as-of (scores only) and --cutoff" in " ".join(plain.split()).lower()
 
 
 def test_hand_written_failures_start_with_error() -> None:

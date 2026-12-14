@@ -37,9 +37,13 @@ built" paragraph. The cost review stays in the release notes.
 | `uv run ruff check .` | `All checks passed!` |
 | `uv run ruff format --check .` | `76 files already formatted` |
 | `uv run mypy` | `Success: no issues found in 55 source files` |
-| `uv run pytest` | `392 passed in 65.03s (0:01:05)` |
+| `uv run pytest` | `392 passed in 83.15s (0:01:23)` (after the CI fix below; `392 passed in 65.03s` before it) |
 
 After the full run, `git status --porcelain fixtures/` printed nothing.
+
+CI's first run on the pull request failed one test: `test_compare_help_states_the_one_of_rule` read Rich's
+coloured, boxed help text on GitHub. The test now strips the escape codes and box edges, and passes with
+`FORCE_COLOR=1`. No assertion was loosened.
 
 **Not verified:** how the README and release notes render on github.com; CI (reported on the pull request); an
 independent review of this change (none was run); control characters in columns other than ids and names

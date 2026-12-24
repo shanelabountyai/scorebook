@@ -1,5 +1,17 @@
 # Release notes
 
+## After 0.1.0: Phase 5, report polish and accessibility (2026-12-07)
+
+The version number did not change. Decisions D-063 to D-066.
+
+- Report tables scroll inside their own frame, so a page needs no sideways scroll at phone width (checked at
+  390px in headless Chrome; a screen reader was not tried).
+- Every page has `header`, `nav` and `main`, a skip link and a visible focus outline.
+- The score comes first on a lead page, and numbers are right-aligned.
+- Each model page has its own title (D-064). The index lists the pages first, with names and scores. The index and
+  leads pages name K08 as created after the cut-off.
+- The line `report` prints is lower-case, like every other command's.
+
 ## 0.1.0 (2026-12-07)
 
 scorebook is a command-line lab for explainable lead scoring on synthetic data. Every record is invented, every
@@ -36,10 +48,7 @@ weight is illustrative, and it is not deployed.
 
 Baseline: no billable resource. Nothing was slowed or turned off, so there is no restore note.
 
-### Closure artifacts
+### Closure documents
 
-- Exec brief: [scorebook in Brief](https://claude.ai/artifact/Wj4zWVjZrzVKUhjEmCSEAD) (a Claude Doc, private until
-  shared), written 2026-12-07 from commit `99aa499` and a fresh gate run (351 passed).
-- LinkedIn drafts: posts 193 (MarTech, "The easiest way to check a lead score is also the one that lies to you")
-  and 194 (Impact, "A lead with no closed deal hasn't lost") in the
-  [Lab Intelligence Ledger](https://claude.ai/artifact/Ai5xKScgT2sWtqXRQ1ZA8i), queued last. Not posted.
+The exec brief and the LinkedIn drafts are not linked from here: they are private until Shane shares them. Their
+links are in [`NEXT.md`](../NEXT.md) (D-070).

@@ -1,6 +1,6 @@
 # PRD B: a README first screen for the five-minute reader
 
-Status: **awaiting Shane's go. Not built.** Written 2026-12-07 from `docs/reviews/FIVE-LENS-2026-12-07.md`,
+Status: **built 2026-12-14 on branch `prds-abde-2026-12-14` (D-069), awaiting merge.** Was: awaiting Shane's go. Written 2026-12-07 from `docs/reviews/FIVE-LENS-2026-12-07.md`,
 items 3 and 4. Nothing is deployed; all data is synthetic and every model is illustrative.
 
 ## Problem

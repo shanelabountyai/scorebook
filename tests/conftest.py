@@ -20,6 +20,26 @@ settings.register_profile(
 settings.load_profile("scorebook")
 
 
+CASES = FIXTURES / "cases"
+
+
+def case_in(tmp_path: Path, text: str, name: str = "case") -> Path:
+    """Write a golden case under ``tmp_path``, never into ``fixtures/cases/`` (PRD E).
+
+    The real cases name their data set and models relative to ``fixtures/cases/``; those paths are made
+    absolute, so the copy resolves the same files from anywhere.
+    """
+    lines = []
+    for line in text.splitlines(keepends=True):
+        key, sep, rest = line.partition(": ../")
+        if sep and key in ("dataset", "model", "model_a", "model_b"):
+            line = f"{key}: {(CASES / ('../' + rest.rstrip())).resolve()}\n"
+        lines.append(line)
+    path = tmp_path / f"{name}.yaml"
+    path.write_text("".join(lines), encoding="utf-8")
+    return path
+
+
 @pytest.fixture
 def data_copy(tmp_path: Path) -> Path:
     """A writable copy of the illustrative data set."""
